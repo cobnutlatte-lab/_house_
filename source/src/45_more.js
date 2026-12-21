@@ -72,7 +72,7 @@ PZ.c_rope={ui:()=>{if(S.route==='child')return'';const z=PZD();if(S.bellV===visi
 {const tu=towerUp;towerUp=function(){if(S&&S.esc&&S.bellV===visit()&&S.esc.t<S.esc.at+16)return false;return tu()}}
 
 // 저장고와 성당 병 선반의 날짜
-{const j0=OBJ.c_jars;OBJ.c_jars=()=>(S.seen.jar=1,'병 선반. 우리집 저장고와 같은 병. 날짜는 전부 5월 17일이고 해만 다르다. 여기 병은 뚜껑이 열려 있다. 비어 있다.')}
+{const j0=OBJ.c_jars;OBJ.c_jars=()=>(S.seen.jar=1,'병 선반. 우리집 저장고와 같은 병. 라벨마다 날짜가 다르다. 7월 9일 병만 뚜껑이 열려 있다. 비어 있다.')}
 
 /* ===== 경찰: 지구대 ===== */
 const POL=()=>S&&S.route==='police';
@@ -95,9 +95,9 @@ PZ.files={ui:()=>{if(!POL())return'';const z=PZD();
    if(z.kl[0][0]===1&&z.kl[0][1]===3){S.seen.boxOut=1;return'사건 상자를 문 앞까지 끌어냈다. 먼지 아래로 네 자리 날짜 자물쇠가 달려 있다.'}return}
   if(a==='reset'){z.kl=KL0.map(p=>p.slice());z.ksel=-1;z.kmov=0;z.klast=null;return'서류철을 처음처럼 다시 쌓았다. 팔이 저렸다.'}
   if(a==='d'){z.dl[+v]=(z.dl[+v]+1)%10;return}
-  if(a==='ok'){if(z.dl.join('')==='0517'){S.seen.oldcase=1;give('oldcase');return'자물쇠가 풀렸다. 맨 위에 뜯겨 나간 마지막 장의 복사본이 있다. 누군가 원본을 뜯기 전에 복사해 둔 것이다. 문서에 추가했다.'}return'자물쇠가 꿈쩍하지 않는다.'}}};
+  if(a==='ok'){if(z.dl.join('')==='0709'){S.seen.oldcase=1;give('oldcase');return'자물쇠가 풀렸다. 맨 위에 뜯겨 나간 마지막 장의 복사본이 있다. 누군가 원본을 뜯기 전에 복사해 둔 것이다. 문서에 추가했다.'}return'자물쇠가 꿈쩍하지 않는다.'}}};
 DOCS.oldcase={t:'지난 사건 철',lines:()=>[
- {id:'oc0',a:'(복사본) 실종 아동: ⟦F⟧. 실종일: 5월 17일.'},
+ {id:'oc0',a:'(복사본) 실종 아동: ⟦F⟧. 실종일: 7월 9일.'},
  {id:'oc1',a:'마지막 목격: 늪 앞 도로. 아이 혼자 서 있었다는 신고 한 건. 신고자는 다시 연락되지 않음.'},
  {id:'oc2',a:'담당: 문태석.'},
  {id:'oc3',a:'(담당자 손글씨) 2층 복도는 왼쪽으로만 돈다. 문패 없는 방을 거꾸로 센다. 갈 때마다 하나씩 더 세어야 한다.'},
@@ -134,7 +134,7 @@ PZ.sboard={ui:()=>{if(!POL()||S.seen.pegDone)return'';const z=PZD();if(!z.pg2){z
   const okd=[[0,2],[0,-2],[2,0],[-2,0],[2,2],[-2,-2]].some(([a,b])=>a===dr&&b===dc);if(!okd)return'그 자리로는 넘어갈 수 없다.';
   const m=pegI(r0+dr/2,c0+dc/2);if(m<0||!z.pg2[m])return'사이에 넘을 압정이 없다.';
   z.pg2[z.psel]=0;z.pg2[m]=0;z.pg2[i]=1;z.psel=-1;const n=z.pg2.reduce((a,b)=>a+b,0);
-  if(n===1){S.seen.pegDone=1;return NM('마지막 압정 하나만 남자 전단 뭉치가 통째로 미끄러져 떨어졌다. 맨 아래 깔려 있던 전단 한 장. 실종 아동 ⟦F⟧. 실종일 5월 17일. 수첩에 옮겨 적었다.')}
+  if(n===1){S.seen.pegDone=1;return NM('마지막 압정 하나만 남자 전단 뭉치가 통째로 미끄러져 떨어졌다. 맨 아래 깔려 있던 전단 한 장. 실종 아동 ⟦F⟧. 실종일 7월 9일. 수첩에 옮겨 적었다.')}
   const can=z.pg2.some((p,a2)=>p&&[[0,2],[0,-2],[2,0],[-2,0],[2,2],[-2,-2]].some(([a,b])=>{const[r,c]=PEGP[a2],t=pegI(r+a,c+b),mm=pegI(r+a/2,c+b/2);return t>=0&&mm>=0&&!z.pg2[t]&&z.pg2[mm]}));
   if(!can)return'더 옮길 압정이 없다. 남은 압정 '+n+'개.'}};
 {const s0=OBJ.sboard;OBJ.sboard=()=>POL()&&S.seen.pegDone?NM('게시판. 전단 뭉치가 바닥에 흩어져 있다. 압정 하나만 꽂혀 있다. 그 아래 남은 전단 속 ⟦I⟧가 웃고 있다.'):s0()}
@@ -143,13 +143,13 @@ PZ.sboard={ui:()=>{if(!POL()||S.seen.pegDone)return'';const z=PZD();if(!z.pg2){z
 // 경찰 수첩에 새 줄
 {const d0=DOCS.journal.lines;DOCS.journal.lines=()=>{const l=d0();
  if(S.seen.mapDone)l.push({id:'jq5',a:'(내 글씨) 관내 지도. 늪 위에 연필로 그린 집. 집 아래, 땅속에 X.'});
- if(S.seen.pegDone)l.push({id:'jq6',a:'(내 글씨) 게시판 맨 아래 전단. ⟦F⟧. 5월 17일. 그 위로 해마다 전단이 덮였다.'});
- if(S.seen.jar)l.push({id:'jq7',a:'(내 글씨) 병 선반. 날짜는 전부 5월 17일. 해만 다르다.'});
+ if(S.seen.pegDone)l.push({id:'jq6',a:'(내 글씨) 게시판 맨 아래 전단. ⟦F⟧. 7월 9일. 그 위로 해마다 전단이 덮였다.'});
+ if(S.seen.jar)l.push({id:'jq7',a:'(내 글씨) 병 선반. 라벨마다 날짜가 다르다. 7월 9일 병은 비어 있다. 맨 앞 빈 병 라벨은 5월 17일.'});
  return l}}
 
 /* ===== 저장고 날짜: 우리집 지하 ===== */
 {const st=step;step=function(nx,ny){const m=M(),t=S.map==='u1'&&(m.trig||[]).find(t=>t.x===nx&&t.y===ny&&t.id==='cellar');st(nx,ny);
- if(t&&!S.dead&&(S.seen.cellar|0)%3===1){S.seen.jar=1;say('병마다 날짜를 적은 종이가 붙어 있다. 하나같이 5월 17일이다. 해만 다르다.')}}}
+ if(t&&!S.dead&&(S.seen.cellar|0)%3===1){S.seen.jar=1;say('병마다 날짜를 적은 라벨이 붙어 있다. 날짜는 다 다르다. 맨 앞 병만 아직 비어 있고, 라벨에 5월 17일.')}}}
 
 /* ===== 키워드 대화: 모은 단어를 내밀어 묻는다 ===== */
 {const m0=OBJ.marks;OBJ.marks=()=>(S.seen.marks=1,m0())}
@@ -181,12 +181,12 @@ const KW=[
  {k:'marks',n:'문틀 눈금',c:()=>F('marks'),
   nun:'(셔틀이 빨라진다) 이서, 민희, 선재… (손가락으로 셋까지 세다 멈춘다) 다 잘 컸어요.',
   priest:'아이들은 키 재는 걸 좋아해요. 저는 눈금 긋는 게 좋고요. 매번 조금씩 높아지니까요.'},
- {k:'prev',n:'⟦G⟧',c:()=>POL()&&(S.docs.includes('journal')||F('pegDone')||S.docs.includes('oldcase')),
+ {k:'prev',n:'⟦G⟧',c:()=>(POL()&&(S.docs.includes('journal')||F('pegDone')||S.docs.includes('oldcase')))||F('rubbed'),
   nun:'(셔틀이 실 사이에 걸린다) ⟦I⟧요? (한참 뒤에) 그 애는 문을 잘 셌어요.',
   priest:'(웃음이 아주 조금 늦게 따라온다) 좋은 아이였어요. 모자를 좋아했죠. 자기 것도 아닌 모자를.'},
- {k:'jar',n:'5월 17일',c:()=>F('jar'),
+ {k:'jar',n:'잼 병 날짜',c:()=>F('jar'),
   nun:'날짜는 오빠가 써요. 나는 못 쓰게 해요. (발끝으로 바닥을 한 번 톡 친다) 글씨가 예쁘대나.',
-  priest:'그날은 다 같이 잼을 만들어요. 아이가 처음 온 날이요. (병을 세는 시늉을 한다) 해마다 하나씩.'},
+  priest:'아이가 처음 온 날, 다 같이 잼을 만들어요. (병을 세는 시늉을 한다) 하나씩, 하나씩.'},
  {k:'bell',n:'성당 종',c:()=>F('bell'),
   nun:'(셔틀이 멈춘다) 누가 쳤어요? (대답을 기다리지 않는다) …오빠 박자였는데.',
   priest:'(눈을 감았다 뜬다) 들었어요. 오랜만에 제대로 쳤더라고요. 누가 쳤는지는 안 물을게요.'},

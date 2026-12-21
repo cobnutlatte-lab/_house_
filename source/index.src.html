@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>우리집</title>
-<meta name="claude:search" content="모바일 세로 화면용 탑뷰 탐색 공포 게임 우리집의 베타 버전. 아이를 잃은 부모, 사건을 맡은 경찰, 사라진 아이 중 하나를 골라 원래 집과 늪 너머의 집을 잠으로 오가며 물건을 살피고 퍼즐을 풀고 문서를 읽는다. 어른 눈에는 종이 콜라주, 아이 눈에는 미니어처 인형집으로 보이고, 진행은 기기에 저장된다. 괴담, 쯔꾸르풍 어드벤처, 방탈출.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="claude:search" content="모바일 세로 화면용 탑뷰 탐색 공포 게임 우리집. 아이를 잃은 부모, 사건을 맡은 경찰, 사라진 아이 중 하나를 골라 집과 늪 너머의 우리집을 잠으로 오가며 물건을 살피고 퍼즐을 풀고 문서를 읽는다. 어른 눈에는 종이 콜라주, 아이 눈에는 미니어처 인형집으로 보이고, 진행은 기기에 저장된다. 괴담, 쯔꾸르풍 어드벤처, 방탈출.">
 <style>
 /* VOICE  hushed horror, wireframe stage: grey boxes, labels, no art yet
    IDEA   a phone game screen built straight from the wireframe canvas
@@ -51,7 +52,7 @@ button:focus-visible{outline:3px solid #333;outline-offset:2px}
 .route[disabled]{border-style:dashed;background:transparent;color:#8d879a;cursor:default}.route[disabled] span{color:#8d879a}
 </style>
 <section class="scr on" id="title">
-<div class="art"><h1 id="th1">우리집</h1><p class="sub">베타</p></div>
+<div class="art"><h1 id="th1">우리집</h1></div>
 <div class="routes">
 <button class="route cont" id="contBtn" hidden><b>이어서 하기</b><span id="contSub"></span></button>
 <p class="q">누구의 이야기로 들어가시겠습니까?</p>
@@ -298,7 +299,7 @@ button:focus-visible{outline:3px solid #333;outline-offset:2px}
 const T=32;
 const R=(id,name,x,y,w,h,k)=>({id,name,x,y,w,h,k:k||''});
 const MAPS={
-home:{name:"원래 집",w:12,h:10,rooms:[R('liv','거실 · 주방',0,0,9,4),R('kid','아이 방',9,0,3,4),R('hall','복도',0,4,12,1),R('pan','팬트리',0,5,1,3),R('ent','현관',1,5,2,3),R('bath','욕실',3,5,2,3),R('dress','드레스룸',5,5,2,3),R('ens','안방 욕실',5,8,2,1),R('par','안방',7,5,4,4),R('balc','베란다',11,5,1,3),R('front','엘리베이터 홀',0,8,5,2)],
+home:{name:"집",w:12,h:10,rooms:[R('liv','거실 · 주방',0,0,9,4),R('kid','아이 방',9,0,3,4),R('hall','복도',0,4,12,1),R('pan','팬트리',0,5,1,3),R('ent','현관',1,5,2,3),R('bath','욕실',3,5,2,3),R('dress','드레스룸',5,5,2,3),R('ens','안방 욕실',5,8,2,1),R('par','안방',7,5,4,4),R('balc','베란다',11,5,1,3),R('front','엘리베이터 홀',0,8,5,2)],
  doors:[[2,8,2,7],[1,5,1,4],[0,6,1,6],[1,4,1,3],[5,4,5,3],[10,4,10,3],[4,4,4,5],[8,4,8,5],[7,6,6,6],[5,7,5,8],[10,6,11,6]],
  objs:[{id:'kbed',x:9,y:0,n:'아이 침대'},{id:'kwin',x:10,y:0,n:'창'},{id:'desk',x:11,y:0,n:'책상'},{id:'toys',x:9,y:3,n:'장난감 상자'},{id:'umodel',x:11,y:3,n:'우리집 모형'},
   {id:'shoe2',x:2,y:5,n:'신발장'},{id:'intercom',x:1,y:7,n:'인터폰'},
@@ -334,14 +335,14 @@ ch:{name:"성당",w:12,h:12,rooms:[R('apse','제단',3,0,6,2),R('nave','성당',
   {id:'c_cab',x:10,y:2,n:'약장'},{id:'c_bed',x:11,y:2,h:2,n:'진료 침대'},{id:'c_basin',x:11,y:4,n:'세면대'},
   {id:'c_fire',x:3,y:10,n:'화로'},{id:'c_ash',x:6,y:10,w:2,n:'잿빛 꽃밭'},{id:'c_tree',x:9,y:10,n:'마른 나무'}],
  trig:[{x:0,y:8,to:'u1',tx:6,ty:8,n:'지하 ↓'},{x:0,y:2,id:'ctower',n:'종탑 ↑'}]},
-r2:{name:"2층 방 (시험용)",w:23,h:3,rooms:[R('n2own','이서 · 민희 방',0,0,3,3),R('n6own','선재 · 박영 · 선우 방',4,0,3,3),R('s4own','주은 · 준 방',8,0,3,3),R('empty2','빈 방',12,0,3,3),R('mine','내 방',16,0,3,3),R('last','[아이]의 방',20,0,3,3)],
+r2:{name:"2층 방",w:23,h:3,rooms:[R('n2own','이서 · 민희 방',0,0,3,3),R('n6own','선재 · 박영 · 선우 방',4,0,3,3),R('s4own','주은 · 준 방',8,0,3,3),R('empty2','빈 방',12,0,3,3),R('mine','내 방',16,0,3,3),R('last','[아이]의 방',20,0,3,3)],
  doors:[],
- objs:[{id:'r2_n2own_0',x:0,y:0,h:2,n:'침대'},{id:'r2_n2own_1',x:2,y:0,h:2,n:'침대'},{id:'r2_n2own_2',x:2,y:2,n:'블록 상자'},{id:'r2_n6own_0',x:4,y:0,w:2,n:'이층 침대'},{id:'r2_n6own_1',x:6,y:0,h:2,n:'침대'},{id:'r2_n6own_2',x:5,y:1,nb:1,n:'기차 장난감'},{id:'r2_n6own_3',x:6,y:2,n:'흔들목마'},{id:'r2_s4own_0',x:8,y:0,h:2,n:'침대'},{id:'r2_s4own_1',x:10,y:0,h:2,n:'침대'},{id:'r2_s4own_2',x:9,y:2,nb:1,n:'장난감 상자'},{id:'r2_s4own_3',x:8,y:2,n:'꽃 전구'},{id:'r2_empty2_0',x:12,y:0,h:2,n:'침대 틀'},{id:'r2_empty2_1',x:14,y:0,n:'천 덮인 가구'},{id:'r2_empty2_2',x:14,y:1,n:'천 덮인 의자'},{id:'r2_mine_0',x:16,y:0,h:2,n:'새 침대'},{id:'r2_mine_1',x:18,y:0,n:'책상'},{id:'r2_mine_2',x:18,y:2,n:'원래 집 모형'},{id:'r2_mine_3',x:16,y:2,n:'꽃 전구'},{id:'r2_last_0',x:20,y:0,h:2,n:'침대'},{id:'r2_last_1',x:22,y:0,n:'책상'},{id:'r2_last_2',x:20,y:2,n:'장화'},{id:'r2_last_3',x:22,y:2,n:'꽃 전구'}],
+ objs:[{id:'r2_n2own_0',x:0,y:0,h:2,n:'침대'},{id:'r2_n2own_1',x:2,y:0,h:2,n:'침대'},{id:'r2_n2own_2',x:2,y:2,n:'블록 상자'},{id:'r2_n6own_0',x:4,y:0,w:2,n:'이층 침대'},{id:'r2_n6own_1',x:6,y:0,h:2,n:'침대'},{id:'r2_n6own_2',x:5,y:1,nb:1,n:'기차 장난감'},{id:'r2_n6own_3',x:6,y:2,n:'흔들목마'},{id:'r2_s4own_0',x:8,y:0,h:2,n:'침대'},{id:'r2_s4own_1',x:10,y:0,h:2,n:'침대'},{id:'r2_s4own_2',x:9,y:2,nb:1,n:'장난감 상자'},{id:'r2_s4own_3',x:8,y:2,n:'꽃 전구'},{id:'r2_empty2_0',x:12,y:0,h:2,n:'침대 틀'},{id:'r2_empty2_1',x:14,y:0,n:'천 덮인 가구'},{id:'r2_empty2_2',x:14,y:1,n:'천 덮인 의자'},{id:'r2_mine_0',x:16,y:0,h:2,n:'새 침대'},{id:'r2_mine_1',x:18,y:0,n:'책상'},{id:'r2_mine_2',x:18,y:2,n:'아파트 모형'},{id:'r2_mine_3',x:16,y:2,n:'꽃 전구'},{id:'r2_last_0',x:20,y:0,h:2,n:'침대'},{id:'r2_last_1',x:22,y:0,n:'책상'},{id:'r2_last_2',x:20,y:2,n:'장화'},{id:'r2_last_3',x:22,y:2,n:'꽃 전구'}],
  trig:[{x:1,y:2,to:'u2',tx:7,ty:4,n:'복도'},{x:5,y:2,to:'u2',tx:19,ty:4,n:'복도'},{x:9,y:0,to:'u2',tx:13,ty:4,n:'복도'},{x:13,y:2,to:'u2',tx:10,ty:4,n:'복도'},{x:17,y:2,to:'u2',tx:1,ty:4,n:'복도'},{x:21,y:2,to:'u2',tx:25,ty:4,n:'복도'}]},
 u2:(()=>{const W=27,rooms=[],objs=[],own={n2:'이서 · 민희',n6:'선재 · 박영 · 선우',s4:'주은 · 준'};
- for(let i=0;i<9;i++){rooms.push(R('n'+i,'방',i*3,1,3,3,'locked'));objs.push({id:'pl_n'+i,x:i*3+1,y:3,n:own['n'+i]?'● 문패':'문패',own:own['n'+i],k:'n'+i})}
+ for(let i=0;i<9;i++){rooms.push(R('n'+i,'방',i*3,1,3,3,'locked'));objs.push({id:'pl_n'+i,x:i*3+1,y:3,n:own['n'+i]?'이름 문패':'문패',own:own['n'+i],k:'n'+i})}
  rooms.push(R('corr2','복도',0,4,W,1));rooms.push(R('st','계단',0,5,3,3));
- for(let i=1;i<9;i++){rooms.push(R('s'+i,'방',i*3,5,3,3,'locked'));objs.push({id:'pl_s'+i,x:i*3+1,y:5,n:own['s'+i]?'● 문패':'문패',own:own['s'+i],k:'s'+i})}
+ for(let i=1;i<9;i++){rooms.push(R('s'+i,'방',i*3,5,3,3,'locked'));objs.push({id:'pl_s'+i,x:i*3+1,y:5,n:own['s'+i]?'이름 문패':'문패',own:own['s'+i],k:'s'+i})}
  objs.push({id:'tally',x:0,y:6,n:'벽 낙서'});
  return{name:'우리집 2층',w:W,h:9,wrap:4,rooms,doors:[[1,4,1,5]],objs,trig:[{x:1,y:7,to:'u1',tx:7,ty:8,n:'계단 ↓'}]}})()
 };
@@ -370,7 +371,7 @@ const RULES=[
 const HAND=["아이를 데리고 나오려면 그 방에 들어가야 합니다. 모두가 눈을 감고 기도할 때.","사진은 두 장. 두 장 다 가지고 나가십시오.","나올 때 문을 닫지 마십시오. 종탑에 사람이 보이면 아이를 안으십시오.","— 문"];
 const DOCS={
  agency:{t:"수칙서",src:'home',lines:()=>RULES.map(r=>({id:'r'+r.n,n:r.n,a:r.a,b:r.b}))},
- letter2:{t:"편지 2",src:'home',lines:()=>[{id:'l2a',a:"아직 빵 냄새만 난다면, 시간이 있습니다."},{id:'l2b',a:"아이의 이름을 종이에 적어 몸에 지니십시오."}]},
+ letter2:{t:"편지 2",src:'home',lines:()=>[{id:'l2a',a:"아직 빵 냄새만 난다면, 시간이 있습니다."},{id:'l2b',a:"아이의 이름을 종이에 적어 몸에 지니십시오."},{id:'l2c',a:"수칙서의 문장이 지난번과 다르다면, 그 줄에 표시해 두십시오. 저희가 고친 것이 아닙니다."}]},
  letter3:{t:"편지 3",src:'home',lines:()=>[{id:'l3a',a:"식탁에 케이크가 있다면 드시지 마십시오."},{id:'l3b',a:"이번이 저희가 보내는 마지막 편지입니다."}]},
  house:{t:"생활 규칙",lines:()=>["밥 먹기 전에는 다 같이 기도해요.","혼자 있지 않아요. 신부님이 데리러 갈게요.","닫힌 방에는 들어가지 않아요.","잘못했을 때는 도망가지 말고 말해요. 잘못은 고칠 수 있어요.","다음에도 우리집을 잘 찾아오면, 2층에 내 방이 생겨요."].map((a,i)=>({id:'h'+i,a}))},
  diary:{t:"그림일기",lines:()=>["5월 12일 맑음. 키가 큰 신부님이 손을 잡아 주었다. 우리집에 간다고 했다.","5월 13일 흐림. 엄마가 울었다. 일주일 동안 어디 갔었냐고 했다.","5월 15일 맑음. 수녀님은 신부님이 보이면 안 보일때까지 계속 쳐다본다.","5월 17일 (검은 크레파스로 덧칠됨)","(날짜 없음) ⟦I⟧가 알려 준 주문. ■■ ■■■ ■■■■. 세 번 부르고 뒤를 보면 안 된대.","(날짜 없음) 오늘은 우리집 가는 날. 우리집은 어른은 안 된대."].map((a,i)=>({id:'d'+i,a}))},
@@ -416,9 +417,9 @@ function render0(){const m=M(),el=$('map');let h='';
  h+=`<div id="me" class="${S.carry?'carry':''}" style="left:${S.x*T+7}px;top:${S.y*T+7}px;width:${T-14}px;height:${T-14}px"></div>`;
  el.style.width=m.w*T+'px';el.style.height=m.h*T+'px';el.innerHTML=h;art();cam();hud()}
 function cam(){if(artOn())return artCam();const v=$('view'),m=M(),W=v.clientWidth,H=v.clientHeight;const cx=m.wrap!==undefined?W/2-S.x*T-T/2:Math.min(0,Math.max(W-m.w*T,W/2-S.x*T-T/2)),cy=Math.min(0,Math.max(H-m.h*T,H/2-S.y*T-T/2));$('map').style.transform=`translate(${m.w*T<W&&m.wrap===undefined?(W-m.w*T)/2:cx}px,${m.h*T<H?(H-m.h*T)/2:cy}px)`}
-function oname(o){if(o.k&&o.k===S.revK)return'● 문패';if(o.k==='n0'&&visit()>=3)return'◐ 문패';return o.n}
+function oname(o){if(o.k&&o.k===S.revK)return'불 켜진 문패';if(o.k==='n0'&&visit()>=3)return'새기다 만 문패';return o.n}
 function hud0(){const m=M(),r=roomAt(m,S.x,S.y);$('place').textContent=m.name+(r?' · '+(r.id==='closed'&&S.inClosed?'어두운 방':r.name):'');
- $('phase').innerHTML=REAL()?`<span>${M().name} · ${S.days?S.days+'일 지남':'첫날'}</span>`:`<span>${S.esc?'숨이 차다':PH[S.phase]+' 무렵'}</span>`;
+ $('phase').innerHTML=REAL()?`<span>${S.days?S.days+'일 지남':'첫날'}</span>`:`<span>${S.esc?'숨이 차다':PH[S.phase]+' 무렵'}</span>`;
  towerDraw();
  $('tint').style.opacity=REAL()?0:Math.max(0,(S.hol-20)/100).toFixed(2);
  let snd='';if(S.map==='u1'){if(S.esc){snd=S.esc.open&&S.esc.t<S.esc.at?'뒤에서 문 닫히는 소리… 아주 천천히':towerUp()&&S.carry?'콕콕… 계단을 내려오는 소리':towerUp()?'':'절뚝… 뒤에서, "잘못은 고칠 수 있어"'}else{for(const n of npcs()){const d=Math.abs(n.x-S.x)+Math.abs(n.y-S.y);if(d<=5&&n.id==='nun')snd=d<=2?'콕, 콕. 바로 곁에서 발끝 소리':'콕콕… '+dir(n)+' 발끝 소리';if(d<=5&&n.id==='priest'&&!snd)snd='절뚝… '+dir(n)+' 끄는 소리'}if(!snd&&S.y<=6)snd='개구리 울음. 늪 쪽이 시끄럽다'}if(S.esc&&S.y<=8)snd=(croak()?'개구리 울음이 귀를 채운다':'개구리 소리가 멎었다')+(snd?' / '+snd:'')}
@@ -442,7 +443,7 @@ function step0(nx,ny){const m=M(),r0=roomAt(m,S.x,S.y);
   if(S.esc){S.esc.t+=S.carry?2:1;const out=r&&(r.k==='out'||r.k==='water');
    if(out&&towerUp()&&!S.carry&&!S.roofTurn)return end('종탑','바깥으로 나서자 종탑 꼭대기가 한 번 반짝였다. 누가 이쪽을 내려다보고 있었다. 그다음은 기억나지 않는다.');
    if(S.esc.t>=S.esc.at+30&&S.carry)return end('따라잡힘','아이를 안고 달렸다. 내 발소리 사이사이에 발끝 소리가 끼어들었다. "그 아이, 내려놓으세요." 아이 귀에는 닿지 않을 만큼 낮은 목소리였다.');
-   if(ny===0){if(!S.carry)return end('혼자 나옴','늪을 건넜다. 두 팔이 가벼웠다. 손에는 사진 두 장만 남아 있었다.');const a=S.got.length+(S.hand?1:0)+(S.seen.readName?1:0);
+   if(ny===0){if(!S.carry)return end('혼자 나옴','늪을 건넜다. 두 팔이 가벼웠다. 손에는 사진 두 장만 남아 있었다.');const a=S.got.length+(S.hand?1:0)+(S.seen.readName?1:0)+(S.seen.laceName?1:0);
     return a>=3?end('되찾음','개구리 소리를 밟으며 걸어 들어간다. 뒤를 돌아보려는 아이의 눈을 덮어 주었다. 속눈썹이 손바닥을 간질였다. 눈을 떴을 때에는 도로 위였다.'):a>=1?end('되찾았지만','늪을 건넜다. 아이의 손을 꼭 쥐고. 집에 온 뒤로 아이는 가끔 밤에 현관 앞에 서 있다. 맨발로.'):end('늪에서 놓침','개구리 소리 한가운데서 팔이 가벼워졌다. 눈을 떴을 때에는 도로 위였다. 품에 물기만 남아 있었다.')}}
   else{if(S.steps%35===0&&S.phase<5){S.phase++;say(PH[S.phase]+'. 어디선가 종이 한 번 울렸다.'+(S.phase===2?' 높은 계단을 오르는 발끝 소리가 위로 멀어진다.':S.phase===3?' 발끝 소리가 계단을 내려온다.':''))}
    if(ny===0){say('한 발을 넣자 늪이 발목을 붙잡았다. 이대로는 건널 수 없다.');S.y=3}}
@@ -512,12 +513,12 @@ const OBJ={
  pbed:()=>{if(!P())return'부모의 침대. 한쪽만 이불이 젖혀져 있다.';sleepAsk('home');return'침대에 눕는다…'},
  desk:()=>(give('diary'),'책상 위에 그림일기장이 펼쳐져 있다. 크레파스가 종이에 눌어붙어 있다. 문서에 추가했다.'),
  fridge:()=>(give('notice'),'냉장고 문에 가정통신문이 자석으로 붙어 있다. 확인란이 비어 있다. 문서에 추가했다.'),
- cal:()=>S.days?`동그라미에서 오늘까지 손가락으로 칸을 세어 본다. ${S.days+7}일.`:'달력의 그날에 빨간 동그라미가 쳐져 있다. 펜이 같은 자리를 몇 번이나 돌았다.',
- fam:()=>S.stage>=6?'가족사진이 바뀌어 있다. 아이는 모르는 정원에서 웃고 있고, 내가 서 있던 자리에는 개나리가 피어 있다.':'가족사진. 다 같이 찍은 것 중에는 이게 마지막이다. 아이는 카메라를 보지 않고 있다.',
- htable:()=>S.stage>=5?'아무도 차리지 않은 케이크가 식탁 가운데 놓여 있다. 칼자국 하나 없는데, 아직 따뜻하다.':'식탁. 아이 의자를 아직 밀어 넣지 못했다.',
+ cal:()=>S.days?'달력의 빨간 동그라미 뒤로, 칸마다 연필로 작은 꽃이 그려져 있다. 오늘 칸까지. 꽃을 그린 사람은 이 집에 없다.':'달력의 그날에 빨간 동그라미가 쳐져 있다. 펜이 같은 자리를 몇 번이나 돌았다.',
+ fam:()=>S.stage>=6?'가족사진이 바뀌어 있다. 아이는 모르는 정원에서 웃고 있고, 내가 서 있던 자리에는 개나리가 피어 있다.':'가족사진. 아이만 카메라 옆 어딘가를 보고 있다. 액자 유리에 지문이 하나. 소독약 냄새가 난다.',
+ htable:()=>S.stage>=5?'아무도 차리지 않은 케이크가 식탁 가운데 놓여 있다. 칼자국 하나 없는데, 아직 따뜻하다.':'식탁. 아이 의자 등받이에 흰 레이스 한 줄이 감겨 있다. 매듭이 아주 곱다.',
  drain:()=>S.stage>=4?'하수구 깊은 데서 개구리가 운다. 이 동네에는 논도 늪도 없다.':'하수구. 물 내려가는 소리뿐.',
  mail:()=>{if(!P())return'문 앞. 아무것도 없다. 부모가 먼저 치운 것 같다.';S.letters++;if(S.letters===1){give('agency');return'현관문 앞에 보낸 사람이 없는 봉투가 놓여 있다. 우표도 소인도 없는 봉투 안에 기관 수칙서가 들어 있다. 문서에 추가했다.'}if(S.letters<=3&&S.days>=7*(S.letters-1)){give('letter'+S.letters);return'봉투가 또 와 있다. 지난번보다 글씨가 급하다. 문서에 추가했다.'}S.letters--;return'문 앞에 아무것도 없다.'},
- hstair:()=>{if(!P()){choices('','엘리베이터를 타고 내려가 순찰차로 돌아갈까?',[['지구대로 간다',()=>{S.map='station';S.x=2;S.y=9;render();say('지구대 주차장. 순찰차 엔진이 아직 따뜻하다.')}],['조금 더 본다',()=>say('조금 더 둘러보기로 했다.')]]);return'엘리베이터 버튼에 불이 들어온다.'}return'엘리베이터. 버튼을 눌러도 불이 들어오지 않는다. 지금 바깥에 볼일은 없다.'},
+ hstair:()=>{if(!P()){choices('','엘리베이터를 타고 내려가 순찰차로 돌아갈까?',[['지구대로 간다',()=>{S.map='station';S.x=2;S.y=9;render();say('지구대 주차장. 순찰차 엔진이 아직 따뜻하다.')}],['조금 더 본다',()=>say('조금 더 둘러보기로 했다.')]]);return'엘리베이터 버튼에 불이 들어온다.'}return'엘리베이터. 버튼을 눌러도 불이 들어오지 않는다. 층수 표시등에 잠깐 꽃 모양이 떴다가 꺼진다.'},
  kwin:()=>'작은 창. 반투명 유리라 바깥은 그림자로만 보인다.',
  intercom:()=>'인터폰. 화면이 꺼져 있다.',
  shelf:()=>'책장. 아이가 풀다 만 수수께끼 책이 꽂혀 있다. 앞쪽 몇 쪽에는 답이 적혀 있고, 다음 쪽 첫 줄에 연필 자국이 있다.',
@@ -539,7 +540,7 @@ const OBJ={
  gtable:()=>'잔디밭 테이블에 찻잔이 아이 수만큼 엎어져 있다. 잔 바닥마다 이름 대신 꽃이 그려져 있다.',
  bench:()=>'정원 벤치. 눈을 뜬 자리라서인지, 앉은 자국이 내 몸에 맞다.',
  marks:()=>'문틀에 키를 잰 눈금이 일곱 줄 있다. 이서, 민희, 선재, 박영, 선우, 주은, 준. 가장 높은 눈금은 내 정수리보다 위에 있다.'+(visit()>=1?' 맨 아래에 새 연필 선이 하나 더 있다. 이름은 없다.':' 그 위로는 더 없다.'),
- oven:()=>S.phase===3?'화덕에서 빵이 익는다. 요즘 원래 집 부엌에서 나던 냄새가 여기서 오는 거였다.':'벽돌 화덕에 손을 대 본다. 불은 없는데 벽돌이 사람 체온만큼 따뜻하다.',
+ oven:()=>S.phase===3?'화덕에서 빵이 익는다. 요즘 집 부엌에서 나던 냄새가 여기서 오는 거였다.':'벽돌 화덕에 손을 대 본다. 불은 없는데 벽돌이 사람 체온만큼 따뜻하다.',
  sink:()=>'법랑 개수대 위 창으로 숲이 보인다. 나무 꼭대기들 너머로 종탑 끝만 뾰족하게 나와 있다.',
  cup:()=>'찬장에 이 빠진 법랑 컵이 아이 수만큼 있고, 끝에 큰 컵 두 개가 손잡이를 맞대고 있다.',
  bread:()=>'빵 바구니에 체크무늬 천이 덮여 있다. 천을 들추자 햇볕에 마른 냄새가 먼저 올라왔다.',
@@ -566,13 +567,13 @@ const OBJ={
  line:()=>'빨랫줄에 아이 옷과 시트가 마르고 있다. 바람은 없는데 시트 자락이 천천히 부풀었다 가라앉는다.',
  veg:()=>'텃밭에 상추와 딸기가 자란다. 흙이 유난히 검고 기름져서, 손가락으로 찔러 보니 속이 따뜻했다.',
  bird:()=>'새 물그릇에 물이 찰랑하다. 마시러 오는 새는 없고, 멀리서 개구리 소리만 들린다.',
- toys:()=>S.got.includes('rabbit')?'장난감 상자. 토끼 인형이 돌아와 있다. 귀를 꿰맨 실이 그대로다.':'손때 묻은 인형들 사이에서, 아이가 제일 아끼던 토끼만 보이지 않는다.',
+ toys:()=>S.got.includes('rabbit')?'장난감 상자. 토끼 인형이 돌아와 있다. 귀를 꿰맨 실이 그대로다.':'손때 묻은 인형들 사이에서 토끼 인형만 보이지 않는다. 상자 바닥에 마른 개나리 꽃잎이 한 장 깔려 있다.',
  dresser:()=>S.got.includes('draw')?'화장대. 거울에 그림이 다시 끼워져 있다. 어른 얼굴은 여전히 비어 있다.':S.stage>=4?'화장대. 거울에 끼워 두었던 아이 그림이 없다. 테이프 자국만 남았다.':'화장대 거울 틈에 아이가 그린 가족 그림이 끼워져 있다. 사람 수를 세어 보았다. 맞다.',
- tv:()=>'꺼진 TV 화면에 내 얼굴이 비친다. 일주일 동안 거울을 한 번도 보지 않았다는 걸 그제야 알았다.',
- hsofa:()=>S.stage>=5?'소파 쿠션에 모르는 이니셜이 수놓아져 있다. 실이 아직 새것이다.':'소파. 아이가 눕던 자리가 아직 조금 꺼져 있다.',
+ tv:()=>'꺼진 TV 화면에 거실이 비친다. 화면 속 창에는 레이스 커튼이 걸려 있다. 이 집 창에는 커튼이 없다.',
+ hsofa:()=>S.stage>=5?'소파 쿠션에 모르는 이니셜이 수놓아져 있다. 실이 아직 새것이다.':'소파. 아이가 눕던 자리에 실 한 올이 떨어져 있다. 흰 레이스 실이다.',
  shoe2:()=>S.got.includes('sneak')?'신발장. 운동화가 제자리에 있다. 밑창의 먼지는 털지 않았다.':'신발장에서 아이 운동화 자리 하나가 비어 있다. 다른 신발은 하나도 빠지지 않고 그대로다.',
  mirror:()=>'아무도 물을 틀지 않았는데 욕실 거울에 김이 서려 있다. 아래쪽에 작은 손바닥 자국이 하나 있다.',
- gpots:()=>'정원 화분 선반. 허리를 펴면 종탑이 똑바로 보인다. 몸을 숨길 만큼 높지는 않다.',
+ gpots:()=>'정원 화분 선반. 허리를 펴면 종탑이 똑바로 보인다. 종탑 창도 이쪽을 똑바로 본다.',
  tags:()=>'꽃 이름 팻말이 든 상자. 이름이 적힌 팻말 사이에 아무것도 안 적힌 팻말이 하나.',
  tally:()=>'계단참 벽에 연필 자국. '+tallyMarks(revN())+'. 옆에 왼쪽을 가리키는 화살표. 그 아래 까만 동그라미 하나가 줄로 그어져 있다.'+(visit()>=1?' 마지막 획만 연필 색이 다르다. 그 앞의 획들은 지우개로 문지른 자국 위에 다시 그어져 있다.':''),
  touch:()=>{if(!(S.inv.phA&&S.inv.phB))return'손끝에 빈 액자 틀 두 개가 닿았다. 무언가 끼워야 할 자리 같다.';S.inv.photo=2;S.hol=Math.max(0,S.hol-5);render();return'사진 두 장을 빈 액자 틀에 차례로 대 보았다. 두 번째 사진을 대자 안쪽에서 이불 걷는 소리가 났다. 그 순간, 위층에서 들리던 모든 소리가 한꺼번에 멎었다.'},
@@ -687,7 +688,7 @@ const DLG={
   {p:5,c:()=>S.phase===5,t:()=>'주무시고 가세요. 이불 새로 빨았어요.',o:[
    ['고맙습니다.',ok('햇볕 냄새. 어릴 때 덮던 이불에서 나던 냄새다.',2)],
    ['여기서 자면 어떻게 됩니까?',ok('"일어나면 집이에요."')]]},
-  {p:4,c:()=>S.stage>=5,t:()=>'원래 집에서도 빵 냄새 나지 않아요?',o:[
+  {p:4,c:()=>S.stage>=5,t:()=>'댁에서도 빵 냄새 나지 않아요?',o:[
    ['…납니다.',ok('"그쵸."',3)],['모르겠습니다.',ok('"곧 나실 거예요."')]]},
   {p:4,c:()=>S.hol>=50,t:()=>'안색이 좋아지셨어요. 처음 오셨을 땐 입술이 하얬는데.',o:[
    ['네, 좋네요.',ok('신부가 손등으로 이쪽 이마를 짚어 보았다. 열은 없었다.',4)],
@@ -770,11 +771,11 @@ function cakeAsk(){choices('','케이크가 놓여 있다. 한 조각 먹을까.
 function checkEject(){if(S.hol>=85){S.eject++;S.hol=45;if(S.eject>=2)return end('빈손','눈을 감고 그 집을 떠올렸다. 정원 벤치까지는 보였다. 식탁 앞에 내 의자가 없었다. 다음 날 밤부터는 꽃 냄새도 나지 않았다.');wake(true)}}
 function askDoor(){choices('','방을 나왔다. 사진 두 장이 손에 땀으로 붙어 있다. 문은 어떻게 할까.',[['열어 둔 채 간다',()=>startEsc(true)],['닫고 간다',()=>startEsc(false)]])}
 function startEsc(open){S.esc={open,t:0,at:open?26:8};say(open?'문을 열어 둔 채 거실로 나왔다. 부엌을 지나 뒷문까지.':'문을 닫았다. 등 뒤가 조용하다. 내 숨소리를 누가 세고 있는 것 같았다.');render()}
-function sleepAsk(where){choices('',where==='home'?'눈을 감으면 그 집 꽃 냄새가 먼저 올 것 같다.':'여기서 잠들면 원래 집에서 깬다. 그 사이에 일주일이 흘러가 있을 것이다.',[['잠든다',()=>where==='home'?enterU():wake(false)],['일어난다',()=>say('몸을 일으켰다.')]])}
-function enterU(){if(!S.inv.smile)return say(P()?'눈을 감아도 잠이 오지 않는다. 아이 침대가 자꾸 눈에 밟힌다.':'잠이 오지 않는다. 증거물 봉투를 먼저 확인해야 할 것 같다.');if(visit()>=5)return end('아이 방 완성','정원 벤치에서 눈을 떴다. 2층에서 불 켜지는 소리. 창가에서 아이가 손을 흔든다. 처음 보는 잠옷이다. 문패의 이름은 끝내 읽을 수 없었다.');const had=S.docs.some(d=>DOCS[d].src==='home');S.map='u1';S.x=6;S.y=27;S.phase=0;S.esc=null;S.carry=false;S.inClosed=false;S.entered=true;S.scN=0;S.scAt=S.steps;render();say(had?'꽃 냄새가 숨보다 먼저 들어왔다. 정원 벤치였다. 주머니에 넣어 둔 기관 문서가 없다. 원래 집에 두고 온 모양이다.':'꽃 냄새가 숨보다 먼저 들어왔다. 정원 벤치였다.')}
+function sleepAsk(where){choices('',where==='home'?'눈을 감으면 그 집 꽃 냄새가 먼저 올 것 같다.':'눈을 감으면 꽃 냄새가 멀어진다. 깨어 보면 또 며칠이 지나 있을 것이다.',[['잠든다',()=>where==='home'?enterU():wake(false)],['일어난다',()=>say('몸을 일으켰다.')]])}
+function enterU(){if(!S.inv.smile)return say(P()?'눈을 감아도 잠이 오지 않는다. 아이 침대가 자꾸 눈에 밟힌다.':'잠이 오지 않는다. 증거물 봉투를 먼저 확인해야 할 것 같다.');if(visit()>=5)return end('아이 방 완성','정원 벤치에서 눈을 떴다. 2층에서 불 켜지는 소리. 창가에서 아이가 손을 흔든다. 처음 보는 잠옷이다. 문패의 이름은 끝내 읽을 수 없었다.');const had=S.docs.some(d=>DOCS[d].src==='home');S.map='u1';S.x=6;S.y=27;S.phase=0;S.esc=null;S.carry=false;S.inClosed=false;S.entered=true;S.scN=0;S.scAt=S.steps;render();say(had?'꽃 냄새가 숨보다 먼저 들어왔다. 정원 벤치였다. 주머니에 넣어 둔 기관 문서가 없다. 집에 두고 온 모양이다.':'꽃 냄새가 숨보다 먼저 들어왔다. 정원 벤치였다.')}
 function wake0(ej){if(S.hand&&!ej)S.got.push(S.hand);S.hand=null;S.rev=0;S.revK=null;S.days+=7;S.stage=Math.min(7,S.stage+1);S.map=BASE();S.x=P()?10:4;S.y=P()?2:6;S.esc=null;S.carry=false;S.inClosed=false;
  $('fade').innerHTML=`<div style="font-size:13px;color:#aaa">우리집 → ${M().name}</div><p style="margin:0;font-size:22px;line-height:1.5">${ej?'식탁에 내 자리가 없었다.<br>':''}눈을 떴다.<br>${P()?'아이 침대 옆 바닥이다.':'숙직실 간이침대 위다.'}</p><div class="box"><div style="font-size:13px;color:#aaa">달력</div><div style="font-size:36px;font-weight:700">+7일</div><div style="color:#ccc">하룻밤 잤을 뿐인데</div></div><div class="box"><div style="font-size:13px;color:#aaa">${P()?'집이 달라졌다':'동료가 전한 그 집 소식'}</div><div>${['','','','','욕실 하수구에서 개구리 소리가 난다.','식탁에 아무도 차리지 않은 케이크가 있다.','가족사진 하나가 바뀌어 있다.','현관에서 아이 방까지 노란 꽃잎이 떨어져 있다.'][S.stage]||'빵 냄새가 난다. 오븐은 켠 적이 없다.'}</div></div><div class="box">${P()?'현관문 앞을 확인해 보자.':'반장 자리와 사물함실을 확인해 보자.'}</div><button class="go" id="up">일어나기</button>`;
- show('fade');$('up').onclick=()=>{show('play');render();say(P()?'원래 집. 발바닥에 닿는 마룻바닥이 차갑다.':'지구대. 형광등이 깜빡인다.')}}
+ show('fade');$('up').onclick=()=>{show('play');render();say(P()?'집이다. 발바닥에 닿는 마룻바닥이 차갑다.':'지구대. 형광등이 깜빡인다.')}}
 /* ---- good-ending box outro. The otherworld is a tunnel book inside the 우리집 model: swamp, garden, house and
    church stand as paper layers behind the model's front, which has a round window cut in it. The layers spread, the
    player walks out through the window, the layers fold together like an accordion, the walls fold up, the roof shuts,
@@ -1004,7 +1005,7 @@ function endScreen(t,body){const f=$('fade'),cv=window.EFX_LAST;window.EFX_LAST=
  const r=typeof efxRng==='function'?efxRng([...t].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)>>>0):Math.random,edge=(n,a,b,j)=>Array.from({length:n+1},(_,i)=>[a+(b-a)*i/n,j()]);
  const jt=()=>(r()*1.6).toFixed(2),top=edge(18,0,100,jt).map(([x,y])=>`${x.toFixed(1)}% ${y}%`),bot=edge(18,100,0,jt).map(([x,y])=>`${x.toFixed(1)}% ${(100-y).toFixed(2)}%`);
  const clip=`polygon(${[...top,...bot].join(',')})`,tilt=((r()-.5)*2.4).toFixed(2);
- f.className='scr endv';f.innerHTML=`<div class="eb"></div><div class="slip" style="clip-path:${clip};rotate:${tilt}deg"><div class="tag">우리집 · 엔딩</div><h2>${esc(t)}</h2><p>${esc(body)}</p></div>${window.JUST_OPEN?'<p class="opened">어딘가에서 다른 문이 열리는 소리가 났다.</p>':''}<button class="go" id="again">처음으로</button>`;window.JUST_OPEN=false;
+ f.className='scr endv';f.innerHTML=`<div class="eb"></div><div class="slip" style="clip-path:${clip};rotate:${tilt}deg"><div class="tag">우리집</div><h2>${esc(t)}</h2><p>${esc(body)}</p></div>${window.JUST_OPEN?'<p class="opened">어딘가에서 다른 문이 열리는 소리가 났다.</p>':''}<button class="go" id="again">처음으로</button>`;window.JUST_OPEN=false;
  if(cv){f.querySelector('.eb').appendChild(cv)}else f.querySelector('.eb').classList.add('none');
  show('fade');$('again').onclick=()=>{f.className='scr';show('title')}}
 function chars(t){let i=0;return t.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<span class="c" style="--i:${i++}">${esc(c)}</span>`).join('')+'</span>').join(' ')}

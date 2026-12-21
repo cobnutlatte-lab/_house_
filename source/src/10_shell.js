@@ -18,18 +18,18 @@ function loadSave(){const o=store.get(SAVE_K,null);if(!o||o.v!==1||!o.route)retu
 function titleRefresh(){const o=store.get(SAVE_K,null);$('contBtn').hidden=!o;
  if(o){const v=Math.floor((o.days||0)/7);$('contSub').textContent=`${RNAME[o.route]||''} · ${v+1}번째 밤 · ${MAPS[o.map]?NMs(MAPS[o.map].name,o):''}`}
  const e=store.get(END_K,{});let n=0,all=0;for(const r in ENDS){all+=ENDS[r].length;n+=(e[r]||[]).filter(x=>ENDS[r].includes(x)).length}
- $('tnote').textContent=n?`본 엔딩 ${n} / ${all}`:'베타 버전입니다. 진행은 이 기기에 저장됩니다.';
+ $('tnote').textContent=n?`본 엔딩 ${n} / ${all}`:'진행은 이 기기에 저장됩니다.';
  for(const b of document.querySelectorAll('.route[data-route]'))b.classList.remove('arm');
  const open=routeOpen();for(const b of document.querySelectorAll('.route[data-route]')){const r=b.dataset.route,sp=b.querySelector('span');if(sp&&!sp.dataset.t)sp.dataset.t=sp.textContent;
   const lk=r!=='child'&&!open;b.classList.toggle('lock',lk);b.setAttribute('aria-disabled',lk?'true':'false');if(sp)sp.textContent=lk?'아직 이 문은 열리지 않는다.':sp.dataset.t}}
 function routeOpen(){const e=store.get(END_K,{});return!!(e.child&&e.child.length)||!!store.get(DEV_K,0)}
 const NMs=(t,o)=>String(t).replace(/⟦G⟧/g,LOST[(o.lost|0)%2].g);
-function startLine(){return S.route==='parent'?'아이 방이다. 일주일째 아무도 이 이불을 개지 않았다.':S.route==='police'?'지구대 상황실. 반장은 이 사건만 맡으면 다들 침대에서 사진을 찾는다고 했다. 웃으면서 한 말은 아니었다.':'내 방. 저녁이다. 집 안이 조용하다.'}
+function startLine(){return S.route==='parent'?'아이 방이다. 일주일째 이불이 그대로다. 베개만 누가 매일 두드려 놓은 것처럼 볼록하다.':S.route==='police'?'지구대 상황실. 반장은 이 사건만 맡으면 다들 침대에서 사진을 찾는다고 했다. 웃으면서 한 말은 아니었다.':'내 방. 저녁이다. 집 안이 조용하다.'}
 function newGame(b){if(b.classList.contains('lock'))return;const has=!!store.get(SAVE_K,null);
  if(has&&!b.classList.contains('arm')){for(const x of document.querySelectorAll('.route.arm'))x.classList.remove('arm');b.classList.add('arm');return}
  store.del(SAVE_K);S=fresh(b.dataset.route);show('play');render();say(startLine())}
 $('contBtn').onclick=()=>{const s=loadSave();if(!s){store.del(SAVE_K);return titleRefresh()}S=s;show('play');SCid='';render();say('이어서. '+(REAL()?M().name:PH[S.phase]+' 무렵')+'.')};
-{let n=0,tm=0;$('th1').onclick=()=>{const now=Date.now();n=now-tm<600?n+1:1;tm=now;if(n>=7){n=0;const v=!store.get(DEV_K,0);store.set(DEV_K,v?1:0);titleRefresh();$('tnote').textContent=v?'시험용 메뉴 켬':'시험용 메뉴 끔'}}}
+{let n=0,tm=0;$('th1').onclick=()=>{const now=Date.now();n=now-tm<600?n+1:1;tm=now;if(n>=7&&/[?&]dev\b/.test(location.search)){n=0;const v=!store.get(DEV_K,0);store.set(DEV_K,v?1:0);titleRefresh();$('tnote').textContent=v?'시험용 메뉴 켬':'시험용 메뉴 끔'}}}
 function menu(){sheet('menu',`<div class="who">메뉴</div><button class="ch" id="m1">이어서 하기</button><button class="ch" id="mS">소리 ${OPT.snd?'켜짐':'꺼짐'}</button><button class="ch" id="mB">글자 크기 ${OPT.big?'크게':'보통'}</button><button class="ch" id="m4">타이틀로 (여기까지 저장됨)</button>${store.get(DEV_K,0)?'<button class="ch" id="mD" style="font-size:13px;color:#777">시험용 메뉴</button>':''}`);
  $('m1').onclick=closeSheets;$('mS').onclick=()=>{OPT.snd=OPT.snd?0:1;applyOpt();menu()};$('mB').onclick=()=>{OPT.big=OPT.big?0:1;applyOpt();menu()};
  $('m4').onclick=()=>{saveNow();closeSheets();show('title')};if($('mD'))$('mD').onclick=devMenu}

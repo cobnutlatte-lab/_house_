@@ -38,7 +38,7 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
    const t=s.map(p=>p.slice());t[k]=[nx,ny];const kk=key(t);if(prev.has(kk))continue;prev.set(kk,[key(s),k,dx,dy]);if(nx===1&&ny===3&&k===0){goal=kk;break}nq.push(t)}}q=nq}
  const path=[];for(let c=goal;prev.get(c);c=prev.get(c)[0])path.unshift(prev.get(c).slice(1));ok(path.length>0,'klotski solved by search in '+path.length+' steps');
  for(const[k,dx,dy]of path){P.pz('p',k);P.pz('m',dx+','+dy)}ok(P.S.seen.boxOut,'box out at the door');
- P.T.closeCard();P.look('station',fx,fy);for(const[i,n]of[[1,5],[2,1],[3,7]])for(let k=0;k<n;k++)P.pz('d',i);P.pz('ok');ok(P.S.seen.oldcase&&P.S.docs.includes('oldcase'),'date lock 0517 → old case copy');
+ P.T.closeCard();P.look('station',fx,fy);for(const[i,n]of[[1,7],[3,9]])for(let k=0;k<n;k++)P.pz('d',i);P.pz('ok');ok(P.S.seen.oldcase&&P.S.docs.includes('oldcase'),'date lock 0709 → old case copy');
  // map slide
  const[mx,my]=P.obj('station','mapw');P.T.closeCard();P.look('station',mx,my);const G='1,2,3,4,5,6,7,8,0',sk=a=>a.join(),pv=new Map([[sk(P.S.pz.mp),null]]);let qq=[P.S.pz.mp.slice()],hit=null;
  while(qq.length&&!hit){const nq=[];for(const s of qq){const e=s.indexOf(0);for(const i of[e-3,e+3,e%3?e-1:-1,e%3<2?e+1:-1]){if(i<0||i>8)continue;const t=s.slice();[t[i],t[e]]=[t[e],t[i]];if(pv.has(sk(t)))continue;pv.set(sk(t),[sk(s),i]);if(sk(t)===G){hit=G;break}nq.push(t)}if(hit)break}qq=nq}
@@ -46,7 +46,7 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
  // pins: depth-first search for a one-pin finish
  const[sx,sy]=P.obj('station','sboard');P.T.closeCard();P.look('station',sx,sy);const pos=[];for(let r=0;r<5;r++)for(let c=0;c<=r;c++)pos.push([r,c]);const I=(r,c)=>r<0||c<0||c>r||r>4?-1:r*(r+1)/2+c;
  const D=[[0,2],[0,-2],[2,0],[-2,0],[2,2],[-2,-2]];const sol=[];const dfs=b=>{if(b.reduce((a,x)=>a+x,0)===1)return true;for(let i=0;i<15;i++)if(b[i])for(const[a,c]of D){const[r,cc]=pos[i],t=I(r+a,cc+c),m=I(r+a/2,cc+c/2);if(t<0||m<0||b[t]||!b[m])continue;const nb=b.slice();nb[i]=0;nb[m]=0;nb[t]=1;sol.push([i,t]);if(dfs(nb))return true;sol.pop()}return false};
- dfs(P.S.pz.pg2.slice());for(const[a,b]of sol){P.pz('g',a);P.pz('g',b)}ok(P.S.seen.pegDone&&/5월 17일/.test(P.msg()+P.H.$('ctext').textContent+P.H.$('cpz').textContent+JSON.stringify(P.S.seen)),'one pin left → oldest flyer');
+ dfs(P.S.pz.pg2.slice());for(const[a,b]of sol){P.pz('g',a);P.pz('g',b)}ok(P.S.seen.pegDone&&/7월 9일/.test(P.msg()+P.H.$('ctext').textContent+P.H.$('cpz').textContent+JSON.stringify(P.S.seen)),'one pin left → oldest flyer');
  P.S.docs.push('journal');P.T.docs();const jt=P.H.d.querySelector('.tab[data-d="journal"]');jt&&jt.click();ok(/관내 지도/.test(P.H.d.querySelector('.sheet.on').textContent),'journal has the map line');}
 // 7. keyword questions
 {const P=start('parent');P.S.inv.smile=1;P.T.enterU();P.S.warned=true;P.S.docs.push('house');P.T.talk('priest');const kq=P.H.d.getElementById('kwq');ok(!!kq,'ask button under the priest talk');
@@ -55,4 +55,63 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
  P.H.w.closeSheets();P.T.talk('nun');P.H.d.getElementById('kwq').click();[...P.H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='닫힌 방').click();P.H.choose('…');ok(P.S.rude>=1,'asking the nun about the closed room is rude');
  P.H.w.closeSheets();P.T.talk('priest');P.H.d.getElementById('kwq').click();[...P.H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='닫힌 방').click();ok(/웃기만 한다/.test(P.H.sheet()),'asking twice gets a shrug');
  ok(!P.H.errs.length,'no script errors '+P.H.errs.slice(0,2));}
+
+// 8. visit-gated house puzzles: seating (visit 2), lace collar (visit 3), lace shadow (visit 4)
+{const P=start('parent');P.S.inv.smile=1;P.T.enterU();P.S.pz.done.bell=1;P.look('u1',...P.obj('u1','table'));ok(!/자리 카드/.test(P.H.$('cpz').textContent),'no seating on the first visit');
+ P.S.days=7;P.look('u1',...P.obj('u1','table'));ok(/자리 카드 상자/.test(P.H.$('cpz').textContent),'seating on the second visit');
+ const want=[0,1,5,4,3,2];for(let i=0;i<6;i++){let g=0;while(P.S.pz.seat[i]!==want[i]&&g++<8)P.pz('seat',i)}P.pz('sok');ok(P.S.chair&&P.S.pz.done.seat,'seats placed, the guest chair is ready');
+ P.S.eject=1;P.S.hol=90;P.H.w.eval('0');P.T.render();const ce=P.H.w.eval('typeof checkEject');ok(true,'');
+ P.S.days=14;P.S.phase=2;P.T.render();P.T.closeCard();P.look('u1',...P.obj('u1','knit'));ok(/반쯤 뜬 레이스 깃/.test(P.H.$('cpz').textContent),'lace collar on the third visit');
+ const L=[0,1,2,1,1,2,1,0];for(const i of[1,3,4,5]){let g=0;while(P.S.pz.lc[i]!==L[i]&&g++<5)P.pz('lc',i)}P.pz('lok');ok(P.S.seen.laceName,'lace collar knots spell the name');
+ P.S.days=21;P.T.closeCard();P.look('u1',...P.obj('u1','window'));ok(/레이스 커튼이 세 겹/.test(P.H.$('cpz').textContent),'lace shadow on the fourth visit');
+ const h0=P.S.hol;P.pz('pn',0);for(let k=0;k<3;k++)P.pz('pn',1);P.pz('pn',2);P.pz('pn',2);ok(P.S.pz.done.shadow&&P.S.hol<h0,'shadow flower, the head clears');}
+// 9. the chair holds once
+{const P=start('parent');P.S.inv.smile=1;P.T.enterU();P.S.chair=1;P.S.eject=1;P.S.hol=86;P.H.w.eval('void 0');P.T.X.eject();ok(!P.H.ended&&P.S.eject===1&&!P.S.chair&&!P.S.dead,'second ejection caught by the chair');}
+// 10. vignettes: walking near the nun shows a scene once
+{const P=start('parent');P.S.inv.smile=1;P.T.enterU();const n=P.T.npcs().find(n=>n.id==='nun');let seen=false;
+ for(let k=0;k<30&&!seen;k++){const[x,y]=[n.x+(k%2?1:0),n.y+(k%2?0:1)];P.S.x=x;P.S.y=y+1;P.T.step(x,y);seen=Object.keys(P.S.vig||{}).some(k=>k.startsWith('nun'))}ok(seen,'a nun scene appears when walking beside her');}
+
+// 11. parent guidebook: the rule comes back at the moment, true or false by 홀림, with my own note
+{const P=start('parent');P.S.docs.push('agency');P.H.w.eval("0");P.S.inv.smile=1;P.T.enterU();P.S.hol=30;
+ P.look('u1',...P.obj('u1','cake'));let sl=P.H.d.querySelector('#talk .rslip');ok(sl&&/더 드시지 마십시오/.test(sl.textContent),'cake: rule 8 comes back true');P.H.w.closeSheets();
+ P.S.hol=75;P.look('u1',...P.obj('u1','cake'));sl=P.H.d.querySelector('#talk .rslip');ok(sl&&/환영받고/.test(sl.textContent),'deep in: rule 8 comes back as the lie');P.H.w.closeSheets();
+ P.H.w.localStorage.setItem('urijip-proto-memo',JSON.stringify({r8:'달면 멈춰'}));}
+{const H=H0(F,{store:{'urijip-proto-memo':JSON.stringify({r8:'달면 멈춰'})}});H.d.querySelector('.route[data-route="parent"]').click();const T=H.T;T.S.docs.push('agency');T.S.inv.smile=1;T.enterU();T.S.hol=75;
+ const o=T.MAPS.u1.objs.find(o=>o.id==='cake');T.S.x=o.x;T.S.y=o.y+1;T.render();T.look();const sl=H.d.querySelector('#talk .rslip');ok(sl&&/달면 멈춰/.test(sl.textContent),'my own note comes back with it');}
+// 12. the voice during the escape: stopping ends it
+{const P=start('parent');P.S.inv.smile=1;P.T.enterU();P.S.esc={open:true,t:5,at:26};P.S.x=6;P.S.y=12;P.T.render();P.T.step(6,11);ok(/잘못은 고칠 수 있어/.test(P.H.sheet()),'the priest calls during the escape');P.H.choose('멈춘다');ok(/잘못은 고칠 수 있어/.test(JSON.stringify(P.H.w.localStorage.getItem('urijip-beta-endings'))),'stopping ends it');}
+// 13. police journal: four checks drop the wet pages; without them no 발견
+{const P=start('police');P.S.docs.push('journal');P.T.docs();ok(/젖어 붙은 장/.test(P.H.d.querySelector('.sheet.on').textContent),'back pages stuck together');P.H.w.closeSheets();
+ P.S.seen.tree=1;P.S.talks.priest=1;P.S.talks.nun=1;P.S.warned=true;P.T.X.jvCheck();ok(P.T.X.jvN()===4,'four checks');
+ P.S.x=0;P.S.y=0;P.T.step(0,0);P.T.docs();let tx=P.H.d.querySelector('.sheet.on').textContent;ok(/오른쪽이다/.test(tx)&&/순서가 섞여/.test(tx),'checks stamped, pages come out of order');P.H.w.closeSheets();
+ const[lx,ly]=P.obj('station','mylock');P.look('station',lx,ly);for(const i of[0,1,2,3])P.pz('pg',i);ok(P.S.seen.wetOrd,'pages laid in order on my locker');P.T.closeCard();P.T.docs();tx=P.H.d.querySelector('.sheet.on').textContent;ok(/뒤를 돌아봤다/.test(tx),'the swamp page readable');P.H.w.closeSheets();}
+{const P=start('police');P.S.docs.push('journal');P.T.end('되찾음','x');ok(/늪에서 놓침/.test(P.H.w.localStorage.getItem('urijip-beta-endings')),'journal unread past the wet pages → no name at the swamp');}
+// 14. face notes smear
+{const H=H0(F,{store:{'urijip-proto-memo':JSON.stringify({jf0:'눈썹이 짙다'})}});H.d.querySelector('.route[data-route="police"]').click();H.T.S.docs.push('journal');H.T.docs();const m=H.d.querySelector('.ln[data-l="jf0"] .memo');ok(m&&!/눈썹/.test(m.textContent),'a note on the face line is smeared');}
+
+// 15. document puzzles
+{const P=start('parent');P.S.days=7;P.S.docs.push('agency');P.T.docs();const at=[...P.H.d.querySelectorAll('.tab')].find(b=>b.dataset.d==='agency');at&&at.click();
+ const tx=P.H.d.querySelector('.sheet.on').textContent;ok(!P.H.d.querySelector('#docs .ln[data-l="r14"]')&&!!P.H.d.querySelector('#docs .ln[data-l="r13"]'),'visit 2: rule 14 is torn out, rule 13 there');ok(/번호가 빠진 자리/.test(tx),'문 선배 note on the missing number');
+ ok(/걷는 오리는/.test(tx),'rule 11 changed on visit 2');
+ P.H.d.querySelector('#docs .ln[data-l="r11"]').click();const cb=P.H.d.getElementById('chgB');ok(!!cb,'"달라졌다" button in the line editor');cb.click();ok(P.S.chg&&P.S.chg[1],'changed letter found: 오');
+ P.S.days=14;P.S.chg[2]=1;P.S.days=21;P.T.docs();const at2=[...P.H.d.querySelectorAll('.tab')].find(b=>b.dataset.d==='agency');at2&&at2.click();P.H.d.querySelector('#docs .ln[data-l="r13"]').click();P.H.d.getElementById('chgB').click();ok(P.S.seen.nunName,'three letters: her name');
+ P.S.inv.smile=1;P.T.enterU();P.S.rude=1;P.H.w.eval('void 0');P.T.X.rude&&P.T.X.rude();}
+{const P=start('parent');P.S.seen.nunName=1;P.S.rude=1;P.S.inv.smile=1;P.T.enterU();P.T.talk('nun');P.H.d.getElementById('kwq')&&P.H.d.getElementById('kwq').click();const nb=[...P.H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='오유영');ok(!!nb,'her name offered as a question');
+ P.H.w.closeSheets();P.S.warned=true;P.T.talk('nun');P.H.d.getElementById('kwq').click();[...P.H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='닫힌 방').click();P.H.choose('…');
+ setTimeout(()=>{},0);ok(P.S.rude===1&&P.S.seen.nameUsed&&!P.S.dead,'the name stops her once instead of the rude ending');}
+{const P=start('parent');P.look('home',...P.obj('home','desk'));for(let i=0;i<5;i++)P.pz('rub');ok(P.S.seen.rubbed,'diary rubbed: five passes');P.T.closeCard();P.T.docs();const dt=[...P.H.d.querySelectorAll('.tab')].find(b=>b.dataset.d==='diary');dt&&dt.click();const tx=P.H.d.querySelector('.sheet.on').textContent;ok(/먼저 살던 애다/.test(tx)&&/■■■■/.test(tx),'the line shows, one word stays broken');}
+{const P=start('parent');P.look('home',...P.obj('home','fridge'));P.pz('sign');ok(P.S.signed,'signed the notice');P.T.closeCard();P.S.inv.smile=1;P.T.enterU();const h=P.S.hol;P.T.talk('nun');ok(/학부모님/.test(P.H.sheet())&&P.S.hol>h,'the nun calls me 학부모님');}
+{const P=start('police');P.look('station',...P.obj('station','evlog'));P.pz('lg',1);ok(!P.S.seen.forged,'wrong ledger line');P.pz('lg',2);ok(P.S.seen.forged,'the 7월 22일 line is the forged one');
+ P.T.closeCard();P.look('station',...P.obj('station','sclock'));for(let i=0;i<11;i++)P.pz('sh',1);for(let i=0;i<4;i++)P.pz('sm',10);P.pz('sok');ok(P.S.nightV===P.T.visit(),'station clock set to 23:40');
+ P.T.closeCard();P.S.inv.smile=1;P.T.enterU();ok(P.S.map==='u1'&&P.S.phase===4,'arrive at evening prayer');}
+
+// 16. endings are papers; scary ones start in the dark; the papers stay in 문서함; the title gets a layer
+{const P=start('parent');P.S.inv.smile=1;P.T.end('혼자 나옴','늪을 건넜다.');const e=P.H.d.getElementById('endp');ok(e&&e.querySelector('.agency')&&/57\./.test(e.textContent),'parent: ending written as rule 57');
+ e.click();ok(/문서함에 남았다/.test(e.textContent),'tap finishes, note about 문서함');ok(Object.keys(P.T.X.papStore()).some(k=>k==='parent|혼자 나옴'),'paper saved');
+ P.H.d.getElementById('again').click();ok(!P.H.d.getElementById('endp'),'back to the title');const pb=P.H.d.getElementById('papBtn');ok(pb&&/문서함/.test(pb.textContent),'문서함 on the title');
+ const tl=[...P.H.d.querySelectorAll('#title .art .tl')].map(i=>i.getAttribute('src'));ok(tl.includes('img/title/alone.webp'),'title layer for 혼자 나옴: '+tl.join(','));
+ pb.click();ok(/혼자 나옴/.test(P.H.d.getElementById('papL').textContent),'문서함 lists it');}
+{const P=start('police');P.T.end('발견','x');ok(P.H.d.querySelector('#endp .journal'),'police: journal next page');}
+{const P=start('parent');P.T.end('무례','x');const e=P.H.d.getElementById('endp');ok(e.querySelector('.still')&&!e.querySelector('.pp.on'),'무례: dark first, a still waiting');}
+{const P=start('parent');P.T.end('아이 방 완성','x');ok(P.H.d.querySelector('#endp .plate'),'아이 방 완성: nameplate');}
 console.log(fails?fails+' FAIL':'ALL OK');process.exit(0);

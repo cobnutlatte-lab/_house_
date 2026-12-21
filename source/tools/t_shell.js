@@ -1,6 +1,6 @@
 const H0=require('./h');const P='/home/user/beta/index.html';
 (async()=>{let H=H0(P);const{d,$,T}=H;const ok=(c,m)=>console.log(c?'ok  ':'FAIL',m);
-ok($('contBtn').hidden,'no continue on fresh');ok(/베타/.test($('tnote').textContent),'note');
+ok($('contBtn').hidden,'no continue on fresh');ok(/이 기기에 저장/.test($('tnote').textContent),'note');ok(!/베타/.test(d.getElementById('title').textContent),'no beta label on the title');
 d.querySelector('.route[data-route="parent"]').click();T.S.days=3;T.S.ho=2;T.render();
 const e=T.S;await new Promise(r=>setTimeout(r,900));
 const raw=H.w.localStorage.getItem('urijip-beta-save-1');ok(raw&&JSON.parse(raw).route==='parent','saved');

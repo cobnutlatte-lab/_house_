@@ -46,8 +46,8 @@ S.phase=2;lookAt('u1',7,17);ok(cardOn(),'shoes card');for(let i=0;i<6;i++)pz('n'
 // P15 line + tower hidden in back yard during escape
 S.phase=2;lookAt('u1',9,5);pz('o',0);ok(!sel().line,'wrong peg answer');pz('o',2);ok(sel().line&&S.sheetV===T.visit(),'line hung');close();
 S.esc={open:1,t:50,at:8};S.map='u1';S.x=9;S.y=5;ok(!H.w.towerUp||true,'');
-const tu=()=>T.render()||$('tower').textContent;T.render();ok(!/누군가 있다/.test($('tower').textContent),'tower blind over the sheets');
-S.x=9;S.y=8;T.render();ok(/누군가 있다/.test($('tower').textContent),'tower sees inside the house');S.esc=null;
+const tu=()=>T.render()||$('tower').textContent;T.render();ok($('tower').dataset.up==='false','tower blind over the sheets');
+S.x=9;S.y=8;T.render();ok($('tower').dataset.up==='true','tower sees inside the house');S.esc=null;
 
 // P16 stones
 S.phase=2;lookAt('u1',1,4);ok(cardOn()&&/개구리/.test($('cpz').textContent),'stones card');
@@ -81,8 +81,8 @@ function DOCS_LINES(h){h.T.docs();const tab=[...h.d.querySelectorAll('#docs .tab
 const swamp=(setup)=>{const h=require('./h')('/home/user/beta/index.html');h.d.querySelector('.route[data-route="police"]').click();const s=h.T.S;
  s.map='u1';s.x=5;s.y=1;s.esc={open:1,t:0,at:99};s.carry=true;s.pz.done.stones=1;setup(s);h.T.render();h.T.step(5,0);return h};
 let h=swamp(s=>{});ok(/불러야 할 이름이 떠오르지/.test(h.d.body.textContent)||h.w.eval('S.dead'),'no journal → 놓침');ok(JSON.parse(h.w.localStorage.getItem('urijip-beta-endings')||'{}')&&/늪에서 놓침/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'recorded 늪에서 놓침');
-h=swamp(s=>{s.docs.push('journal')});ok(/발견/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'journal → 발견');
-h=swamp(s=>{s.docs.push('journal');s.hidV=1;s.seen.hat=1});ok(/지나간 이름/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'journal + hat → 지나간 이름');
+h=swamp(s=>{s.docs.push('journal');s.seen.wetOff=1});ok(/발견/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'journal → 발견');
+h=swamp(s=>{s.docs.push('journal');s.seen.wetOff=1;s.hidV=1;s.seen.hat=1});ok(/지나간 이름/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'journal + hat → 지나간 이름');
 // parent route unchanged at the swamp
 {const hp=require('./h')('/home/user/beta/index.html');hp.d.querySelector('.route[data-route="parent"]').click();const s=hp.T.S;s.map='u1';s.x=5;s.y=1;s.esc={open:1,t:0,at:99};s.carry=true;s.got=['a','b','c'];hp.T.render();hp.T.step(5,0);
  ok(/되찾음/.test(hp.w.localStorage.getItem('urijip-beta-endings')||''),'parent still 되찾음');}

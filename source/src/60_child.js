@@ -34,8 +34,8 @@ KP.blocks={ui:()=>{const z=PZD();if(z.done.k4)return'<p class="pzh">1층 한 칸
   if(a==='t'){v=+v;if(z.k4[v])return;if(z.k4s<0){z.k4s=v;return}const s=z.k4s;z.k4s=-1;const adj=(s%6===v%6&&Math.abs(s-v)===6)||(Math.floor(s/6)===Math.floor(v/6)&&Math.abs(s-v)===1);
    if(!adj||s===v)return;z.k4[s]=z.k4[v]=1;z.k4n++;
    const free=[];z.k4.forEach((c,i)=>{if(!c)free.push(i)});const can=free.some(i=>free.includes(i+6)||(i%6<5&&free.includes(i+1)));
-   if(!can){z.done.k4=1;return free.length?'더 놓을 데가 없다. 빈칸이 '+free.length+'개 남았는데 서로 붙어 있지 않다. 원래 집에서 가져온 블록은 조금 크다.':''}return}
-  if(a==='stop'){if(z.k4n<4)return'아직 몇 개 안 놓았다.';z.done.k4=1;return'아무리 돌려 놓아도 한 칸이 남을 것 같다. 1층 그 자리만 비워 두었다. 원래 집에서 가져온 블록은 조금 크다.'}
+   if(!can){z.done.k4=1;return free.length?'더 놓을 데가 없다. 빈칸이 '+free.length+'개 남았는데 서로 붙어 있지 않다. 내 방에서 가져온 블록은 조금 크다.':''}return}
+  if(a==='stop'){if(z.k4n<4)return'아직 몇 개 안 놓았다.';z.done.k4=1;return'아무리 돌려 놓아도 한 칸이 남을 것 같다. 1층 그 자리만 비워 두었다. 내 방에서 가져온 블록은 조금 크다.'}
   if(a==='clr'){z.k4=null;return'블록이 무너졌다. 소리가 집 안에 오래 남았다.'}}};
 // K5 문틀 눈금: 키를 잰다 (방문마다 한 번)
 KP.marks={ui:()=>S.seen.k5V===visit()?'':`<div class="pzrow">${btn('m',0,'문틀에 등을 대고 키를 잰다','go')}</div>`,
@@ -90,7 +90,7 @@ const enterU6=enterU;enterU=function(){if(!CH())return enterU6();
 const WAKEC=['엄마가 울었다. 일주일 동안 어디 갔었냐고 했다.','현관에 내 실내화가 진흙투성이로 놓여 있다. 엄마가 아무 말도 안 했다.','선생님이 가정통신문을 또 주었다. 엄마가 냉장고에 붙였다.','엄마가 내 방 문 앞에서 잔다. 문틈으로 숨소리가 들린다.','아빠가 내 키를 쟀다. 문틀 눈금이 하나 늘었는데, 이름을 안 썼다.'];
 const wake06=wake0;wake0=function(ej){if(!CH())return wake06(ej);
  S.rev=0;S.revK=null;S.days+=7;S.stage=Math.min(7,S.stage+1);S.map='home';S.x=10;S.y=2;S.esc=null;S.carry=false;S.inClosed=false;
- $('fade').innerHTML=`<div style="font-size:13px;color:#aaa">우리집 → 원래 집</div><p style="margin:0;font-size:22px;line-height:1.5">눈을 떴다.<br>내 방 침대다.</p><div class="box"><div style="font-size:13px;color:#aaa">달력</div><div style="font-size:36px;font-weight:700">+7일</div><div style="color:#ccc">하룻밤 잤을 뿐인데</div></div><div class="box"><div style="font-size:13px;color:#aaa">그동안</div><div>${WAKEC[(visit()-1)%WAKEC.length]}</div></div><button id="up" class="go">일어난다</button>`;
+ $('fade').innerHTML=`<p style="margin:0;font-size:22px;line-height:1.5">눈을 떴다.<br>내 방 침대다.</p><div class="box"><div style="font-size:13px;color:#aaa">달력</div><div style="font-size:36px;font-weight:700">+7일</div><div style="color:#ccc">하룻밤 잤을 뿐인데</div></div><div class="box"><div style="font-size:13px;color:#aaa">그동안</div><div>${WAKEC[(visit()-1)%WAKEC.length]}</div></div><button id="up" class="go">일어난다</button>`;
  show('fade');$('up').onclick=()=>{show('play');render();say('내 방. 저녁이다. 집 안이 조용하다.')}};
 const ce6=checkEject;checkEject=function(){if(CH()){S.hol=HOLC(S.hol);return}return ce6()};
 const as6=afterStep;afterStep=function(){if(CH())return;return as6()};
