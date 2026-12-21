@@ -41,3 +41,4 @@ const CREDITS=`<h2>음악 · 글꼴</h2>
  b.style.cssText='margin:10px auto 0;display:block;background:transparent;border:0;color:#9c95a8;font:inherit;font-size:12px;text-decoration:underline';
  const anchor=$('papBtn')||$('tnote');anchor.parentNode.appendChild(b);
  b.onclick=()=>{const el=document.createElement('div');el.id='papL';el.innerHTML=CREDITS.replace(/<p>/g,'<p style="color:#cbbfa9;font-size:13.5px;line-height:1.6;margin:0 0 8px">')+'<button class="it" id="crX">닫기</button>';document.body.appendChild(el);$('crX').onclick=()=>el.remove()}}}
+if(typeof __X!=='undefined')Object.defineProperty(__X,'kidv',{get(){return KIDV},set(v){KIDV=v}});

@@ -88,5 +88,5 @@ function papList(){const p=papStore(),L=Object.values(p).sort((a,b)=>a.at-b.at),
 try{titleExtras()}catch(e){}
 if(typeof __X!=='undefined'){__X.papStore=papStore}
 // 대화창 초상: img/portrait/<priest|nun>.webp가 있으면 흰 원 위에 얹는다(없으면 흰 원 그대로)
-{const c0=choices;choices=function(who,text,opts){c0(who,text,opts);try{const k=who===NAMES.nun?'nun':who===NAMES.priest?'priest':null;const el=document.querySelector('#talk .portrait');if(!k||!el)return;
+{const c0=choices;choices=function(who,text,opts){c0(who,text,opts);try{const w=String(who||''),k=/수녀/.test(w)?'nun':/신부/.test(w)?'priest':null;const el=document.querySelector('#talk .portrait');if(!k||!el)return;
  const base=getComputedStyle(el).backgroundImage;el.style.backgroundImage=`url(img/portrait/${k}.webp)`+(base&&base!=='none'?','+base:'');el.style.backgroundSize='cover'+(base&&base!=='none'?',auto':'');el.style.backgroundPosition='center top'}catch(e){}}}
