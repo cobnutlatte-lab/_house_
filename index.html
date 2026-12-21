@@ -1413,6 +1413,15 @@ function devMenu(){menu0();const b=$('m6');b.insertAdjacentHTML('afterend','<but
 document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
 applyOpt();titleRefresh();
 
+/* ---- 12 타이틀 제목: 책 표지처럼. 작은 머리글 + 넓게 띄운 명조 제목 + 가는 줄 */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#title .art{padding-top:max(26px,env(safe-area-inset-top))}
+#title[data-tv="A"] h1{font:500 40px/1 "Noto Serif KR",serif;letter-spacing:.45em;text-shadow:0 1px 6px #0007;padding-left:.45em}
+#title[data-tv="A"] .tsub{order:-1;margin:0 0 12px;font:500 11px/1 "Noto Serif KR",serif;letter-spacing:.5em;color:#e8dcc4bb}
+#title[data-tv="A"] h1::after{content:"";display:block;width:56px;height:1px;margin:14px auto 0;background:#e8dcc488}
+</style>`);
+{const t=$('title');t.dataset.tv='A';const h=$('th1');if(h&&!$('tsub')){const s=document.createElement('p');s.className='tsub';s.id='tsub';s.textContent='늪 건너 신부님 댁';h.insertAdjacentElement('afterend',s)}}
+
 /* ==== 베타: 문서 (수칙서 전문, 편지, 반장 이야기, 문태석 수사 일지) ==== */
 {const B={};for(const r of RULES)if(r.b)B[r.n]=r.b;
  const R=[
@@ -2290,6 +2299,28 @@ const CREDITS=`<h2>음악 · 글꼴</h2>
  b.onclick=()=>{const el=document.createElement('div');el.id='papL';el.innerHTML=CREDITS.replace(/<p>/g,'<p style="color:#cbbfa9;font-size:13.5px;line-height:1.6;margin:0 0 8px">')+'<button class="it" id="crX">닫기</button>';document.body.appendChild(el);$('crX').onclick=()=>el.remove()}}}
 if(typeof __X!=='undefined')Object.defineProperty(__X,'kidv',{get(){return KIDV},set(v){KIDV=v}});
 
+/* ---- 54 화면 겉모습: 집·지구대(현실)는 지금처럼 흰 바탕, 우리집 안에서는 상세 카드와 같은 크림색 종이와 갈색 */
+document.head.insertAdjacentHTML('beforeend',`<style>
+#play header,#panel,.sheet,.pad button,.sm button,.ib,.big,.ch,.tab{transition:background-color .6s,border-color .6s,color .6s}
+#app.uri{--bg:#efe4cf}
+#app.uri #play header{background:#f3ead8;border-bottom-color:#c9b48f}
+#app.uri #place{color:#3b2a18}#app.uri #phase{color:#7a6248}
+#app.uri .ib{background:#fbf6ea;border-color:#b9a27c}#app.uri .ib svg{stroke:#5a3a22}
+#app.uri #panel{background:#f3ead8;border-top-color:#c9b48f}
+#app.uri #msg{color:#3b2a18}
+#app.uri .pad button{background:#fbf6ea;border-color:#b9a27c;color:#5a3a22}
+#app.uri .big{background:#5a3a22;border-color:#5a3a22;color:#f8efdc}
+#app.uri .sm button{background:#fbf6ea;border-color:#b9a27c;color:#3b2a18}
+#app.uri .sheet{background:#fbf6ea;border-top-color:#5a3a22;color:#2e2116}
+#app.uri .ch{background:#fffaf0;border-color:#b9a27c}
+#app.uri .tab{background:#fffaf0;border-color:#b9a27c}#app.uri .tab.on{background:#5a3a22;border-color:#5a3a22;color:#f8efdc}
+#app.uri .portrait{border-color:#b9a27c}
+#view.artOn .chip.snd{box-shadow:0 0 0 1px #f4eee255}
+#title .art{overflow:hidden;background-size:auto 112%!important;background-position:50% 70%!important}
+#title .art .tl{top:-8.4%!important;bottom:auto!important;height:112%!important}
+</style>`);
+{const r54=render;render=function(){const v=r54.apply(this,arguments);try{$('app').classList.toggle('uri',!!(S&&!REAL()))}catch(e){}return v}}
+
 /* ---- 60 child route: 지우 plays. No threat. Puzzles K1–K5 make the house prettier (홀림 up), K6–K7 are dull and lonely
    and bring it down. Endings: 귀가 (name tag from this trip, 홀림 under 50, swamp outside 정원 놀이), 2층 방 (홀림 85+ at
    bedtime, or the fifth trip), 발견됨 (wave at the gray adult beyond the garden fence, third trip on), 종탑 (the swamp
@@ -2959,7 +2990,7 @@ try{titleExtras()}catch(e){}
 if(typeof __X!=='undefined'){__X.papStore=papStore}
 // 대화창 초상: img/portrait/<priest|nun>.webp가 있으면 흰 원 위에 얹는다(없으면 흰 원 그대로)
 {const c0=choices;choices=function(who,text,opts){c0(who,text,opts);try{const w=String(who||''),k=/수녀/.test(w)?'nun':/신부/.test(w)?'priest':null;const el=document.querySelector('#talk .portrait');if(!k||!el)return;
- const base=getComputedStyle(el).backgroundImage;el.style.backgroundImage=`url(img/portrait/${k}.webp)`+(base&&base!=='none'?','+base:'');el.style.backgroundSize='cover'+(base&&base!=='none'?',auto':'');el.style.backgroundPosition='center top'}catch(e){}}}
+ const base=getComputedStyle(el).backgroundImage;el.style.backgroundImage=`url(img/portrait/${k}.webp)`+(base&&base!=='none'?','+base:'');el.style.backgroundSize='150%'+(base&&base!=='none'?',auto':'');el.style.backgroundPosition='center 8%'}catch(e){}}}
 
 }
 </script>
