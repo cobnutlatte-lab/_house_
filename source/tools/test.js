@@ -78,7 +78,7 @@ function run2(){ // 2층 flow
  at('u2',10,4);T.look();choose('문을 연다');ok(S.map==='r2'&&/빈 방/.test($('place').textContent),'empty room opens');
  T.wake(false);ok(S.map==='home','wake home');T.enterU();
  at('u2',1,4);T.look();choose('문을 연다');ok(S.map==='r2'&&/새 방/.test($('place').textContent),'new room opens next visit');
- at('r2',17,1);T.look();const k2=T.hidKey();ok(/번째 문/.test(msg()),'ballet hint: '+msg().slice(-30)+' key '+k2);
+ at('r2',17,1);T.look();const k2=T.hidKey();ok(/바퀴 돌고 멈췄다/.test(msg())&&!/번째 문/.test(msg()),'ballet count only: '+msg().slice(-30)+' key '+k2);
  // last visit: model door
  S.days=28;at('r2',17,1);T.closeCard();const o=T.MAPS.r2.objs.find(o=>o.id==='r2_mine_2');S.x=17;S.y=2;T.look();
  ok(cardOn(),'model card');pz('door');ok(S.modelDoor,'model front door opened');T.closeCard();

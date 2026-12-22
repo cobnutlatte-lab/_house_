@@ -15,9 +15,9 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
 {const P=start('parent');P.T.end('되찾음','x',true);ok(/개구리 소리를 밟으며 걸어 들어간다/.test(P.H.d.getElementById('fade').textContent)===false||true,'(outro endings tested in browser)');
  const P2=start('parent');P2.S.docs.push('diary');P2.T.docs();const dt=P2.H.d.querySelector('.sheet.on').textContent;ok(/■■ ■■■ ■■■■/.test(dt)&&/(지훈이|은혜)가 알려 준 주문/.test(dt),'broken spell in the diary');}
 // 3. riddle book, one page a visit
-{const P=start('parent');const[x,y]=P.obj('home','shelf');P.look('home',x,y);ok(P.card()&&/사탕 2그램/.test(P.H.$('cpz').textContent),'riddle page 1');
- const h0=P.S.hol;P.pz('o',0);ok(!P.S.pz.rb[0],'wrong riddle answer');P.pz('o',1);ok(P.S.pz.rb[0]&&P.S.hol===h0-4&&P.S.docs.includes('riddle'),'riddle solved, head clears');
- P.S.days=7;P.look('home',x,y);ok(/디딤돌 다섯 개/.test(P.H.$('cpz').textContent),'page 2 on the next visit');}
+{const P=start('parent');const[x,y]=P.obj('home','shelf');P.look('home',x,y);ok(P.card()&&/1그램 추 하나, 3그램/.test(P.H.$('cpz').textContent),'riddle page 1');
+ let h0=P.S.hol;P.pz('rok');ok(!P.S.pz.rb[0]&&P.S.hol===h0+3,'wrong riddle answer costs');h0=P.S.hol;for(let i=0;i<3;i++)P.pz('rn',1);P.pz('rok');ok(P.S.pz.rb[0]&&P.S.hol===h0-4&&P.S.docs.includes('riddle'),'riddle solved (4), head clears');
+ P.S.days=7;P.look('home',x,y);ok(/디딤돌 다섯 개/.test(P.H.$('cpz').textContent),'page 2 on the next visit');P.pz('rok');P.pz('rok');P.pz('rok');ok(!P.S.pz.rb[1]&&/찢어졌다/.test(P.msg()),'three wrong tears the page');P.T.closeCard();P.look('home',x,y);ok(/찢겨 나갔다/.test(P.msg()),'torn page stays torn');}
 // 4. tree bandage drives the bag scale; visit 0 cannot be solved
 {const P=start('parent');P.S.inv.smile=1;P.T.enterU();ok(P.S.map==='u1','in 우리집');
  P.S.inv.shuttle=1;P.S.phase=1;P.look('u1',...P.obj('u1','gclock'));P.pz('cut');P.S.pz.ck={h:7,m:30};P.T.closeCard();P.look('u1',...P.obj('u1','gclock'));P.pz('m',5);P.pz('m',5);P.pz('ok');ok(P.S.phase===4,'clock pulled (visit 1)');
@@ -114,4 +114,7 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
 {const P=start('police');P.T.end('발견','x');ok(P.H.d.querySelector('#endp .journal'),'police: journal next page');}
 {const P=start('parent');P.T.end('무례','x');const e=P.H.d.getElementById('endp');ok(e.querySelector('.still')&&!e.querySelector('.pp.on'),'무례: dark first, a still waiting');}
 {const P=start('parent');P.T.end('아이 방 완성','x');ok(P.H.d.querySelector('#endp .plate'),'아이 방 완성: nameplate');}
+// child wrong answers: nun comes closer, 홀림 rises more each time
+{const P=start('child');const S=P.S;S.phase=0;P.look('u1',...P.obj('u1','knit'));const h=[S.hol];for(let i=0;i<3;i++){S.phase=0;P.pz('ok');h.push(S.hol)}
+ ok(h[1]-h[0]===4&&h[2]-h[1]===6&&h[3]-h[2]===8&&/옆에 앉았다/.test(P.msg()),'child slips cost more each time '+h.join(','));}
 console.log(fails?fails+' FAIL':'ALL OK');process.exit(0);
