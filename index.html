@@ -2139,11 +2139,8 @@ function chgPick(id){S.chg=S.chg||{};const v=[1,2,3].find(v=>visit()>=v&&!S.chg[
  S.chg[v]=1;const c=CHG[v];closeSheets();
  if(chgGot().length===3){S.seen.nunName=1;return say('「'+c.from+'」이 「'+c.to+'」로 바뀌어 있다. 바뀐 글자만 잉크가 마르지 않았다. 유, 영, 아. 누가 누구를 부르는 소리다. 무대 위 여자아이 얼굴이 떠올랐다. 수칙 2번이 떠올랐다. 이름을 묻지 마십시오.')}
  say('「'+c.from+'」이 「'+c.to+'」로 바뀌어 있다. 바뀐 글자 하나만 잉크가 마르지 않았다. '+c.ch+'.')}
-// 이름을 알면: 무례로 끝날 순간 한 번, 그 이름이 수녀를 멈춘다
-{const r0=rude0;rude0=function(t,n){if(false&&S&&F('nunName')&&!F('nameUsed')&&S.rude+(n||1)>=2){S.seen.nameUsed=1;say(NM(t)+' 수녀가 다가오는 순간, 입에서 그 이름이 먼저 나왔다. 수녀가 처음으로 발끝을 내렸다. 한참 뒤에 셔틀을 다시 들었다. 다시는 그 이름을 부르지 못할 것 같다.');return}return r0(t,n)}}
-if(typeof KW!=='undefined')KW.push({k:'name',n:'오유영',c:()=>F('nunName')&&!F('nameUsed'),
- nun:'(셔틀이 손에서 미끄러진다. 한참 뒤에, 아주 작게) 그 이름, 어디서 들었어요.',
- priest:'(웃음이 사라진다) 자매님 이름은 자매님 거예요. (다시 웃는다) 손님은 몰라도 돼요.'});
+// 이름은 69_pace에서: 알되 부르지 않는다(대화의 「유영」 「수환」)
+if(typeof KW!=='undefined')KW.push({k:'name',n:'유영',c:()=>F('nunName'),nun:'',priest:''});
 
 /* 3 그림일기 문지르기 (원래 집 아이 책상) */
 const RUB=['5월 17일 (검은 크레파스로 덧칠됨)','5월 17일 ■■■ ■■■ ■■ ■■■■ ■■.','5월 17일 신부님이 ■■■ ■■ ■■■■ ■■.','5월 17일 신부님이 ⟦I⟧랑 ■■ ■■■■ 왔다.','5월 17일 신부님이 ⟦I⟧랑 같이 ■■■■ 왔다.','5월 17일 신부님이 ⟦I⟧랑 같이 ■■■■ 왔다. ⟦I⟧는 우리집에 먼저 살던 애다.'];
@@ -2699,7 +2696,7 @@ const KSC=[
 if(typeof __X!=='undefined')Object.assign(__X,{kdAdd,kband,KSC,revN:()=>revN()});
 
 /* ---- 64 놀이방 벽의 레이스 나비 (아이·경찰). 수녀가 뜬 나비가 핀으로 꽂혀 있다. 핀 길이가 달라서 촛불을 옮기면 그림자가 저마다 다르게 움직인다.
-   벽의 바랜 자국은 오래 꽂혀 있던 나비 둘레만 빛이 바랜 것. 그림자를 전부 자국에 맞추면 비스듬한 불빛에 핀 아래 표본 라벨의 눌린 글씨가 읽힌다.
+   벽의 바랜 자국은 오래 꽂혀 있던 나비 둘레만 빛이 바랜 것. 그림자를 전부 자국에 맞추면 빈 자국 자리의 벽판이 열리고 표본 서랍이 나온다.
    나비는 일곱(쿠션·키 눈금의 일곱 아이)인데 자국은 여덟: 여덟 번째 핀에는 나비가 없고 라벨만 있다.
    아이: 그 라벨에 내 이름과 내일 날짜(홀림 −12, 그림일기 한 줄) / 경찰: ⟦G⟧ · 7월 9일(문태석 일지 확인 표시 하나 더) / 부모: 볼 수만 있다 */
 const MOTH={
@@ -2872,7 +2869,7 @@ function invPost(){{const sh=$('inv')&&$('inv').classList.contains('on')?$('inv'
  for(const el of sh.querySelectorAll('.slot, .it, li, span, div')){if(el.children.length)continue;const t=el.textContent.trim();
   if(/^무대 위 여자아이$/.test(t))el.textContent='무대 위 여자아이'+(F('nunName')?' · 유영':'')+' ('+BRK+')';
   if(/^놀이터의? 남자아이$/.test(t))el.textContent=t+(F('priName')?' · 수환':'')+' ('+BRK+')'}
- if((S.inv.phA||S.inv.phB)&&!sh.querySelector('#phBack')){const b=document.createElement('button');b.className='ch';b.id='phBack';b.textContent='사진 뒷면을 본다';sh.appendChild(b);b.onclick=photoBack}}}
+ if((S.inv.phA||S.inv.phB)&&!sh.querySelector('#phBack')){const b=document.createElement('button');b.className='ch';b.id='phBack';b.textContent='사진 뒷면을 본다';const cl=[...sh.querySelectorAll('button')].find(x=>x.textContent.trim()==='닫기');if(cl)(cl.closest('div')&&cl.closest('div')!==sh?cl.closest('div'):cl).before(b);else sh.appendChild(b);b.onclick=photoBack}}}
 function photoBack(){choices('사진 뒷면','뒷면에 연필 글씨가 두 자. 물에 번진 것처럼 뭉개져 있다. '+BRK+'. 앞면의 아이 얼굴과 같은 손으로 쓴 것 같다. 오래 들여다보면 읽힐 것 같다. 읽지 않는 게 좋겠다는 생각이 먼저 든다.',[
  ['사진을 넣어 둔다',()=>say('사진을 뒤집어 넣었다. 뭉개진 글자가 눈 안쪽에 남았다.')],
  ['끝까지 읽는다',()=>choices('사진 뒷면',BRK+'. 획이 하나씩 제자리로 돌아온다. 2층 아이들 소리가 뚝 그쳤다. 절뚝이는 소리와 발끝 소리가 동시에 멈췄다. 집 전체가 숨을 참는다.',[
@@ -2927,6 +2924,9 @@ const CALL='등 뒤에서 누가 다정하게 아이를 불렀다. 돌아보지 
  return e0(t,body,go)}}
 
 if(typeof __X!=='undefined')__X.pace={GATE,NB,setPiece};
+
+// 사람이 아닌 제목(저녁 기도, 사진 뒷면)에는 빈 초상 동그라미를 띄우지 않는다
+{const c0=choices;choices=function(who,text,opts){c0(who,text,opts);const w=String(who||'');if(w&&!/수녀|신부|엄마|아빠|아이|삼촌/.test(w)){const el=document.querySelector('#talk .portrait');if(el)el.remove()}}}
 
 /* ---- endings without the box outro: a picture, a paper/cloth transition drawn on one 2D canvas, a last picture,
    then the usual ending text. Canvas 2D only (no WebGL). Pictures are packed in img/end/*.webp sheets. Tap: skip to

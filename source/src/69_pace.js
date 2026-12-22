@@ -38,7 +38,7 @@ function invPost(){{const sh=$('inv')&&$('inv').classList.contains('on')?$('inv'
  for(const el of sh.querySelectorAll('.slot, .it, li, span, div')){if(el.children.length)continue;const t=el.textContent.trim();
   if(/^무대 위 여자아이$/.test(t))el.textContent='무대 위 여자아이'+(F('nunName')?' · 유영':'')+' ('+BRK+')';
   if(/^놀이터의? 남자아이$/.test(t))el.textContent=t+(F('priName')?' · 수환':'')+' ('+BRK+')'}
- if((S.inv.phA||S.inv.phB)&&!sh.querySelector('#phBack')){const b=document.createElement('button');b.className='ch';b.id='phBack';b.textContent='사진 뒷면을 본다';sh.appendChild(b);b.onclick=photoBack}}}
+ if((S.inv.phA||S.inv.phB)&&!sh.querySelector('#phBack')){const b=document.createElement('button');b.className='ch';b.id='phBack';b.textContent='사진 뒷면을 본다';const cl=[...sh.querySelectorAll('button')].find(x=>x.textContent.trim()==='닫기');if(cl)(cl.closest('div')&&cl.closest('div')!==sh?cl.closest('div'):cl).before(b);else sh.appendChild(b);b.onclick=photoBack}}}
 function photoBack(){choices('사진 뒷면','뒷면에 연필 글씨가 두 자. 물에 번진 것처럼 뭉개져 있다. '+BRK+'. 앞면의 아이 얼굴과 같은 손으로 쓴 것 같다. 오래 들여다보면 읽힐 것 같다. 읽지 않는 게 좋겠다는 생각이 먼저 든다.',[
  ['사진을 넣어 둔다',()=>say('사진을 뒤집어 넣었다. 뭉개진 글자가 눈 안쪽에 남았다.')],
  ['끝까지 읽는다',()=>choices('사진 뒷면',BRK+'. 획이 하나씩 제자리로 돌아온다. 2층 아이들 소리가 뚝 그쳤다. 절뚝이는 소리와 발끝 소리가 동시에 멈췄다. 집 전체가 숨을 참는다.',[
@@ -93,3 +93,6 @@ const CALL='등 뒤에서 누가 다정하게 아이를 불렀다. 돌아보지 
  return e0(t,body,go)}}
 
 if(typeof __X!=='undefined')__X.pace={GATE,NB,setPiece};
+
+// 사람이 아닌 제목(저녁 기도, 사진 뒷면)에는 빈 초상 동그라미를 띄우지 않는다
+{const c0=choices;choices=function(who,text,opts){c0(who,text,opts);const w=String(who||'');if(w&&!/수녀|신부|엄마|아빠|아이|삼촌/.test(w)){const el=document.querySelector('#talk .portrait');if(el)el.remove()}}}
