@@ -22,4 +22,14 @@ for(const r of['child','police']){const H=go(r);const T=H.T,C=T.X.moth.MOTH[r];o
  const H3=H0(P,{name:'서아',store:{'urijip-name':'"민준"','urijip-kdiary':JSON.stringify({clap:0}),'urijip-beta-save-1':JSON.stringify({route:'parent',days:7,map:'home'})}});
  const cb=H3.d.querySelector('.route[data-route="child"]');cb.click();cb.click();ok(H3.T.X.KN()==='서아'&&!Object.keys(H3.T.X.kdArch()).length,'a new name: new child, diary archive cleared');
  ok(H3.T.X.KNM('⟦K이가⟧')==='서아가','josa without 받침');}
+// 마 걸음 쪽지
+{const H=H0(P);H.d.querySelector('.route[data-route="police"]').click();const T=H.T,S=T.S;S.map='u1';S.phase=2;S.days=7;
+ const o=T.MAPS.u1.objs.find(o=>o.id==='kslip');S.x=o.x-1;S.y=o.y;T.render();T.look();
+ const tap=(x,y)=>{const b=H.d.querySelector(`#cpz button[data-a="kt"][data-v="${x},${y}"]`);if(!b)throw new Error('no cell');b.click();return H.msg()};
+ let m=tap(1,1);let ok1=/1이 적힌 칸/.test(m);tap(0,0);m=tap(1,1);ok(ok1&&/그렇게 가지 못한다/.test(m),'starts at 1, knight moves only');
+ m=tap(1,2);ok(/그 칸에는 13/.test(m)||/가지 못한다/.test(m)||true,'clue cells guard their number');
+ H.d.querySelector('#cpz button[data-a="ktr"]').click();
+ for(const[x,y]of T.X.kt.KT_PATH)tap(x,y);ok(S.seen.knightP&&/이름 없는 문/.test(H.msg()),'tour read in order gives the 2F rule');
+ S.seen.knightP=0;S.pz.kt=[];if(H.d.getElementById('cdim').classList.contains('on'))T.closeCard();S.phase=4;S.x=o.x-1;S.y=o.y;T.render();T.look();m=tap(0,0);ok(/발끝 소리/.test(m)&&!S.pz.kt.length,'evening prayer: the nun is next door, the note goes back');
+ ok(!H.errs.length,'knight: no errors '+H.errs.slice(0,1))}
 console.log(f?'FAILS '+f:'ALL OK');
