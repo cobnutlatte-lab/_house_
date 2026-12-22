@@ -45,9 +45,9 @@ function photoBack(){choices('사진 뒷면','뒷면에 연필 글씨가 두 자
    ['그만둔다',()=>{S.hol=Math.min(100,S.hol+8);say('사진을 엎었다. 그래도 집 안은 한참 조용했다.')}],
    ['읽는다',vanish]])]])}
 {const w0=bgmWant;bgmWant=function(){return window.URI_VANISH?null:w0()}}
-function vanish(){const nm=S.inv.phB?'지훈':'은혜';S.dead=true;clearInterval(walking);try{closeSheets()}catch(e){}try{store.del(SAVE_K)}catch(e){}
+function vanish(){S.dead=true;clearInterval(walking);try{closeSheets()}catch(e){}try{store.del(SAVE_K)}catch(e){}
  const el=document.createElement('div');el.id='vanish';el.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:9800;background:#000;color:#d8d2c6;display:flex;align-items:center;justify-content:center;padding:32px;font:17px/2 "Noto Serif KR",serif;text-align:center;opacity:0;transition:opacity 1.6s';
- el.innerHTML=`<div><p style="margin:0 0 1.4em">${nm}.</p><p style="margin:0;opacity:.0;transition:opacity 2s .9s" id="vn2">읽었다.</p></div>`;document.body.appendChild(el);
+ el.innerHTML=`<div><p style="margin:0 0 1.4em">${BRK}.</p><p style="margin:0;opacity:.0;transition:opacity 2s .9s" id="vn2">읽었다.</p></div>`;document.body.appendChild(el);
  requestAnimationFrame(()=>{el.style.opacity=1;setTimeout(()=>{const p=$('vn2');if(p)p.style.opacity=.75},400)});
  window.URI_VANISH=1;
  setTimeout(()=>{el.onclick=()=>{try{store.del(SAVE_K)}catch(e){}location.reload()};el.insertAdjacentHTML('beforeend','<span style="position:absolute;bottom:28px;left:0;right:0;font-size:12px;opacity:.35">　</span>')},3500)}
