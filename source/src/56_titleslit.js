@@ -2,7 +2,7 @@
    다 열린 틈은 좌우로 끌어 다른 줄을 볼 수 있다. 틈 속 문장은 본 엔딩에 따라 한 줄씩 달라진다(흐린 문장은 그대로).
    한 번 연 뒤로는 켤 때마다 저절로 벌어진다. 탭·Enter로도 조금씩 열린다. */
 const SLIT_K='urijip-slit';
-const SLIT_COLS=[{b:'아이가 이곳을',s:{child:'<em>지우</em>가 이곳을'}},{b:'「우리집」이라고'},{b:'부르더라도',s:{parent:'부르게 <em>되면</em>'}},{b:'고쳐 주지 마십시오',s:{police:'고쳐 주지 <em>못했습니다</em>'}}];
+const SLIT_COLS=[{b:'아이가 이곳을',s:{child:()=>`<em>${esc(KN())}</em>${KB()?'이가':'가'} 이곳을`}},{b:'「우리집」이라고'},{b:'부르더라도',s:{parent:'부르게 <em>되면</em>'}},{b:'고쳐 주지 마십시오',s:{police:'고쳐 주지 <em>못했습니다</em>'}}];
 document.head.insertAdjacentHTML('beforeend',`<style>
 #title .art{background:#8f8c92!important;padding:0!important;display:block!important;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #title .art>.nz,#title .art>.sx,#title .art>.slit,#title .art>.seam,#title .art>.shint,#title .art>.scap{position:absolute!important}#title .art>.nz{z-index:0!important}#title .art>.sx{z-index:1!important}#title .art>.slit{z-index:2!important}#title .art>.seam{z-index:2!important}
@@ -33,7 +33,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  let open=0,acc=0,cx=null,colX=[],cy=0,H=0,anim=0;
  const seen=()=>{const e=store.get(END_K,{});return{child:!!(e.child&&e.child.length),parent:!!(e.parent&&e.parent.length),police:!!(e.police&&e.police.length)}};
  function draw(){const s=seen();sbl.innerHTML=`<div class="sv">${SLIT_COLS.map(c=>`<span>${c.b}</span>`).join('<br>')}</div>`;
-  ssh.innerHTML=`<div class="sv">${SLIT_COLS.map((c,i)=>{let t=c.b;if(c.s)for(const r in c.s)if(s[r])t=c.s[r];return`<span data-i="${i}">${t}</span>`}).join('<br>')}</div>`;cx=null;place()}
+  ssh.innerHTML=`<div class="sv">${SLIT_COLS.map((c,i)=>{let t=c.b;if(c.s)for(const r in c.s)if(s[r])t=typeof c.s[r]==='function'?c.s[r]():c.s[r];return`<span data-i="${i}">${t}</span>`}).join('<br>')}</div>`;cx=null;place()}
  function measure(){const A=art.getBoundingClientRect();if(!A.width)return false;colX=[...ssh.querySelectorAll('span')].map(s=>{const r=s.getBoundingClientRect();return(r.left+r.right)/2-A.left});
   const k=ssh.querySelector('span[data-i="1"]').getBoundingClientRect();cy=(k.top+k.bottom)/2-A.top;H=k.height;if(cx===null)cx=colX[1];return true}
  function place(){if(!measure())return;const A=art.getBoundingClientRect(),w=38*open,h=H*.62+H*.5*open,P=(x,y)=>`${(x/A.width*100).toFixed(2)}% ${(y/A.height*100).toFixed(2)}%`;

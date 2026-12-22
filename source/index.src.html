@@ -380,7 +380,7 @@ const DOCS={
 let S;
 const $=id=>document.getElementById(id);
 const LOST=[{f:'김지훈',g:'지훈',i:'지훈이',ful:'을',fi:'이라는'},{f:'이은혜',g:'은혜',i:'은혜',ful:'를',fi:'라는'}];
-const NM=t=>{if(typeof S==='undefined'||!S)return String(t);const L=LOST[(S.lost|0)%2];return String(t).replace(/⟦F을⟧/g,L.f+L.ful).replace(/⟦F이라는⟧/g,L.f+L.fi).replace(/⟦F⟧/g,L.f).replace(/⟦G⟧/g,L.g).replace(/⟦I⟧/g,L.i)};
+const NM=t=>{t=KNM(String(t));if(typeof S==='undefined'||!S)return t;const L=LOST[(S.lost|0)%2];return String(t).replace(/⟦F을⟧/g,L.f+L.ful).replace(/⟦F이라는⟧/g,L.f+L.fi).replace(/⟦F⟧/g,L.f).replace(/⟦G⟧/g,L.g).replace(/⟦I⟧/g,L.i)};
 const esc=s=>NM(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let memos={};try{memos=JSON.parse(localStorage.getItem('urijip-proto-memo')||'{}')||{}}catch(e){}
 const saveMemo=()=>{try{localStorage.setItem('urijip-proto-memo',JSON.stringify(memos))}catch(e){}};
@@ -393,7 +393,7 @@ const JS=(w,a,b)=>{const c=String(w).trim().slice(-1).charCodeAt(0);return c>=0x
 const REAL=()=>S.map==='home'||S.map==='station';const BASE=()=>S.route==='police'?'station':'home';
 function roomAt(m,x,y){for(const r of m.rooms)if(x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h)return r;return null}
 function objAt(m,x,y){return m.objs.find(o=>x>=o.x&&x<o.x+(o.w||1)&&y>=o.y&&y<o.y+(o.h||1))}
-function npcs(){if(S.map!=='u1')return[];const g=S.phase===2&&!S.esc,a=[];const cn='지우';
+function npcs(){if(S.map!=='u1')return[];const g=S.phase===2&&!S.esc,a=[];const cn=KN();
  if(!S.carry)a.push(g?{id:'child',x:5,y:27,n:cn}:{id:'child',x:2,y:17,n:cn});
  if(S.esc)return a;
  a.push(g?{id:'priest',x:8,y:23,n:'신부'}:S.phase===1?{id:'priest',x:5,y:9,n:'신부'}:{id:'priest',x:7,y:13,n:'신부'});
@@ -733,7 +733,7 @@ function talk(id){
  let d;if(key==='kid'){d=pool[0];const n=(S.talks.kidA||0)+(S.talks.kidB||0);S.talks[id]=(S.talks[id]||0)+1;return choices('아이',KIDL[(n*5+(id==='kidB'?7:0))%KIDL.length],d.o)}
  const fresh=pool.filter(e=>!S.used.has(e));d=(fresh.length?fresh:pool).sort((a,b)=>b.p-a.p)[fresh.length?0:Math.floor(Math.random()*pool.length)];
  S.used.add(d);const text=d.t();S.talks[id]=(S.talks[id]||0)+1;
- choices(NAMES[id]||'지우',text,d.o)}
+ choices(NAMES[id]||KN(),text,d.o)}
 const SCENES=[
  {id:'pray',need:['nun','priest'],c:()=>S.phase===0||S.phase===4,l:[['신부','자매님, 오늘은 누가 기도 순서예요?'],['수녀','오빠 차례잖아. 어제 내가 했어.'],['신부','그랬나요.'],['','신부가 기도를 시작했다. 수녀는 고개를 숙이지 않고, 기도가 끝날 때까지 신부만 보았다.']]},
  {id:'bread',need:['nun','priest'],c:()=>S.phase===1,l:[['신부','자매님, 빵이 조금 탔어요.'],['수녀','탄 건 내가 먹을게. 아이들 접시에 올리지 마.'],['신부','제가 먹을게요.'],['수녀','오빠는 단 거 먹어.'],['','신부가 탄 빵을 집었다. 수녀가 그 손을 가만히 내려다보았다.']]},

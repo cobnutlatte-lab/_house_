@@ -19,24 +19,25 @@ const KD=[
  {id:'hat',cv:3,av:3,t:'⟦I⟧네 방을 찾았다. 2층에서 왼쪽으로만 가면서 이름 없는 문을 셌다. 문고리에 경찰 모자가 걸려 있었다. 아직 젖어 있었다.'}];
 const KDORD=['첫','두','세','네','다섯'];
 const kdLine=(e,v)=>({id:'k_'+e.id,a:`우리집 ${KDORD[Math.min(4,v)]} 번째. ${e.t}`});
-function kdAdd(id){S.kd=S.kd||{};if(S.kd[id]==null)S.kd[id]=visit()}
-const kdAdult=()=>KD.filter(e=>visit()>=e.av);
-const kdChild=()=>KD.filter(e=>S.kd&&S.kd[e.id]!=null);
+function kdAdd(id){S.kd=S.kd||{};if(S.kd[id]==null)S.kd[id]=visit();if(CH())try{kdArchAdd(id,S.kd[id])}catch(e){}}
+const kdAdult=()=>{const a=kdArch();return KD.filter(e=>visit()>=e.av||a[e.id]!=null)};
+const kdChild=()=>{const a=kdArch();return KD.filter(e=>(S.kd&&S.kd[e.id]!=null)||a[e.id]!=null)};
+const kdV=e=>S.kd&&S.kd[e.id]!=null?S.kd[e.id]:kdArch()[e.id]!=null?kdArch()[e.id]:e.cv;
 const KH=h=>{S.hol=Math.max(0,Math.min(100,S.hol+h))};
 if(typeof __X!=='undefined')__X.KD=KD;
 
 // 그림일기: 아이는 쓴 만큼, 부모는 방문이 거듭될수록. 경찰은 팩스 사본
 {const L0=DOCS.diary.lines;DOCS.diary.lines=()=>{const a=L0();if(!S)return a;
-  if(CH())return a.concat(kdChild().map(e=>kdLine(e,S.kd[e.id])));
-  if(S.route==='parent')return a.concat(kdAdult().map(e=>kdLine(e,e.cv)));return a}}
-DOCS.kdiary={t:'그림일기 사본',src:'home',lines:()=>[{id:'kx',a:'(팩스 첫 장, 보호자 메모) 몽유병 신고 아동 보호자가 보낸 그림일기 사본. 아이는 자고 일어나면 이걸 써 놓는다고 함.'}].concat(kdAdult().map(e=>kdLine(e,e.cv)))};
+  if(CH())return a.concat(kdChild().map(e=>kdLine(e,kdV(e))));
+  if(S.route==='parent')return a.concat(kdAdult().map(e=>kdLine(e,kdV(e))));return a}}
+DOCS.kdiary={t:'그림일기 사본',src:'home',lines:()=>[{id:'kx',a:'(팩스 첫 장, 보호자 메모) 몽유병 신고 아동 보호자가 보낸 그림일기 사본. 아이는 자고 일어나면 이걸 써 놓는다고 함.'}].concat(kdAdult().map(e=>kdLine(e,kdV(e))))};
 MAPS.station.objs.push({id:'fax',x:3,y:0,n:'팩스'});
 OBJ.fax=()=>{const n=kdAdult().length;if(!n)return'팩스기. 수신 대기 중. 몽유병 신고 철에 메모 한 장. 보호자가 아이 그림일기를 보내 주기로 함.';
  give('kdiary');const nw=n>(S.kdSeen|0);S.kdSeen=n;return nw?'팩스가 와 있다. 몽유병 신고 아동 보호자가 보낸 그림일기 사본. 크레파스 자국이 회색으로 뭉개져 있다. 못 보던 쪽이 섞여 있다.':'팩스 사본. 그림일기. 크레파스 자국이 회색으로 뭉개져 있다.'};
 {const d0=OBJ.desk;OBJ.desk=()=>{const t=d0();if(!S||S.route!=='parent')return t;const n=kdAdult().length;if(n>(S.kdSeen|0)){S.kdSeen=n;return'그림일기가 펼쳐져 있다. 못 보던 쪽이 있다. 크레파스 가루가 손끝에 묻어난다. 아직 따뜻하다.'}return t}}
 // 깨어날 때: 새 쪽이 생겼다
 {const w0=wake0;wake0=function(ej){w0(ej);const up=$('up');if(!up||!S)return;
-  if(CH()){if(kdChild().some(e=>S.kd[e.id]===visit()-1))up.insertAdjacentHTML('beforebegin','<div class="box"><div style="font-size:13px;color:#aaa">책상 위</div><div>그림일기가 펼쳐져 있다. 쓴 기억이 없는 쪽이 있다. 내 글씨다.</div></div>');return}
+  if(CH()){if(kdChild().some(e=>S.kd&&S.kd[e.id]===visit()-1))up.insertAdjacentHTML('beforebegin','<div class="box"><div style="font-size:13px;color:#aaa">책상 위</div><div>그림일기가 펼쳐져 있다. 쓴 기억이 없는 쪽이 있다. 내 글씨다.</div></div>');return}
   if(kdAdult().length>(S.kdSeen|0))up.insertAdjacentHTML('beforebegin',`<div class="box">${S.route==='parent'?'아이 방 책상 위에 그림일기가 펼쳐져 있다.':'팩스가 한 장 와 있다는 메모가 책상에 붙어 있다.'}</div>`)}}
 
 /* ===== 놀이 ===== */
@@ -54,10 +55,10 @@ const KNUM=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','�
 const kband=()=>(typeof BAND!=='undefined'?BAND:[0,5,7,11,13])[Math.min(4,visit())];
 function kbandText(n){const sk=Math.min(n-1,3+visit()%2),o=[];let s=0;for(let i=1;i<=n;i++){s+=i===sk?2:1;o.push('한 바퀴. "'+KNUM[Math.min(14,s)]+'."')}return o.join(' ')}
 KQ.tree={on:()=>visit()>=1&&S.seen.kbandV!==visit(),ui:()=>{const z=PZD();const n=kband();if(z.kbN==null)z.kbN=1;
-  return`<p class="pzr">신부님이 개나리 부목에 붕대를 감는다. 감으면서 센다.<br>${kbandText(n)}<br>"몇 바퀴였죠? 지우가 써 줘요."</p>${stepper('kb',z.kbN,'')}<div class="pzrow">${btn('kbok',0,'붕대 끝에 크레파스로 쓴다','go')}</div>`},
+  return`<p class="pzr">신부님이 개나리 부목에 붕대를 감는다. 감으면서 센다.<br>${kbandText(n)}<br>"몇 바퀴였죠? ${KNM('⟦K이가⟧')} 써 줘요."</p>${stepper('kb',z.kbN,'')}<div class="pzrow">${btn('kbok',0,'붕대 끝에 크레파스로 쓴다','go')}</div>`},
  act:(a,v)=>{const z=PZD();if(a==='kb'){z.kbN=Math.max(1,Math.min(14,(z.kbN||1)+ +v));return}
   if(a!=='kbok')return;const n=kband();if(z.kbN!==n){z.kbN=1;return slip('신부님이 숫자를 보고 고개를 갸웃했다. 붕대를 풀어 처음부터 다시 감았다.')}
-  S.seen.kbandV=visit();kdAdd('band');KH(4);return`붕대 끝에 ${n}을 꾹꾹 눌러 썼다. 신부님이 숫자를 한참 내려다보았다. "지우가 맞아요." 나무 쪽에서 가지 하나가 뚝, 하고 제자리를 찾는 소리가 났다.`}};
+  S.seen.kbandV=visit();kdAdd('band');KH(4);return`붕대 끝에 ${n}을 꾹꾹 눌러 썼다. 신부님이 숫자를 한참 내려다보았다. "${KNM('⟦K이가⟧')} 맞아요." 나무 쪽에서 가지 하나가 뚝, 하고 제자리를 찾는 소리가 났다.`}};
 // 거울 시계 (방문 2~): 진짜 시계로 8시 20분. 거꾸로 붙은 숫자로 맞춘다 (짧은 바늘 4, 긴 바늘 8)
 KQ.gclock={on:()=>visit()>=1&&!S.seen.kclock,ui:()=>{const z=PZD();z.kk=z.kk||{h:12,m:12};
   return`<p class="pzr">"우리집 시계는 거울 나라 시계야." 숫자가 전부 거꾸로 붙어 있다. 수녀님이 잘 시간을 맞춰 달랬다. 진짜 시계로 8시 20분.</p><p class="pzh">짧은 바늘이 가리키는 숫자</p>${stepper('kh',z.kk.h,'')}<p class="pzh">긴 바늘이 가리키는 숫자</p>${stepper('km',z.kk.m,'')}<div class="pzrow">${btn('kkok',0,'바늘을 놓는다','go')}</div>`},

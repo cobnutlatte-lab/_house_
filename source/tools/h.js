@@ -6,7 +6,7 @@ module.exports=function(p,opt={}){
   get SC(){return SC},art,SCN,talk:typeof talk!=='undefined'?talk:null,docs,sleepAsk,show,canStep:typeof canStep!=="undefined"?canStep:null,tryMove,X:typeof __X!=='undefined'?__X:{}};`;
  const end=html.lastIndexOf('\n}\n</script>');html=html.slice(0,end)+hook+html.slice(end);
  const errs=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errs.push(String(e.message||e)+' '+(e.detail&&e.detail.stack||'').split('\n').slice(0,3).join('|')));vc.on('error',e=>errs.push('console.error '+e));
- const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,url:'https://example.org/',beforeParse(w){w.OX_SKIP=1;w.AudioContext=undefined;if(!opt.locked)w.localStorage.setItem('urijip-dev','1');if(opt.store)for(const k in opt.store)w.localStorage.setItem(k,opt.store[k])}});
+ const dom=new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,url:'https://example.org/',beforeParse(w){w.OX_SKIP=1;if(opt.nameSheet===undefined)w.URIJIP_AUTONAME=opt.name||1;w.AudioContext=undefined;if(!opt.locked)w.localStorage.setItem('urijip-dev','1');if(opt.store)for(const k in opt.store)w.localStorage.setItem(k,opt.store[k])}});
  const w=dom.window,d=w.document;
  const H={w,d,T:w.__T,errs,$:id=>d.getElementById(id),msg:()=>d.getElementById('msg').textContent,
   choose(t){const b=[...d.querySelectorAll('.sheet.on .ch,.sheet.on button')].find(b=>b.textContent.includes(t));if(!b)throw new Error('no choice '+t+' | '+(d.querySelector('.sheet.on')||{}).textContent);b.click()},

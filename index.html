@@ -380,7 +380,7 @@ const DOCS={
 let S;
 const $=id=>document.getElementById(id);
 const LOST=[{f:'김지훈',g:'지훈',i:'지훈이',ful:'을',fi:'이라는'},{f:'이은혜',g:'은혜',i:'은혜',ful:'를',fi:'라는'}];
-const NM=t=>{if(typeof S==='undefined'||!S)return String(t);const L=LOST[(S.lost|0)%2];return String(t).replace(/⟦F을⟧/g,L.f+L.ful).replace(/⟦F이라는⟧/g,L.f+L.fi).replace(/⟦F⟧/g,L.f).replace(/⟦G⟧/g,L.g).replace(/⟦I⟧/g,L.i)};
+const NM=t=>{t=KNM(String(t));if(typeof S==='undefined'||!S)return t;const L=LOST[(S.lost|0)%2];return String(t).replace(/⟦F을⟧/g,L.f+L.ful).replace(/⟦F이라는⟧/g,L.f+L.fi).replace(/⟦F⟧/g,L.f).replace(/⟦G⟧/g,L.g).replace(/⟦I⟧/g,L.i)};
 const esc=s=>NM(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let memos={};try{memos=JSON.parse(localStorage.getItem('urijip-proto-memo')||'{}')||{}}catch(e){}
 const saveMemo=()=>{try{localStorage.setItem('urijip-proto-memo',JSON.stringify(memos))}catch(e){}};
@@ -393,7 +393,7 @@ const JS=(w,a,b)=>{const c=String(w).trim().slice(-1).charCodeAt(0);return c>=0x
 const REAL=()=>S.map==='home'||S.map==='station';const BASE=()=>S.route==='police'?'station':'home';
 function roomAt(m,x,y){for(const r of m.rooms)if(x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h)return r;return null}
 function objAt(m,x,y){return m.objs.find(o=>x>=o.x&&x<o.x+(o.w||1)&&y>=o.y&&y<o.y+(o.h||1))}
-function npcs(){if(S.map!=='u1')return[];const g=S.phase===2&&!S.esc,a=[];const cn='지우';
+function npcs(){if(S.map!=='u1')return[];const g=S.phase===2&&!S.esc,a=[];const cn=KN();
  if(!S.carry)a.push(g?{id:'child',x:5,y:27,n:cn}:{id:'child',x:2,y:17,n:cn});
  if(S.esc)return a;
  a.push(g?{id:'priest',x:8,y:23,n:'신부'}:S.phase===1?{id:'priest',x:5,y:9,n:'신부'}:{id:'priest',x:7,y:13,n:'신부'});
@@ -733,7 +733,7 @@ function talk(id){
  let d;if(key==='kid'){d=pool[0];const n=(S.talks.kidA||0)+(S.talks.kidB||0);S.talks[id]=(S.talks[id]||0)+1;return choices('아이',KIDL[(n*5+(id==='kidB'?7:0))%KIDL.length],d.o)}
  const fresh=pool.filter(e=>!S.used.has(e));d=(fresh.length?fresh:pool).sort((a,b)=>b.p-a.p)[fresh.length?0:Math.floor(Math.random()*pool.length)];
  S.used.add(d);const text=d.t();S.talks[id]=(S.talks[id]||0)+1;
- choices(NAMES[id]||'지우',text,d.o)}
+ choices(NAMES[id]||KN(),text,d.o)}
 const SCENES=[
  {id:'pray',need:['nun','priest'],c:()=>S.phase===0||S.phase===4,l:[['신부','자매님, 오늘은 누가 기도 순서예요?'],['수녀','오빠 차례잖아. 어제 내가 했어.'],['신부','그랬나요.'],['','신부가 기도를 시작했다. 수녀는 고개를 숙이지 않고, 기도가 끝날 때까지 신부만 보았다.']]},
  {id:'bread',need:['nun','priest'],c:()=>S.phase===1,l:[['신부','자매님, 빵이 조금 탔어요.'],['수녀','탄 건 내가 먹을게. 아이들 접시에 올리지 마.'],['신부','제가 먹을게요.'],['수녀','오빠는 단 거 먹어.'],['','신부가 탄 빵을 집었다. 수녀가 그 손을 가만히 내려다보았다.']]},
@@ -1991,7 +1991,7 @@ PZ.knit={ui:()=>{const z=PZD();if(!ADULT()||visit()<2||z.done.lace)return'';z.lc
   <div class="lace">${z.lc.map((m,i)=>LACEF[i]!=null?`<button class="fix" disabled aria-label="이미 뜬 무늬">${LACE[m]}</button>`:`<button data-a="lc" data-v="${i}" aria-label="빈 자리">${m<0?'':LACE[m]}</button>`).join('')}</div>
   <p class="pzh">○ 고리 · ∿ 사슬 · ✿ 꽃. 빈 자리를 누르면 무늬가 바뀐다.</p><div class="pzrow">${btn('lok',0,'마지막 매듭을 짓는다','go')}</div>`},
  act:(a,v)=>{const z=PZD();if(a==='lc'){const i=+v;z.lc[i]=z.lc[i]>=2?-1:z.lc[i]+1;return}
-  if(a==='lok'){if(z.lc.join()===LACEA.join()){z.done.lace=1;S.seen.laceName=1;return('마지막 매듭을 짓자 깃이 손 안에서 저절로 펴졌다. 안쪽 고리 매듭이 글자처럼 이어진다. 지우. 아직 이 집에 오지 않은 아이의 목둘레가 아니었다.')}
+  if(a==='lok'){if(z.lc.join()===LACEA.join()){z.done.lace=1;S.seen.laceName=1;return('마지막 매듭을 짓자 깃이 손 안에서 저절로 펴졌다. 안쪽 고리 매듭이 글자처럼 이어진다. ⟦K⟧. 아직 이 집에 오지 않은 아이의 목둘레가 아니었다.')}
    S.hol+=2;return'매듭이 엇나갔다. 셔틀 끝이 손가락을 스쳤다. 피는 나지 않는데 실이 붉어졌다.'}}};
 {const k0=OBJ.knit;OBJ.knit=()=>ADULT()&&S.pz&&S.pz.done&&S.pz.done.lace?'태팅 바구니. 다 뜬 레이스 깃이 맨 위에 개켜져 있다. 안쪽 매듭에 지우.':k0()}
 
@@ -2314,7 +2314,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
    다 열린 틈은 좌우로 끌어 다른 줄을 볼 수 있다. 틈 속 문장은 본 엔딩에 따라 한 줄씩 달라진다(흐린 문장은 그대로).
    한 번 연 뒤로는 켤 때마다 저절로 벌어진다. 탭·Enter로도 조금씩 열린다. */
 const SLIT_K='urijip-slit';
-const SLIT_COLS=[{b:'아이가 이곳을',s:{child:'<em>지우</em>가 이곳을'}},{b:'「우리집」이라고'},{b:'부르더라도',s:{parent:'부르게 <em>되면</em>'}},{b:'고쳐 주지 마십시오',s:{police:'고쳐 주지 <em>못했습니다</em>'}}];
+const SLIT_COLS=[{b:'아이가 이곳을',s:{child:()=>`<em>${esc(KN())}</em>${KB()?'이가':'가'} 이곳을`}},{b:'「우리집」이라고'},{b:'부르더라도',s:{parent:'부르게 <em>되면</em>'}},{b:'고쳐 주지 마십시오',s:{police:'고쳐 주지 <em>못했습니다</em>'}}];
 document.head.insertAdjacentHTML('beforeend',`<style>
 #title .art{background:#8f8c92!important;padding:0!important;display:block!important;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #title .art>.nz,#title .art>.sx,#title .art>.slit,#title .art>.seam,#title .art>.shint,#title .art>.scap{position:absolute!important}#title .art>.nz{z-index:0!important}#title .art>.sx{z-index:1!important}#title .art>.slit{z-index:2!important}#title .art>.seam{z-index:2!important}
@@ -2345,7 +2345,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  let open=0,acc=0,cx=null,colX=[],cy=0,H=0,anim=0;
  const seen=()=>{const e=store.get(END_K,{});return{child:!!(e.child&&e.child.length),parent:!!(e.parent&&e.parent.length),police:!!(e.police&&e.police.length)}};
  function draw(){const s=seen();sbl.innerHTML=`<div class="sv">${SLIT_COLS.map(c=>`<span>${c.b}</span>`).join('<br>')}</div>`;
-  ssh.innerHTML=`<div class="sv">${SLIT_COLS.map((c,i)=>{let t=c.b;if(c.s)for(const r in c.s)if(s[r])t=c.s[r];return`<span data-i="${i}">${t}</span>`}).join('<br>')}</div>`;cx=null;place()}
+  ssh.innerHTML=`<div class="sv">${SLIT_COLS.map((c,i)=>{let t=c.b;if(c.s)for(const r in c.s)if(s[r])t=typeof c.s[r]==='function'?c.s[r]():c.s[r];return`<span data-i="${i}">${t}</span>`}).join('<br>')}</div>`;cx=null;place()}
  function measure(){const A=art.getBoundingClientRect();if(!A.width)return false;colX=[...ssh.querySelectorAll('span')].map(s=>{const r=s.getBoundingClientRect();return(r.left+r.right)/2-A.left});
   const k=ssh.querySelector('span[data-i="1"]').getBoundingClientRect();cy=(k.top+k.bottom)/2-A.top;H=k.height;if(cx===null)cx=colX[1];return true}
  function place(){if(!measure())return;const A=art.getBoundingClientRect(),w=38*open,h=H*.62+H*.5*open,P=(x,y)=>`${(x/A.width*100).toFixed(2)}% ${(y/A.height*100).toFixed(2)}%`;
@@ -2371,6 +2371,46 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{cx=null;place()});
  refresh();
  if(typeof __X!=='undefined')__X.slit={get open(){return open},add,seen,cols:()=>[...ssh.querySelectorAll('span')].map(s=>s.textContent)}}
+
+/* ---- 58 아이 이름: 아이 루트를 새로 시작할 때 그림일기 표지에 적는다. 모든 루트가 이 이름을 쓴다(없으면 지우).
+   글 속 ⟦K⟧ 자리에 들어가고, 조사는 받침에 맞춰 붙는다: ⟦K이가⟧ 민준이가/지우가, ⟦K이는⟧, ⟦K이⟧ 민준이/지우, ⟦K가⟧ 민준이/지우가, ⟦K는⟧, ⟦K를⟧, ⟦K야⟧.
+   이름을 바꾸면 다른 아이의 이야기가 된다: 저장된 진행(어느 루트든)과 아이가 쓴 그림일기 보관본이 지워진다. 본 엔딩과 문서함은 남는다. */
+const NAME_K='urijip-name',KDA_K='urijip-kdiary';
+function KN(){try{return store.get(NAME_K,'')||'지우'}catch(e){return'지우'}}
+function KB(){const c=KN().slice(-1).charCodeAt(0);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0}
+function KNM(t){t=String(t);if(t.indexOf('⟦K')<0)return t;const n=KN(),b=KB();
+ return t.replace(/⟦K이가⟧/g,n+(b?'이가':'가')).replace(/⟦K이는⟧/g,n+(b?'이는':'는')).replace(/⟦K이⟧/g,n+(b?'이':'')).replace(/⟦K야⟧/g,n+(b?'아':'야'))
+  .replace(/⟦K가⟧/g,n+(b?'이':'가')).replace(/⟦K는⟧/g,n+(b?'은':'는')).replace(/⟦K를⟧/g,n+(b?'을':'를')).replace(/⟦K⟧/g,n)}
+// 아이가 쓴 그림일기: 판이 끝나도 기기에 남는다(이름을 바꾸면 지워짐)
+function kdArch(){try{return store.get(KDA_K,{})||{}}catch(e){return{}}}
+function kdArchAdd(id,v){const a=kdArch();if(a[id]==null){a[id]=v;store.set(KDA_K,a)}}
+const cleanName=s=>String(s||'').replace(/[\s<>"'&⟦⟧]/g,'').slice(0,6);
+document.head.insertAdjacentHTML('beforeend',`<style>
+#nameL{position:fixed;inset:0;z-index:8500;background:#0c0a09e8;display:flex;align-items:center;justify-content:center;padding:20px}
+#nameL .cv{width:min(340px,100%);background:#f8f2e3 url(img/paper/diary.webp) center top/100% auto no-repeat;aspect-ratio:1080/1578;max-height:86vh;padding:16% 9% 0;box-shadow:0 18px 40px #000c;color:#3a2c5a;font:20px/1.5 "Gaegu","Nanum Pen Script",cursive;display:flex;flex-direction:column;gap:10px}
+#nameL .cv h2{margin:0;font:400 30px/1 "Gaegu",cursive;letter-spacing:.2em;text-align:center}
+#nameL label{display:flex;align-items:baseline;gap:8px;font-size:22px;margin-top:12%}
+#nameL input{flex:1;min-width:0;border:0;border-bottom:2px solid #3a2c5a88;background:transparent;font:inherit;font-size:30px;color:#3a2c5a;padding:2px 4px;outline:none}
+#nameL input:focus{border-bottom-color:#7a1f25}
+#nameL .nt{font-size:16px;line-height:1.4;color:#5a4a70;min-height:44px}
+#nameL .nt b{color:#7a1f25;font-weight:400}
+#nameL .bt{display:flex;gap:10px;margin-top:auto;margin-bottom:12%}
+#nameL button{flex:1;min-height:48px;border-radius:10px;border:2px solid #3a2c5a;background:#fffaf0;color:#3a2c5a;font:inherit;font-size:20px}
+#nameL button.go{background:#3a2c5a;color:#fbf6ea}
+</style>`);
+function nameSheet(onOk){const old=store.get(NAME_K,'');if(window.URIJIP_AUTONAME){const n=typeof window.URIJIP_AUTONAME==='string'?window.URIJIP_AUTONAME:(old||'지우');if(old&&n!==old){store.del(SAVE_K);store.set(KDA_K,{})}store.set(NAME_K,n);return onOk(n)}const el=document.createElement('div');el.id='nameL';
+ el.innerHTML=`<div class="cv" role="dialog" aria-label="그림일기 표지에 이름 쓰기"><h2>그림일기</h2><label>이름 <input id="nmIn" maxlength="6" autocomplete="off" value="${esc(old)}" placeholder="지우"></label><p class="nt" id="nmNt"></p><div class="bt"><button id="nmX">그만둔다</button><button class="go" id="nmOk">이 이름으로</button></div></div>`;
+ document.body.appendChild(el);const inp=$('nmIn'),nt=$('nmNt'),okb=$('nmOk');
+ const upd=()=>{const n=cleanName(inp.value)||'지우',ch=!!old&&n!==old;okb.textContent=ch?'이 이름으로 바꾼다':'이 이름으로';
+  nt.innerHTML=ch?`이름을 바꾸면 <b>다른 아이의 이야기</b>가 돼요. 그림일기와 부모·경찰 루트의 진행도 처음부터예요.`:old?'':'아무것도 안 쓰면 「지우」가 돼요.'};
+ inp.oninput=upd;upd();setTimeout(()=>{try{inp.focus()}catch(e){}},60);
+ inp.onkeydown=e=>{if(e.key==='Enter')okb.click()};
+ $('nmX').onclick=()=>el.remove();
+ okb.onclick=()=>{const n=cleanName(inp.value)||'지우';if(old&&n!==old){store.del(SAVE_K);store.set(KDA_K,{})}store.set(NAME_K,n);el.remove();onOk(n)}}
+{const ng=newGame;let pass=false;newGame=function(b){if(pass||b.dataset.route!=='child'||b.classList.contains('lock'))return ng(b);
+ const has=!!store.get(SAVE_K,null);if(has&&!b.classList.contains('arm'))return ng(b);
+ nameSheet(()=>{pass=true;try{b.classList.add('arm');ng(b)}finally{pass=false}})}}
+if(typeof __X!=='undefined')Object.assign(__X,{KN,KNM,kdArch,nameSheet});
 
 /* ---- 60 child route: 지우 plays. No threat. Puzzles K1–K5 make the house prettier (홀림 up), K6–K7 are dull and lonely
    and bring it down. Endings: 귀가 (name tag from this trip, 홀림 under 50, swamp outside 정원 놀이), 2층 방 (홀림 85+ at
@@ -2416,12 +2456,12 @@ KP.marks={ui:()=>S.seen.k5V===visit()?'':`<div class="pzrow">${btn('m',0,'문틀
  act:a=>{if(a!=='m')return;S.seen.k5V=visit();S.seen.k5=(S.seen.k5|0)+1;kAdd(0,10);return'신부님이 내 정수리에 연필을 대고 줄을 그었다. 일곱 줄 아래에 새 줄이 하나 생겼다. 옆에 이름 쓰는 칸이 비어 있다. "방이 다 되면 써요."'}};
 // K6 칠판·팻말: 흩어진 글자로 내 이름. 방문마다 글자가 섞이고 하나씩 흐려진다
 const K6D=['이','서','민','희','선','재','주','은','준','집','가','우','지'];
-function k6tiles(){const v=visit(),n=4+v*2,pool=['지','우'];const d=K6D.filter(c=>c!=='지'&&c!=='우');for(let i=0;i<n;i++)pool.push(d[(i*5+v*3)%d.length]);
+function k6tiles(){const v=visit(),n=4+v*2,pool=[...KN()];const d=K6D.filter(c=>!KN().includes(c));for(let i=0;i<n;i++)pool.push(d[(i*5+v*3)%d.length]);
  return pool.map((c,i)=>[c,(i*7+v*11)%97]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
-KP.tags={ui:()=>{if(S.seen.k6V===visit())return'<p class="pzh">이름표: 지우.</p>';const z=PZD();z.k6=z.k6||'';const t=k6tiles(),v=visit();
-  return`<p class="pzr">팻말 상자의 나무 글자. 내 이름을 맞춘다.</p><div class="pzg" style="grid-template-columns:repeat(4,1fr)">${t.map((c,i)=>`<button data-a="t" data-v="${i}" style="${(c==='지'||c==='우')&&v>=1?'opacity:'+Math.max(.25,1-v*.2):''}">${c}</button>`).join('')}</div><p class="pzh">이름표: ${z.k6||'…'}</p><div class="pzrow">${btn('ok',0,'이름표를 건다','go')}${btn('clr',0,'다시')}</div>`},
- act:(a,v)=>{const z=PZD();z.k6=z.k6||'';if(a==='t'){if(z.k6.length<4)z.k6+=k6tiles()[+v];return}if(a==='clr'){z.k6='';return}
-  if(a==='ok'){if(z.k6==='지우'){z.k6='';S.seen.k6V=visit();S.seen.k6=(S.seen.k6|0)+1;kAdd(0,-15);return'지, 우. 팻말에 글자를 꽂았다. 정원이 조금 덜 예뻐 보였다. 꽃 색이 한 겹 벗겨진 것 같았다. 이름표를 주머니에 넣었다.'}
+KP.tags={ui:()=>{if(S.seen.k6V===visit())return'<p class="pzh">이름표: '+KN()+'.</p>';const z=PZD();z.k6=z.k6||'';const t=k6tiles(),v=visit();
+  return`<p class="pzr">팻말 상자의 나무 글자. 내 이름을 맞춘다.</p><div class="pzg" style="grid-template-columns:repeat(4,1fr)">${t.map((c,i)=>`<button data-a="t" data-v="${i}" style="${KN().includes(c)&&v>=1?'opacity:'+Math.max(.25,1-v*.2):''}">${c}</button>`).join('')}</div><p class="pzh">이름표: ${z.k6||'…'}</p><div class="pzrow">${btn('ok',0,'이름표를 건다','go')}${btn('clr',0,'다시')}</div>`},
+ act:(a,v)=>{const z=PZD();z.k6=z.k6||'';if(a==='t'){if(z.k6.length<KN().length+2)z.k6+=k6tiles()[+v];return}if(a==='clr'){z.k6='';return}
+  if(a==='ok'){if(z.k6===KN()){z.k6='';S.seen.k6V=visit();S.seen.k6=(S.seen.k6|0)+1;kAdd(0,-15);return'지, 우. 팻말에 글자를 꽂았다. 정원이 조금 덜 예뻐 보였다. 꽃 색이 한 겹 벗겨진 것 같았다. 이름표를 주머니에 넣었다.'}
    z.k6='';return'그건 내 이름이 아니다. …아닌 것 같다.'}}};
 KP.board={ui:()=>KP.tags.ui(),act:(a,v)=>KP.tags.act(a,v)};
 // K7 원래 집 냉장고: 가정통신문의 빈 확인란 (방문마다 한 번)
@@ -2490,12 +2530,12 @@ const DLGC={nun:[
  {p:4,c:()=>S.hol>=45,t:()=>'"엄마 보고 싶어?"',o:[['네.',ok('수녀님은 대답 대신 레이스를 내 무릎에 덮어 주었다. 따뜻했다.',-3)],['…',ok('"여기도 엄마 있어." 수녀님은 말해 놓고 입을 다물었다.',5)]]},
  {p:0,c:()=>true,t:()=>'"응." (수녀님이 레이스를 뜬다. 고리가 하나 는다.)',o:[['…',null]]}],
 priest:[
- {p:9,c:()=>!S.talks.priest,t:()=>'"다 왔어요. 이제 무섭지 않죠?" (신부님이 무릎을 굽혀 눈높이를 맞춘다. 한쪽 다리가 늦게 따라 굽는다.)',o:[['여기 어디예요?',ok('"지우가 오고 싶었던 데요." 신부님이 웃었다. 대답이 아닌 것 같은데 고개가 끄덕여졌다.',3)],['다리 아파요?',ok('"이건 옛날 거예요." 신부님이 바짓단을 내렸다.')]]},
+ {p:9,c:()=>!S.talks.priest,t:()=>'"다 왔어요. 이제 무섭지 않죠?" (신부님이 무릎을 굽혀 눈높이를 맞춘다. 한쪽 다리가 늦게 따라 굽는다.)',o:[['여기 어디예요?',ok('"⟦K이가⟧ 오고 싶었던 데요." 신부님이 웃었다. 대답이 아닌 것 같은데 고개가 끄덕여졌다.',3)],['다리 아파요?',ok('"이건 옛날 거예요." 신부님이 바짓단을 내렸다.')]]},
  {p:8,c:()=>visit()>=1,t:()=>'"이번엔 혼자 왔네요. 길 기억했어요?"',o:[['꿈에서 왔어요.',ok('"꿈이 길을 잘 아네요." 신부님이 웃었다.',3)],['신부님이 안 데리러 왔어요.',ok('"이제 안 데리러 가도 되니까요." 신부님이 지팡이를 고쳐 짚었다.')]]},
  {p:7,c:()=>S.seen.k5V===visit(),t:()=>'"키 쟀어요? 눈금 옆에 이름은 나중에 같이 써요."',o:[['지금 쓰면 안 돼요?',ok('"방이 다 되면요." 신부님이 연필을 주머니에 넣었다.',3)],['네.',ok('신부님이 내 정수리에 손바닥을 얹었다. 따뜻하고 무거웠다.',5)]]},
- {p:6,c:()=>S.hol>=70,t:()=>'"지우는 여기 와서 한 번도 안 울었어요."',o:[['아빠, 나 계속 있어도 돼요?',ok('신부님이 눈을 감았다 떴다. "…수녀님한테 물어봐요."',6)],['엄마가 울었어요.',ok('신부님이 대답하지 않았다. 대신 내 옷깃을 바로 세워 주었다.',-5)]]},
- {p:5,c:()=>S.phase===2,t:()=>'"종탑에 올라가면 다 보여요. 지우 집도요."',o:[['우리 집도요?',ok('"그럼요. 여기서 다 보여요." 신부님은 정원 쪽만 가리켰다.',4)],['안 갈래요.',ok('"그래요. 다음에." 신부님이 종탑을 올려다보았다.')]]},
- {p:0,c:()=>true,t:()=>'"응, 지우." (신부님이 웃는다.)',o:[['…',null]]}]};
+ {p:6,c:()=>S.hol>=70,t:()=>'"⟦K이는⟧ 여기 와서 한 번도 안 울었어요."',o:[['아빠, 나 계속 있어도 돼요?',ok('신부님이 눈을 감았다 떴다. "…수녀님한테 물어봐요."',6)],['엄마가 울었어요.',ok('신부님이 대답하지 않았다. 대신 내 옷깃을 바로 세워 주었다.',-5)]]},
+ {p:5,c:()=>S.phase===2,t:()=>'"종탑에 올라가면 다 보여요. ⟦K이⟧ 집도요."',o:[['우리 집도요?',ok('"그럼요. 여기서 다 보여요." 신부님은 정원 쪽만 가리켰다.',4)],['안 갈래요.',ok('"그래요. 다음에." 신부님이 종탑을 올려다보았다.')]]},
+ {p:0,c:()=>true,t:()=>'"응, ⟦K이⟧." (신부님이 웃는다.)',o:[['…',null]]}]};
 
 // overheard scenes about guests and the police are not for the child
 for(const sc of SCENES)if(['rudeTalk','guest','cake2','police','visits'].includes(sc.id)){const c0=sc.c;sc.c=()=>!CH()&&c0()}
@@ -2508,7 +2548,7 @@ const step6=step;step=function(nx,ny){
   say(S.seen.k6V!==visit()?'늪이 발목을 붙잡았다. 개구리들이 이름을 묻는 것처럼 운다. 대답할 이름이 떠오르지 않는다.':'물이 따뜻하다. 건너편보다 등 뒤가 더 밝다. 발을 뺐다.');if(S.y>3)S.y=3;render();return}
  step6(nx,ny)};
 const ENDC={
- '귀가':'이름표를 꼭 쥐고 늪에 발을 넣었다. 개구리들이 이름을 물었다. 지우. 소리 내어 대답하자 발이 빠지지 않았다. 눈을 떴을 때에는 내 방 침대였다. 책상 위 우리집 모형의 창은 모두 꺼져 있었다. 실내화 바닥에 진흙이 말라 붙어 있었다.',
+ '귀가':'이름표를 꼭 쥐고 늪에 발을 넣었다. 개구리들이 이름을 물었다. ⟦K⟧. 소리 내어 대답하자 발이 빠지지 않았다. 눈을 떴을 때에는 내 방 침대였다. 책상 위 우리집 모형의 창은 모두 꺼져 있었다. 실내화 바닥에 진흙이 말라 붙어 있었다.',
  '2층 방':'수녀님 손을 잡고 2층으로 올라갔다. 복도 끝에 처음 보는 방. 문패에 내 이름이 적혀 있었다. 꽃 전구가 처음 보는 색으로 켜졌다. "잘 자, 우리 아이." 천장 무늬는 어디서 본 것 같은데, 어디서였는지는 생각나지 않았다.',
  '발견됨':'손을 흔들었다. 울타리 너머 회색 어른이 그 자리에 주저앉았다. 뒤에서 수녀님이 내 이름을 불렀다. 처음으로 대답하지 않았다.',
  '종탑':'늪으로 가는 길에 종탑 꼭대기가 한 번 반짝였다. 돌아보니 정원 끝에서 신부님이 손을 내밀고 있었다. "길 잃었어요?" 따뜻한 손이었다. 그다음은 기억나지 않는다.',
@@ -2536,24 +2576,25 @@ const KD=[
  {id:'hat',cv:3,av:3,t:'⟦I⟧네 방을 찾았다. 2층에서 왼쪽으로만 가면서 이름 없는 문을 셌다. 문고리에 경찰 모자가 걸려 있었다. 아직 젖어 있었다.'}];
 const KDORD=['첫','두','세','네','다섯'];
 const kdLine=(e,v)=>({id:'k_'+e.id,a:`우리집 ${KDORD[Math.min(4,v)]} 번째. ${e.t}`});
-function kdAdd(id){S.kd=S.kd||{};if(S.kd[id]==null)S.kd[id]=visit()}
-const kdAdult=()=>KD.filter(e=>visit()>=e.av);
-const kdChild=()=>KD.filter(e=>S.kd&&S.kd[e.id]!=null);
+function kdAdd(id){S.kd=S.kd||{};if(S.kd[id]==null)S.kd[id]=visit();if(CH())try{kdArchAdd(id,S.kd[id])}catch(e){}}
+const kdAdult=()=>{const a=kdArch();return KD.filter(e=>visit()>=e.av||a[e.id]!=null)};
+const kdChild=()=>{const a=kdArch();return KD.filter(e=>(S.kd&&S.kd[e.id]!=null)||a[e.id]!=null)};
+const kdV=e=>S.kd&&S.kd[e.id]!=null?S.kd[e.id]:kdArch()[e.id]!=null?kdArch()[e.id]:e.cv;
 const KH=h=>{S.hol=Math.max(0,Math.min(100,S.hol+h))};
 if(typeof __X!=='undefined')__X.KD=KD;
 
 // 그림일기: 아이는 쓴 만큼, 부모는 방문이 거듭될수록. 경찰은 팩스 사본
 {const L0=DOCS.diary.lines;DOCS.diary.lines=()=>{const a=L0();if(!S)return a;
-  if(CH())return a.concat(kdChild().map(e=>kdLine(e,S.kd[e.id])));
-  if(S.route==='parent')return a.concat(kdAdult().map(e=>kdLine(e,e.cv)));return a}}
-DOCS.kdiary={t:'그림일기 사본',src:'home',lines:()=>[{id:'kx',a:'(팩스 첫 장, 보호자 메모) 몽유병 신고 아동 보호자가 보낸 그림일기 사본. 아이는 자고 일어나면 이걸 써 놓는다고 함.'}].concat(kdAdult().map(e=>kdLine(e,e.cv)))};
+  if(CH())return a.concat(kdChild().map(e=>kdLine(e,kdV(e))));
+  if(S.route==='parent')return a.concat(kdAdult().map(e=>kdLine(e,kdV(e))));return a}}
+DOCS.kdiary={t:'그림일기 사본',src:'home',lines:()=>[{id:'kx',a:'(팩스 첫 장, 보호자 메모) 몽유병 신고 아동 보호자가 보낸 그림일기 사본. 아이는 자고 일어나면 이걸 써 놓는다고 함.'}].concat(kdAdult().map(e=>kdLine(e,kdV(e))))};
 MAPS.station.objs.push({id:'fax',x:3,y:0,n:'팩스'});
 OBJ.fax=()=>{const n=kdAdult().length;if(!n)return'팩스기. 수신 대기 중. 몽유병 신고 철에 메모 한 장. 보호자가 아이 그림일기를 보내 주기로 함.';
  give('kdiary');const nw=n>(S.kdSeen|0);S.kdSeen=n;return nw?'팩스가 와 있다. 몽유병 신고 아동 보호자가 보낸 그림일기 사본. 크레파스 자국이 회색으로 뭉개져 있다. 못 보던 쪽이 섞여 있다.':'팩스 사본. 그림일기. 크레파스 자국이 회색으로 뭉개져 있다.'};
 {const d0=OBJ.desk;OBJ.desk=()=>{const t=d0();if(!S||S.route!=='parent')return t;const n=kdAdult().length;if(n>(S.kdSeen|0)){S.kdSeen=n;return'그림일기가 펼쳐져 있다. 못 보던 쪽이 있다. 크레파스 가루가 손끝에 묻어난다. 아직 따뜻하다.'}return t}}
 // 깨어날 때: 새 쪽이 생겼다
 {const w0=wake0;wake0=function(ej){w0(ej);const up=$('up');if(!up||!S)return;
-  if(CH()){if(kdChild().some(e=>S.kd[e.id]===visit()-1))up.insertAdjacentHTML('beforebegin','<div class="box"><div style="font-size:13px;color:#aaa">책상 위</div><div>그림일기가 펼쳐져 있다. 쓴 기억이 없는 쪽이 있다. 내 글씨다.</div></div>');return}
+  if(CH()){if(kdChild().some(e=>S.kd&&S.kd[e.id]===visit()-1))up.insertAdjacentHTML('beforebegin','<div class="box"><div style="font-size:13px;color:#aaa">책상 위</div><div>그림일기가 펼쳐져 있다. 쓴 기억이 없는 쪽이 있다. 내 글씨다.</div></div>');return}
   if(kdAdult().length>(S.kdSeen|0))up.insertAdjacentHTML('beforebegin',`<div class="box">${S.route==='parent'?'아이 방 책상 위에 그림일기가 펼쳐져 있다.':'팩스가 한 장 와 있다는 메모가 책상에 붙어 있다.'}</div>`)}}
 
 /* ===== 놀이 ===== */
@@ -2571,10 +2612,10 @@ const KNUM=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','�
 const kband=()=>(typeof BAND!=='undefined'?BAND:[0,5,7,11,13])[Math.min(4,visit())];
 function kbandText(n){const sk=Math.min(n-1,3+visit()%2),o=[];let s=0;for(let i=1;i<=n;i++){s+=i===sk?2:1;o.push('한 바퀴. "'+KNUM[Math.min(14,s)]+'."')}return o.join(' ')}
 KQ.tree={on:()=>visit()>=1&&S.seen.kbandV!==visit(),ui:()=>{const z=PZD();const n=kband();if(z.kbN==null)z.kbN=1;
-  return`<p class="pzr">신부님이 개나리 부목에 붕대를 감는다. 감으면서 센다.<br>${kbandText(n)}<br>"몇 바퀴였죠? 지우가 써 줘요."</p>${stepper('kb',z.kbN,'')}<div class="pzrow">${btn('kbok',0,'붕대 끝에 크레파스로 쓴다','go')}</div>`},
+  return`<p class="pzr">신부님이 개나리 부목에 붕대를 감는다. 감으면서 센다.<br>${kbandText(n)}<br>"몇 바퀴였죠? ${KNM('⟦K이가⟧')} 써 줘요."</p>${stepper('kb',z.kbN,'')}<div class="pzrow">${btn('kbok',0,'붕대 끝에 크레파스로 쓴다','go')}</div>`},
  act:(a,v)=>{const z=PZD();if(a==='kb'){z.kbN=Math.max(1,Math.min(14,(z.kbN||1)+ +v));return}
   if(a!=='kbok')return;const n=kband();if(z.kbN!==n){z.kbN=1;return slip('신부님이 숫자를 보고 고개를 갸웃했다. 붕대를 풀어 처음부터 다시 감았다.')}
-  S.seen.kbandV=visit();kdAdd('band');KH(4);return`붕대 끝에 ${n}을 꾹꾹 눌러 썼다. 신부님이 숫자를 한참 내려다보았다. "지우가 맞아요." 나무 쪽에서 가지 하나가 뚝, 하고 제자리를 찾는 소리가 났다.`}};
+  S.seen.kbandV=visit();kdAdd('band');KH(4);return`붕대 끝에 ${n}을 꾹꾹 눌러 썼다. 신부님이 숫자를 한참 내려다보았다. "${KNM('⟦K이가⟧')} 맞아요." 나무 쪽에서 가지 하나가 뚝, 하고 제자리를 찾는 소리가 났다.`}};
 // 거울 시계 (방문 2~): 진짜 시계로 8시 20분. 거꾸로 붙은 숫자로 맞춘다 (짧은 바늘 4, 긴 바늘 8)
 KQ.gclock={on:()=>visit()>=1&&!S.seen.kclock,ui:()=>{const z=PZD();z.kk=z.kk||{h:12,m:12};
   return`<p class="pzr">"우리집 시계는 거울 나라 시계야." 숫자가 전부 거꾸로 붙어 있다. 수녀님이 잘 시간을 맞춰 달랬다. 진짜 시계로 8시 20분.</p><p class="pzh">짧은 바늘이 가리키는 숫자</p>${stepper('kh',z.kk.h,'')}<p class="pzh">긴 바늘이 가리키는 숫자</p>${stepper('km',z.kk.m,'')}<div class="pzrow">${btn('kkok',0,'바늘을 놓는다','go')}</div>`},
@@ -2641,6 +2682,55 @@ const KSC=[
 {const st=step;step=function(nx,ny){st(nx,ny);if(!CH()||!S||S.dead||S.esc||S.map!=='u1')return;const r=roomAt(M(),S.x,S.y),rid=r&&r.id;
  const e=KSC.find(e=>!(S.kd&&S.kd[e.id]!=null)&&e.c(rid));if(!e)return;kdAdd(e.id);KH(e.h);say(e.t)}}
 if(typeof __X!=='undefined')Object.assign(__X,{kdAdd,kband,KSC,revN:()=>revN()});
+
+/* ---- 64 놀이방 벽의 레이스 나비 (아이·경찰). 수녀가 뜬 나비가 핀으로 꽂혀 있다. 핀 길이가 달라서 촛불을 옮기면 그림자가 저마다 다르게 움직인다.
+   벽지에는 오래된 그림자 자국(흐린 윤곽)이 있다. 그림자를 전부 자국에 맞추면 그림자들이 이어져 글자가 된다.
+   나비는 다섯인데 그림자와 자국은 여섯: 하나는 벽에 없는 나비의 그림자다.
+   아이: 「집에 가」(홀림 −12, 그림일기 한 줄) / 경찰: ⟦I⟧의 이름(문태석 일지 확인 표시 하나 더) / 부모: 볼 수만 있다 */
+const MOTH={
+ child:{B:[[82,72,.7],[146,60,.45],[214,74,.8],[116,118,.55],[192,120,.95],[160,92,.62]],L:[182,150],start:[40,40],word:()=>'집에 가'},
+ police:{B:[[96,96,.8],[140,110,.5],[196,92,.65],[220,128,.9],[112,140,.6],[166,120,.75]],L:[150,182],start:[262,40],word:()=>NM('⟦I⟧')}};
+const MTOL=7,MGHOST=5;   // B의 6번째(인덱스 5)는 벽에 없는 나비
+const MWING='M0 0C-4-9-14-10-13-2C-12 4-4 4 0 1C4 4 12 4 13-2C14-10 4-9 0 0ZM0 1C-3 6-8 11-4 12C-1 12 0 7 0 3C0 7 1 12 4 12C8 11 3 6 0 1Z';
+const mCfg=()=>CH()?MOTH.child:POL()?MOTH.police:null;
+const mShadow=(b,L)=>[b[0]+(b[0]-L[0])*b[2],b[1]+(b[1]-L[1])*b[2]];
+const mDone=()=>CH()?!!S.seen.mothK:!!S.seen.mothP;
+MAPS.u1.objs.push({id:'moths',x:3,y:16,n:'벽의 나비'});
+OBJ.moths=()=>CH()?(S.seen.mothK?'놀이방 벽의 레이스 나비. 다섯 마리. 그림자는 여섯 개였다.':'놀이방 벽에 레이스 나비가 핀으로 꽂혀 있다. 수녀님이 뜬 거다. 옆에 촛대가 하나.')
+ :POL()?(S.seen.mothP?'놀이방 벽의 레이스 나비. 핀이 저마다 길이가 다르다.':'놀이방 벽에 레이스 나비 다섯 마리가 핀으로 꽂혀 있다. 벽지에 나비 모양으로 바랜 자국이 여섯 개. 바닥에 촛대.')
+ :'놀이방 벽에 레이스 나비가 핀으로 꽂혀 있다. 하나하나 손으로 뜬 것이다. 벽지에 나비 모양으로 바랜 자국이 있다.';
+function mothSvg(){const c=mCfg(),z=PZD();const L=z.mL||(z.mL=[...c.start]);const T=c.B.map(b=>mShadow(b,c.L)),done=mDone();
+ const wing=(x,y,cls,extra='')=>`<path class="${cls}" d="${MWING}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" ${extra}/>`;
+ return`<svg id="mthS" viewBox="0 0 300 200" style="width:100%;display:block;touch-action:none;border-radius:6px;background:#e9dcc3" aria-label="놀이방 벽. 촛불을 끌어 옮긴다">
+ <defs><pattern id="mwp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 2c3 4 3 8 0 10c-3-2-3-6 0-10z" fill="#d9c8a8"/><circle cx="0" cy="18" r="1.2" fill="#d4c2a0"/></pattern>
+ <radialGradient id="mgl"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+ <filter id="mbl"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+ <rect width="300" height="200" fill="url(#mwp)"/>
+ <g>${T.map(([x,y])=>wing(x,y,'mt','fill="none" stroke="#7a6a5a" stroke-opacity=".45" stroke-dasharray="2 2"')).join('')}</g>
+ <g id="mthSh">${c.B.map(b=>{const[x,y]=mShadow(b,L);return wing(x,y,'ms','fill="#1c1418" fill-opacity=".5" filter="url(#mbl)"')}).join('')}</g>
+ <g>${c.B.map((b,i)=>i===MGHOST?'':wing(b[0],b[1],'mb','fill="#fbf6ea" stroke="#b9a27c" stroke-width=".7"')+`<circle cx="${b[0]}" cy="${b[1]+1}" r="1" fill="#6b4f2a"/>`).join('')}</g>
+ ${done?`<text x="150" y="${(T.reduce((s,t)=>s+t[1],0)/T.length+6).toFixed(0)}" text-anchor="middle" font-family="Noto Serif KR,serif" font-size="30" font-weight="700" fill="#1c1418" fill-opacity=".62" filter="url(#mbl)" letter-spacing="6">${esc(c.word())}</text>`:''}
+ <g id="mthL" transform="translate(${L[0]} ${L[1]})"><circle r="46" fill="url(#mgl)"/><rect x="-3" y="2" width="6" height="12" rx="1.5" fill="#efe6d2" stroke="#8a6a3c" stroke-width=".8"/><path d="M0-7C3-3 3 0 0 2C-3 0-3-3 0-7Z" fill="#f2a63a"/><circle r="14" fill="transparent" stroke="#f2a63a" stroke-opacity=".0"/></g></svg>`}
+const M64={ui:()=>{setTimeout(mothBind,0);return`<p class="pzr">${mDone()?'그림자가 자국에 다 들어갔다.':'촛대를 손끝으로 끌어 옮긴다. 핀이 긴 나비일수록 그림자가 크게 움직인다.'}</p>${mothSvg()}
+ <div class="pzrow">${btn('mm','-1,0','◀')}${btn('mm','0,-1','▲')}${btn('mm','0,1','▼')}${btn('mm','1,0','▶')}</div><button data-a="mok" data-v="0" hidden></button>`},
+ act:(a,v)=>{const z=PZD(),c=mCfg();z.mL=z.mL||[...c.start];if(a==='mm'){const[dx,dy]=String(v).split(',').map(Number);z.mL=[Math.max(10,Math.min(290,z.mL[0]+dx*4)),Math.max(10,Math.min(190,z.mL[1]+dy*4))];if(!mAligned(z.mL))return;a='mok'}
+  if(a!=='mok'||mDone()||!mAligned(z.mL))return;
+  if(CH()){S.seen.mothK=1;kdAdd('moth');KH(-12);return'그림자 여섯 개가 자국에 하나씩 들어가자, 날개 끝끼리 이어져 글자가 됐다. 집에 가. 벽에 나비는 다섯 마리뿐이다.'}
+  S.seen.mothP=1;try{jvCheck()}catch(e){}return NM('그림자 여섯 개가 자국에 맞물리자 날개 끝끼리 이어져 글자가 됐다. ⟦I⟧. 벽에 꽂힌 나비는 다섯이다. 하나는 그림자만 있다.')}};
+PZ.moths={ui:()=>mCfg()?M64.ui():'',act:(a,v)=>mCfg()?M64.act(a,v):undefined};
+function mAligned(L){const c=mCfg();return c.B.every((b,i)=>{const s=mShadow(b,L),t=mShadow(b,c.L);return Math.hypot(s[0]-t[0],s[1]-t[1])<MTOL})}
+function mothBind(){const sv=$('mthS');if(!sv||sv.dataset.b)return;sv.dataset.b=1;const c=mCfg();if(!c)return;let dr=false;
+ const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*300,(e.clientY-r.top)/r.height*200]};
+ const upd=L=>{$('mthL').setAttribute('transform',`translate(${L[0].toFixed(1)} ${L[1].toFixed(1)})`);
+  [...$('mthSh').children].forEach((p,i)=>{const[x,y]=mShadow(c.B[i],L);p.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`)})};
+ sv.addEventListener('pointerdown',e=>{if(mDone())return;dr=true;try{sv.setPointerCapture(e.pointerId)}catch(_){}const z=PZD();z.mL=pt(e);upd(z.mL)});
+ sv.addEventListener('pointermove',e=>{if(!dr)return;const z=PZD(),p=pt(e);z.mL=[Math.max(10,Math.min(290,p[0])),Math.max(10,Math.min(190,p[1]))];upd(z.mL)});
+ const end=()=>{if(!dr)return;dr=false;if(mAligned(PZD().mL)){const b=document.querySelector('#cpz [data-a="mok"]');b&&b.click()}};
+ sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)}
+// 아이 그림일기 한 줄, 경찰 일지 확인 표시
+KD.push({id:'moth',cv:1,av:3,t:'놀이방 나비 그림자가 글자가 됐다. 집에 가. 나비는 다섯 마리인데 그림자는 여섯 개다.'});
+JV.push(['j11',()=>F('mothP'),'(내 글씨) 확인. 놀이방 벽 나비. 그림자가 하나 더 많다.']);
+if(typeof __X!=='undefined')__X.moth={MOTH,mAligned,mShadow};
 
 /* ---- endings without the box outro: a picture, a paper/cloth transition drawn on one 2D canvas, a last picture,
    then the usual ending text. Canvas 2D only (no WebGL). Pictures are packed in img/end/*.webp sheets. Tap: skip to
@@ -3004,7 +3094,7 @@ function papHTML(route,t,body){const k=papKind(route,t),chars=[...body].map(c=>`
  if(k==='agency')return`<div class="pp agency"><h3>기관 수칙서 · 마지막 장</h3><div class="ttl">${esc(t)}</div><div class="prev">${esc(prevRule())}</div><div class="tx"><b>57.</b>${chars}</div></div>`;
  if(k==='journal')return`<div class="pp journal"><h3>문태석 수사 일지 · 다음 장</h3><div class="ttl">${esc(t)}</div><div class="prev">${esc(prevJournal())}</div><div class="tx">(내 글씨) ${chars}</div></div>`;
  if(k==='diary')return`<div class="pp diary"><div class="hd"><h3>그림일기</h3><div class="ttl">(날짜 없음) ${esc(t)}</div></div><div class="pic" aria-hidden="true"><svg width="120" height="90" viewBox="0 0 120 90"><path d="M20 70Q40 20 60 60T100 30" fill="none" stroke="#c96a6a" stroke-width="3" stroke-linecap="round"/><circle cx="92" cy="22" r="9" fill="none" stroke="#e8b84a" stroke-width="3"/></svg></div><div class="tx">${chars}</div></div>`;
- return`<div class="pp plate"><h3>2층 복도 끝 문패</h3><div class="nm">지 우</div><div class="tx">${chars}</div></div>`}
+ return`<div class="pp plate"><h3>2층 복도 끝 문패</h3><div class="nm">${esc([...KN()].join(" "))}</div><div class="tx">${chars}</div></div>`}
 function papPlay(route,t,body,{instant,onDone}={}){const root=document.createElement('div');root.id='endp';const d=DSET[t]&&!instant?(route==='child'&&DSETC[t]?DSETC[t]:DSET[t]):null;
  const dn=DNEW[(route==='child'?'c:':'')+t]||DNEW[t];
  root.innerHTML=(d?`<div class="still" style="background-image:url(img/end/${d[0]});background-size:200% 200%;background-position:${d[1]*100}% ${d[2]*100}%"></div>`:'')+papHTML(route,t,body)+`<div class="after"></div><div class="sh">${instant?'':'눌러서 넘기기'}</div>`;

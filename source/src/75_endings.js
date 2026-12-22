@@ -52,7 +52,7 @@ function papHTML(route,t,body){const k=papKind(route,t),chars=[...body].map(c=>`
  if(k==='agency')return`<div class="pp agency"><h3>기관 수칙서 · 마지막 장</h3><div class="ttl">${esc(t)}</div><div class="prev">${esc(prevRule())}</div><div class="tx"><b>57.</b>${chars}</div></div>`;
  if(k==='journal')return`<div class="pp journal"><h3>문태석 수사 일지 · 다음 장</h3><div class="ttl">${esc(t)}</div><div class="prev">${esc(prevJournal())}</div><div class="tx">(내 글씨) ${chars}</div></div>`;
  if(k==='diary')return`<div class="pp diary"><div class="hd"><h3>그림일기</h3><div class="ttl">(날짜 없음) ${esc(t)}</div></div><div class="pic" aria-hidden="true"><svg width="120" height="90" viewBox="0 0 120 90"><path d="M20 70Q40 20 60 60T100 30" fill="none" stroke="#c96a6a" stroke-width="3" stroke-linecap="round"/><circle cx="92" cy="22" r="9" fill="none" stroke="#e8b84a" stroke-width="3"/></svg></div><div class="tx">${chars}</div></div>`;
- return`<div class="pp plate"><h3>2층 복도 끝 문패</h3><div class="nm">지 우</div><div class="tx">${chars}</div></div>`}
+ return`<div class="pp plate"><h3>2층 복도 끝 문패</h3><div class="nm">${esc([...KN()].join(" "))}</div><div class="tx">${chars}</div></div>`}
 function papPlay(route,t,body,{instant,onDone}={}){const root=document.createElement('div');root.id='endp';const d=DSET[t]&&!instant?(route==='child'&&DSETC[t]?DSETC[t]:DSET[t]):null;
  const dn=DNEW[(route==='child'?'c:':'')+t]||DNEW[t];
  root.innerHTML=(d?`<div class="still" style="background-image:url(img/end/${d[0]});background-size:200% 200%;background-position:${d[1]*100}% ${d[2]*100}%"></div>`:'')+papHTML(route,t,body)+`<div class="after"></div><div class="sh">${instant?'':'눌러서 넘기기'}</div>`;

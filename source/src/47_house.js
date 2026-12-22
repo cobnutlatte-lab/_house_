@@ -42,7 +42,7 @@ PZ.knit={ui:()=>{const z=PZD();if(!ADULT()||visit()<2||z.done.lace)return'';z.lc
   <div class="lace">${z.lc.map((m,i)=>LACEF[i]!=null?`<button class="fix" disabled aria-label="이미 뜬 무늬">${LACE[m]}</button>`:`<button data-a="lc" data-v="${i}" aria-label="빈 자리">${m<0?'':LACE[m]}</button>`).join('')}</div>
   <p class="pzh">○ 고리 · ∿ 사슬 · ✿ 꽃. 빈 자리를 누르면 무늬가 바뀐다.</p><div class="pzrow">${btn('lok',0,'마지막 매듭을 짓는다','go')}</div>`},
  act:(a,v)=>{const z=PZD();if(a==='lc'){const i=+v;z.lc[i]=z.lc[i]>=2?-1:z.lc[i]+1;return}
-  if(a==='lok'){if(z.lc.join()===LACEA.join()){z.done.lace=1;S.seen.laceName=1;return('마지막 매듭을 짓자 깃이 손 안에서 저절로 펴졌다. 안쪽 고리 매듭이 글자처럼 이어진다. 지우. 아직 이 집에 오지 않은 아이의 목둘레가 아니었다.')}
+  if(a==='lok'){if(z.lc.join()===LACEA.join()){z.done.lace=1;S.seen.laceName=1;return('마지막 매듭을 짓자 깃이 손 안에서 저절로 펴졌다. 안쪽 고리 매듭이 글자처럼 이어진다. ⟦K⟧. 아직 이 집에 오지 않은 아이의 목둘레가 아니었다.')}
    S.hol+=2;return'매듭이 엇나갔다. 셔틀 끝이 손가락을 스쳤다. 피는 나지 않는데 실이 붉어졌다.'}}};
 {const k0=OBJ.knit;OBJ.knit=()=>ADULT()&&S.pz&&S.pz.done&&S.pz.done.lace?'태팅 바구니. 다 뜬 레이스 깃이 맨 위에 개켜져 있다. 안쪽 매듭에 지우.':k0()}
 
