@@ -431,7 +431,7 @@ function towerDraw(){const e=$('tower');if(S.map!=='u1'){e.hidden=true;return}e.
  e.innerHTML=`<svg viewBox="0 0 34 52" aria-hidden="true"><path d="M17 1L28 16H6Z" fill="#4a4048"/><path d="M8 16h18v35H8z" fill="#e9dfcc"/><path d="M8 16h18v35H8z" fill="none" stroke="#4a4048" stroke-width="1.2"/><path d="M12 23a5 5 0 0 1 10 0v10H12z" fill="${up?'#f2c98a':'#2e2a30'}"/>${up?'<g fill="#5c5560"><circle cx="17" cy="25.5" r="2.4"/><path d="M13.6 33Q14 28.6 17 28.4Q20 28.6 20.4 33Z"/></g>':''}<path d="M10 40h14M10 44h14" stroke="#c9bca6" stroke-width="1"/></svg>`}
 function towerUp(){if(REAL())return false;if(S.esc)return S.esc.t>=S.esc.at;return S.phase===2}
 let walking=null;
-function walkTo(tx,ty){const p=path(tx,ty);if(!p){say('그쪽으로는 갈 수 없다.');return}clearInterval(walking);walking=setInterval(()=>{if(!p.length){clearInterval(walking);return}const[nx,ny]=p.shift();step(nx,ny);if(S.dead||!$('play').classList.contains('on'))clearInterval(walking)},110)}
+function walkTo(tx,ty){const p=path(tx,ty);if(!p){say('그쪽으로는 갈 수 없다.');return}clearInterval(walking);const m0=S.map;walking=setInterval(()=>{if(!p.length||S.map!==m0){clearInterval(walking);return}const[nx,ny]=p.shift();if(canStep(S.x,S.y,nx,ny)!==true){clearInterval(walking);return}step(nx,ny);if(S.dead||!$('play').classList.contains('on'))clearInterval(walking)},110)}
 function tryMove(dx,dy){const ny=S.y+dy,nx=wx(M(),S.x+dx,ny),c=canStep(S.x,S.y,nx,ny);if(c==='closed')return closedDoor();if(c!==true){const o=objAt(M(),nx,ny);say(o?o.n+JS(o.n,'이','가')+' 있다.':'막혀 있다.');return}step(nx,ny)}
 function closedDoor(){if(!S.warned){S.warned=true;say('손잡이에 손을 대자 위층이 조용해졌다. 발끝으로 딛는 소리와 한쪽 다리를 끄는 소리가 같이 내려온다. 손을 뗐다.');return}end('잘못은 고칠 수 있어','닫힌 방에 두 번째로 손을 댔다. 토슈즈 소리와 절뚝이는 소리가 등 뒤에서 멎었다. 소독약 냄새가 나는 손이 내 손등을 덮었다. "잘못은 고칠 수 있어요."')}
 function step0(nx,ny){const m=M(),r0=roomAt(m,S.x,S.y);
@@ -3356,6 +3356,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,stop);
   b.addEventListener('contextmenu',e=>e.preventDefault())}
  addEventListener('blur',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})}
+// 이동 도중 다른 층으로 넘어가면 남은 경로를 버린다(index walkTo). 혹시 방 밖 칸에 서 있게 되면(예전 저장 포함) 가장 가까운 칸으로
+{const r0=render;render=function(){try{if(S&&!S.dead&&MAPS[S.map]&&!roomAt(M(),S.x,S.y)){const m=M();let best=null;
+  for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){if(blocked(x,y))continue;const d=Math.abs(x-S.x)+Math.abs(y-S.y);if(!best||d<best[2])best=[x,y,d]}
+  if(best){S.x=best[0];S.y=best[1]}}}catch(e){}return r0.apply(this,arguments)}}
 
 /* ---- 98 화면 손질: 그림 없는 카드, 오래된 브라우저용 대체 규칙 */
 document.head.insertAdjacentHTML('beforeend',`<style>

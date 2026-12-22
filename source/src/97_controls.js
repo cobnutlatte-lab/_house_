@@ -12,3 +12,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,stop);
   b.addEventListener('contextmenu',e=>e.preventDefault())}
  addEventListener('blur',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})}
+// 이동 도중 다른 층으로 넘어가면 남은 경로를 버린다(index walkTo). 혹시 방 밖 칸에 서 있게 되면(예전 저장 포함) 가장 가까운 칸으로
+{const r0=render;render=function(){try{if(S&&!S.dead&&MAPS[S.map]&&!roomAt(M(),S.x,S.y)){const m=M();let best=null;
+  for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){if(blocked(x,y))continue;const d=Math.abs(x-S.x)+Math.abs(y-S.y);if(!best||d<best[2])best=[x,y,d]}
+  if(best){S.x=best[0];S.y=best[1]}}}catch(e){}return r0.apply(this,arguments)}}

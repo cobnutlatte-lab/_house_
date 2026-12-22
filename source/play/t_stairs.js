@@ -1,0 +1,7 @@
+const f=process.argv[2]||'/home/user/beta/index.html';const H=require('/home/user/tools/h')(f);H.d.querySelector('.route[data-route="parent"]').click();const T=H.T,S=T.S;S.inv.smile=1;T.enterU();
+const m=T.MAPS.u1;
+function bfs(sx,sy,tx,ty){const k=(x,y)=>y*m.w+x,prev=new Map([[k(sx,sy),null]]);let q=[[sx,sy]];while(q.length){const nq=[];for(const[x,y]of q){if(x===tx&&y===ty){const p=[];let c=[x,y];while(c&&!(c[0]===sx&&c[1]===sy)){p.unshift(c);c=prev.get(k(c[0],c[1]))}return p}for(const[dx,dy]of[[0,-1],[1,0],[0,1],[-1,0]]){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=m.w||ny>=m.h||prev.has(k(nx,ny)))continue;S.x=x;S.y=y;if(T.canStep(x,y,nx,ny)!==true)continue;prev.set(k(nx,ny),[x,y]);nq.push([nx,ny])}}q=nq}return null}
+S.map='u1';S.phase=5;
+let pair=null;for(const t of m.trig.filter(t=>t.to)){for(let sx=t.x-3;sx<=t.x+3&&!pair;sx++)for(let sy=t.y-3;sy<=t.y+3&&!pair;sy++)for(let tx=t.x-4;tx<=t.x+4&&!pair;tx++)for(let ty=t.y-4;ty<=t.y+4&&!pair;ty++){if(sx<0||sy<0||tx<0||ty<0)continue;const p=bfs(sx,sy,tx,ty);if(p&&p.length>2){const i=p.findIndex(c=>c[0]===t.x&&c[1]===t.y);if(i>=0&&i<p.length-1)pair=[sx,sy,tx,ty,t.to,p.slice(i+1)]}}}
+console.log('pair',JSON.stringify(pair));
+if(pair){S.map='u1';S.x=pair[0];S.y=pair[1];T.render();T.tapAt(pair[2],pair[3]);setTimeout(()=>{const ok=S.map==='u2'&&S.x===1&&S.y===4&&H.d.getElementById('view').classList.contains('artOn');console.log(ok?'ok   tap-walk across the stairs stops on 2F':'FAIL tap-walk kept walking 1F steps on 2F '+S.x+','+S.y);console.log(ok?'ALL OK':'1 FAIL')},3000)}
