@@ -1,6 +1,6 @@
 // 나비 그림자(아이·경찰), 이름 입력, 그림일기 보관
 const H0=require('/home/user/tools/h');let f=0;const ok=(c,m)=>{if(!c)f++;console.log(c?'ok  ':'FAIL',m)};const P='/home/user/beta/index.html';
-function go(route,o={}){const H=H0(P,o);H.d.querySelector(`.route[data-route="${route}"]`).click();const T=H.T;if(route!=='child'){T.S.map='u1';}else T.enterU();
+function go(route,o={}){const H=H0(P,o);H.d.querySelector(`.route[data-route="${route}"]`).click();const T=H.T;if(route!=='child'){T.S.map='u1';T.S.days=7;}else T.enterU();
  const o2=T.MAPS.u1.objs.find(o=>o.id==='moths');T.S.map='u1';T.S.phase=2;T.S.x=o2.x;T.S.y=o2.y+1;T.render();T.look();return H}
 const pz=(H,a,v)=>{const b=[...H.d.querySelectorAll('#cpz button[data-a]')].find(b=>b.dataset.a===a&&(v===undefined||b.dataset.v===String(v)));if(!b)throw new Error('no '+a+v);b.click()};
 for(const r of['child','police']){const H=go(r);const T=H.T,C=T.X.moth.MOTH[r];ok(!!H.d.getElementById('mthS'),r+': wall card with candle');
@@ -8,7 +8,7 @@ for(const r of['child','police']){const H=go(r);const T=H.T,C=T.X.moth.MOTH[r];o
  // 버튼으로 촛불을 답 쪽으로 옮긴다
  let g=0;while(!(r==='child'?S.seen.mothK:S.seen.mothP)&&g++<200){const L=S.pz.mL;const dx=Math.sign(C.L[0]-L[0]),dy=Math.sign(C.L[1]-L[1]);if(Math.abs(C.L[0]-L[0])>=4)pz(H,'mm',dx+',0');else if(Math.abs(C.L[1]-L[1])>=4)pz(H,'mm','0,'+dy);else break}
  ok(r==='child'?S.seen.mothK&&S.kd.moth!=null:S.seen.mothP,r+': shadows line up ('+g+' moves) → '+H.msg().slice(0,40));
- if(H.d.getElementById('cdim').classList.contains('on'))T.closeCard();T.look();ok(H.d.querySelector('#mthS text'),r+': the word stays on the wall');
+ if(H.d.getElementById('cdim').classList.contains('on'))T.closeCard();T.look();ok(/표본 서랍/.test(H.d.getElementById('cpz').textContent)&&/채집/.test(H.d.getElementById('cpz').textContent),r+': the drawer stays open with its labels');
  if(r==='police'){S.docs.push('journal');T.X&&0;}
  ok(!H.errs.length,r+': no errors '+H.errs.slice(0,1))}
 {const H=go('parent');ok(!H.d.getElementById('mthS'),'parent: can only look')}

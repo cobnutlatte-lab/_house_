@@ -21,15 +21,16 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
 // 4. tree bandage drives the bag scale; visit 0 cannot be solved
 {const P=start('parent');P.S.inv.smile=1;P.T.enterU();ok(P.S.map==='u1','in 우리집');
  P.S.inv.shuttle=1;P.S.phase=1;P.look('u1',...P.obj('u1','gclock'));P.pz('cut');P.S.pz.ck={h:7,m:30};P.T.closeCard();P.look('u1',...P.obj('u1','gclock'));P.pz('m',5);P.pz('m',5);P.pz('ok');ok(P.S.phase===4,'clock pulled (visit 1)');
- P.look('u1',7,17);P.pz('w',9);P.pz('w',1);P.pz('w',1);P.pz('w',3);P.pz('w',3);P.pz('ok');ok(!P.S.inv.phB&&/나무에 감아 둔 만큼/.test(P.H.$('cpz').textContent+P.msg()),'first visit: the scale never settles');
- P.S.days=7;P.S.pullV=P.T.visit();P.S.phase=4;P.T.render();P.look('u1',7,17);P.pz('ok');ok(P.S.inv.phB,'second visit: 9 − (1+3) = 5 → photo B');
- P.S.days=14;P.T.closeCard();P.S.inv.glass=1;P.look('u1',...P.obj('u1','tree'));P.H.$('cglass').click();ok(/아이 글씨로 7/.test(P.H.$('cpz').textContent),'third visit: bandage says 7');}
+ P.look('u1',7,17);ok(!P.H.d.querySelector('#cpz button[data-a="w"]')&&/잠겨 있다/.test(P.msg()+P.H.$('ctext').textContent),'first visit: the bag stays locked');
+ P.S.days=7;P.T.closeCard();P.look('u1',7,17);ok(!P.H.d.querySelector('#cpz button[data-a="w"]'),'second visit: still locked');
+ P.S.days=14;P.S.pullV=P.T.visit();P.S.phase=4;P.T.closeCard();P.T.render();P.look('u1',7,17);P.pz('w',9);P.pz('w',1);P.pz('w',3);P.pz('w',3);P.pz('ok');ok(P.S.inv.phB,'third visit: (9+1) − 3 = 7 → photo B');
+ P.T.closeCard();P.S.inv.glass=1;P.look('u1',...P.obj('u1','tree'));P.H.$('cglass').click();ok(/아이 글씨로 7/.test(P.H.$('cpz').textContent),'third visit: bandage says 7');}
 // 5. church bell rope
-{const P=start('parent');P.S.map='ch';P.T.render();P.S.pz.done.disc=1;P.look('ch',...P.obj('ch','c_rope'));ok(/종 줄/.test(P.H.$('cpz').textContent),'rope card');
+{const P=start('parent');P.S.days=14;P.S.map='ch';P.T.render();P.S.pz.done.disc=1;P.look('ch',...P.obj('ch','c_rope'));ok(/종 줄/.test(P.H.$('cpz').textContent),'rope card');
  for(const c of'SSLLS')P.pz('r',c);ok(P.S.bellV==null,'wrong rhythm');for(const c of'SSLSL')P.pz('r',c);ok(P.S.bellV===P.T.visit(),'bell rung with the song rhythm');
  P.S.map='u1';P.S.esc={open:true,t:30,at:26};ok(!P.T.X.bandN||true,'');const tu=P.H.w.eval('towerUp');ok(P.T.X.towerUp()===false,'tower stays empty longer while the bell rings');}
 // 6. police: klotski → date lock, map slide, pins
-{const P=start('police');const[fx,fy]=P.obj('station','files');P.look('station',fx,fy);ok(/사건 상자를 문 앞/.test(P.H.$('cpz').textContent),'klotski card');
+{const P=start('police');P.S.days=7;const[fx,fy]=P.obj('station','files');P.look('station',fx,fy);ok(/사건 상자를 문 앞/.test(P.H.$('cpz').textContent),'klotski card');
  // BFS over the board the page holds, then press the buttons
  const SH=[[2,2],[1,2],[1,2],[1,2],[1,2],[2,1],[1,1],[1,1],[1,1],[1,1]];
  const key=s=>s.map(p=>p.join(',')).join('|');const occ=(s,skip)=>{const g={};s.forEach(([x,y],k)=>{if(k===skip)return;const[w,h]=SH[k];for(let i=0;i<w;i++)for(let j=0;j<h;j++)g[(x+i)+','+(y+j)]=1});return g};
@@ -92,16 +93,16 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
 // 15. document puzzles
 {const P=start('parent');P.S.days=7;P.S.docs.push('agency');P.T.docs();const at=[...P.H.d.querySelectorAll('.tab')].find(b=>b.dataset.d==='agency');at&&at.click();
  const tx=P.H.d.querySelector('.sheet.on').textContent;ok(!P.H.d.querySelector('#docs .ln[data-l="r14"]')&&!!P.H.d.querySelector('#docs .ln[data-l="r13"]'),'visit 2: rule 14 is torn out, rule 13 there');ok(/번호가 빠진 자리/.test(tx),'문 선배 note on the missing number');
- ok(/걷는 오리는/.test(tx),'rule 11 changed on visit 2');
- P.H.d.querySelector('#docs .ln[data-l="r11"]').click();const cb=P.H.d.getElementById('chgB');ok(!!cb,'"달라졌다" button in the line editor');cb.click();ok(P.S.chg&&P.S.chg[1],'changed letter found: 오');
- P.S.days=14;P.S.chg[2]=1;P.S.days=21;P.T.docs();const at2=[...P.H.d.querySelectorAll('.tab')].find(b=>b.dataset.d==='agency');at2&&at2.click();P.H.d.querySelector('#docs .ln[data-l="r13"]').click();P.H.d.getElementById('chgB').click();ok(P.S.seen.nunName,'three letters: her name');
+ ok(/소리는 유녀입니다/.test(tx),'rule 10 changed on visit 2');
+ P.H.d.querySelector('#docs .ln[data-l="r10"]').click();const cb=P.H.d.getElementById('chgB');ok(!!cb,'"달라졌다" button in the line editor');cb.click();ok(P.S.chg&&P.S.chg[1],'changed letter found: 유');
+ P.S.days=14;P.S.chg[2]=1;P.S.days=21;P.T.docs();const at2=[...P.H.d.querySelectorAll('.tab')].find(b=>b.dataset.d==='agency');at2&&at2.click();P.H.d.querySelector('#docs .ln[data-l="r19"]').click();P.H.d.getElementById('chgB').click();ok(P.S.seen.nunName,'three letters: her name');
  P.S.inv.smile=1;P.T.enterU();P.S.rude=1;P.H.w.eval('void 0');P.T.X.rude&&P.T.X.rude();}
-{const P=start('parent');P.S.seen.nunName=1;P.S.rude=1;P.S.inv.smile=1;P.T.enterU();P.T.talk('nun');P.H.d.getElementById('kwq')&&P.H.d.getElementById('kwq').click();const nb=[...P.H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='오유영');ok(!!nb,'her name offered as a question');
+{const P=start('parent');P.S.seen.nunName=1;P.S.rude=1;P.S.inv.smile=1;P.T.enterU();P.T.talk('nun');P.H.d.getElementById('kwq')&&P.H.d.getElementById('kwq').click();const nb=[...P.H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='유영');ok(!!nb,'her name offered as a question');
  P.H.w.closeSheets();P.S.warned=true;P.T.talk('nun');P.H.d.getElementById('kwq').click();[...P.H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='닫힌 방').click();P.H.choose('…');
  setTimeout(()=>{},0);ok(P.S.rude===1&&P.S.seen.nameUsed&&!P.S.dead,'the name stops her once instead of the rude ending');}
 {const P=start('parent');P.look('home',...P.obj('home','desk'));for(let i=0;i<5;i++)P.pz('rub');ok(P.S.seen.rubbed,'diary rubbed: five passes');P.T.closeCard();P.T.docs();const dt=[...P.H.d.querySelectorAll('.tab')].find(b=>b.dataset.d==='diary');dt&&dt.click();const tx=P.H.d.querySelector('.sheet.on').textContent;ok(/먼저 살던 애다/.test(tx)&&/■■■■/.test(tx),'the line shows, one word stays broken');}
 {const P=start('parent');P.look('home',...P.obj('home','fridge'));P.pz('sign');ok(P.S.signed,'signed the notice');P.T.closeCard();P.S.inv.smile=1;P.T.enterU();const h=P.S.hol;P.T.talk('nun');ok(/학부모님/.test(P.H.sheet())&&P.S.hol>h,'the nun calls me 학부모님');}
-{const P=start('police');P.look('station',...P.obj('station','evlog'));P.pz('lg',1);ok(!P.S.seen.forged,'wrong ledger line');P.pz('lg',2);ok(P.S.seen.forged,'the 7월 22일 line is the forged one');
+{const P=start('police');P.S.days=14;P.look('station',...P.obj('station','evlog'));P.pz('lg',1);ok(!P.S.seen.forged,'wrong ledger line');P.pz('lg',2);ok(P.S.seen.forged,'the 7월 22일 line is the forged one');
  P.T.closeCard();P.look('station',...P.obj('station','sclock'));for(let i=0;i<11;i++)P.pz('sh',1);for(let i=0;i<4;i++)P.pz('sm',10);P.pz('sok');ok(P.S.nightV===P.T.visit(),'station clock set to 23:40');
  P.T.closeCard();P.S.inv.smile=1;P.T.enterU();ok(P.S.map==='u1'&&P.S.phase===4,'arrive at evening prayer');}
 
@@ -117,4 +118,12 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
 // child wrong answers: nun comes closer, 홀림 rises more each time
 {const P=start('child');const S=P.S;S.phase=0;P.look('u1',...P.obj('u1','knit'));const h=[S.hol];for(let i=0;i<3;i++){S.phase=0;P.pz('ok');h.push(S.hol)}
  ok(h[1]-h[0]===4&&h[2]-h[1]===6&&h[3]-h[2]===8&&/옆에 앉았다/.test(P.msg()),'child slips cost more each time '+h.join(','));}
+// 1.7 set pieces and names
+{const P=start('parent');P.S.inv.smile=1;P.T.enterU();const S=P.S,H=P.H,T=P.T,sh=()=>(H.d.querySelector('.sheet.on')||{}).textContent||'';
+ const ch=t=>{const b=[...H.d.querySelectorAll('.sheet.on button')].find(b=>b.textContent.includes(t));b&&b.click()};
+ S.days=7;S.phase=4;S.map='u1';S.x=7;S.y=15;T.render();T.step(7,14);ok(/저녁 기도/.test(sh()),'2nd visit: evening prayer scene');ch('실눈');ok(/깜빡이지 않았다/.test(P.msg()),'priest never blinks');
+ H.w.closeSheets();S.days=14;S.phase=1;S.x=5;S.y=11;T.render();T.step(5,10);ok(S.seen.priName&&/수환/.test(P.msg()),'3rd visit breakfast: 수환');
+ S.days=21;S.phase=2;S.exp=8;S.x=6;S.y=20;T.render();T.step(6,21);ok(S.seen.nunName&&/유영/.test(P.msg())&&!S.hurt,'4th visit garden: priest shields, 유영');
+ S.hurt={at:S.steps};S.chase={t:0,l0:S.loops};T.step(6,20);ok(!S.chase&&S.seen.priUsed,'수환 stops the injection chase once');
+ H.w.closeSheets();S.phase=1;T.render();T.talk('priest');H.d.getElementById('kwq')&&H.d.getElementById('kwq').click();ok([...H.d.querySelectorAll('.kwp')].some(b=>b.textContent==='수환'),'수환 as a question');}
 console.log(fails?fails+' FAIL':'ALL OK');process.exit(0);

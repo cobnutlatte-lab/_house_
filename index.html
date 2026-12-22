@@ -1725,7 +1725,7 @@ const npcs2=npcs;npcs=function(){const a=npcs2();if(!S||!S.chase||S.map!=='u1')r
 
 // 경찰 루트의 늪: 이름을 아는가, 숨은 방의 모자를 보았는가
 const endP=end;end=function(t,body,go){
- if(!go&&S&&!S.dead&&S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)){
+ if(!go&&S&&!S.dead&&!S.halfP&&S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)){
   const j=S.docs.includes('journal');
   if(j&&S.hidV!=null&&S.seen.hat)return endP('지나간 이름',NM('늪 한가운데서 일지 마지막 장의 이름을 불렀다. ⟦G⟧. 품 안의 아이가 고개를 들었다. 건너편에 닿았을 때 내 팔에는 젖은 경찰 모자 하나가 안겨 있었다. 안쪽 테이프가 떨어져 있었다.'));
   if(j)return endP('발견','개구리 소리에 맞춰 디딤돌을 밟으며, 일지에 적힌 대로 아이 이름을 불렀다. 아이는 끝내 뒤를 돌아보지 않았다. 눈을 떴을 때에는 순찰차 옆이었다. 아이가 내 소매 끝을 쥐고 있었다.');
@@ -2093,7 +2093,7 @@ function jvCheck(){if(!S||S.route!=='police'||!S.docs.includes('journal'))return
 {const D0=docs;docs=function(){D0();if(!S||S.route!=='police')return;
  for(const el of document.querySelectorAll('#docs .ln[data-l^="jf"] .memo')){const t=el.textContent;el.textContent=[...t].map((c,i)=>c===' '?' ':'▒░▓'[(i*7+t.length)%3]).join('');el.setAttribute('aria-label','뭉개진 글씨')}}}
 // '발견'은 젖은 장을 읽은 경찰에게만: 일지가 있어도 뒷장을 못 읽었으면 이름이 떠오르지 않는다
-{const e0=end;end=function(t,body,go){if(!go&&S&&!S.dead&&S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)&&S.docs.includes('journal')&&!S.seen.wetOff){
+{const e0=end;end=function(t,body,go){if(!go&&S&&!S.dead&&!S.halfP&&S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)&&S.docs.includes('journal')&&!S.seen.wetOff){
   const had=S.docs.slice();S.docs=S.docs.filter(d=>d!=='journal');try{return e0(t,body,go)}finally{S.docs=had}}
  return e0(t,body,go)}}
 if(typeof __X!=='undefined'){__X.jvN=()=>jvN();__X.jvCheck=()=>jvCheck()}
@@ -2127,7 +2127,7 @@ const PAR=()=>S&&S.route==='parent',PO=()=>S&&S.route==='police';
 HAND.splice(HAND.length-1,0,'번호가 빠진 자리가 있으면, 그 수만큼 세십시오. 2층 복도, 왼쪽으로. 이름 없는 문만.');
 
 /* 2 바뀐 수칙: 방문 1·2·3(두 번째~네 번째 방문)에 한 줄씩. 바뀐 글자는 남는다 */
-const CHG={1:{n:11,from:'걷는 소리는',to:'걷는 오리는',ch:'오'},2:{n:10,from:'소리는 수녀입니다',to:'소리는 유녀입니다',ch:'유'},3:{n:13,from:'것은 정상입니다',to:'것은 영상입니다',ch:'영'}};
+const CHG={1:{n:10,from:'소리는 수녀입니다',to:'소리는 유녀입니다',ch:'유'},2:{n:13,from:'것은 정상입니다',to:'것은 영상입니다',ch:'영'},3:{n:19,from:'다치지 마십시오',to:'다치지 아십시오',ch:'아'}};
 function chgLine(l){let a=l.a;for(const v of[1,2,3]){const c=CHG[v];if(visit()>=v&&l.n===c.n&&a.includes(c.from))a=a.replace(c.from,c.to)}return a===l.a?l:{...l,a}}
 const chgGot=()=>[1,2,3].filter(v=>S.chg&&S.chg[v]).map(v=>CHG[v].ch);
 {const D0=docs;docs=function(){D0();if(!PAR()||curDoc!=='agency'||!REAL())return;const pap=document.querySelector('#docs .paper');if(!pap)return;
@@ -2137,7 +2137,7 @@ const chgGot=()=>[1,2,3].filter(v=>S.chg&&S.chg[v]).map(v=>CHG[v].ch);
 function chgPick(id){S.chg=S.chg||{};const v=[1,2,3].find(v=>visit()>=v&&!S.chg[v]&&'r'+CHG[v].n===id);
  if(!v){closeSheets();return say('다시 읽어 보아도 달라진 데를 모르겠다.')}
  S.chg[v]=1;const c=CHG[v];closeSheets();
- if(chgGot().length===3){S.seen.nunName=1;return say('「'+c.from+'」이 「'+c.to+'」로 바뀌어 있다. 바뀐 글자만 잉크가 마르지 않았다. 오, 유, 영. 이름이다. 누구의 이름인지 알 것 같다. 수칙 2번이 떠올랐다. 이름을 묻지 마십시오.')}
+ if(chgGot().length===3){S.seen.nunName=1;return say('「'+c.from+'」이 「'+c.to+'」로 바뀌어 있다. 바뀐 글자만 잉크가 마르지 않았다. 유, 영, 아. 누가 누구를 부르는 소리다. 무대 위 여자아이 얼굴이 떠올랐다. 수칙 2번이 떠올랐다. 이름을 묻지 마십시오.')}
  say('「'+c.from+'」이 「'+c.to+'」로 바뀌어 있다. 바뀐 글자 하나만 잉크가 마르지 않았다. '+c.ch+'.')}
 // 이름을 알면: 무례로 끝날 순간 한 번, 그 이름이 수녀를 멈춘다
 {const r0=rude0;rude0=function(t,n){if(S&&F('nunName')&&!F('nameUsed')&&S.rude+(n||1)>=2){S.seen.nameUsed=1;say(NM(t)+' 수녀가 다가오는 순간, 입에서 그 이름이 먼저 나왔다. 수녀가 처음으로 발끝을 내렸다. 한참 뒤에 셔틀을 다시 들었다. 다시는 그 이름을 부르지 못할 것 같다.');return}return r0(t,n)}}
@@ -2714,8 +2714,8 @@ const mCfg=()=>CH()?MOTH.child:POL()?MOTH.police:null;
 const mShadow=(b,L)=>[b[0]+(b[0]-L[0])*b[2],b[1]+(b[1]-L[1])*b[2]];
 const mDone=()=>CH()?!!S.seen.mothK:!!S.seen.mothP;
 MAPS.u1.objs.push({id:'moths',x:3,y:16,n:'벽의 나비'});
-OBJ.moths=()=>CH()?(S.seen.mothK?'놀이방 벽의 레이스 나비. 핀마다 작은 라벨. 나비가 없는 핀 하나에 '+KN()+'.':'놀이방 벽에 레이스 나비가 핀으로 꽂혀 있다. 수녀님이 뜬 거다. 옆에 촛대가 하나.')
- :POL()?(S.seen.mothP?NM('놀이방 벽의 나비 표본. 나비 없는 핀의 라벨: ⟦G⟧ · 7월 9일.'):'놀이방 벽에 레이스 나비 일곱 마리가 핀으로 꽂혀 있다. 벽지에 나비 모양으로 바랜 자국이 여덟 개. 바닥에 촛대.')
+OBJ.moths=()=>CH()?(S.seen.mothK?'놀이방 벽의 레이스 나비. 열린 벽판 안 표본 서랍 맨 끝 라벨에 '+KN()+'.':'놀이방 벽에 레이스 나비가 핀으로 꽂혀 있다. 수녀님이 뜬 거다. 옆에 촛대가 하나.')
+ :POL()?(S.seen.mothP?NM('놀이방 벽의 레이스 나비. 열린 벽판 안 표본 서랍, 빈 칸의 라벨: ⟦G⟧ · 7월 9일.'):'놀이방 벽에 레이스 나비 일곱 마리가 핀으로 꽂혀 있다. 벽지에 나비 모양으로 바랜 자국이 여덟 개. 바닥에 촛대.')
  :'놀이방 벽에 레이스 나비가 핀으로 꽂혀 있다. 하나하나 손으로 뜬 것이다. 벽지에 나비 모양으로 바랜 자국이 있다.';
 function mothSvg(){const c=mCfg(),z=PZD();const L=z.mL||(z.mL=[...c.start]);const T=c.B.map(b=>mShadow(b,c.L)),done=mDone();
  const wing=(x,y,cls,extra='')=>`<path class="${cls}" d="${MWING}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" ${extra}/>`;
@@ -2727,14 +2727,14 @@ function mothSvg(){const c=mCfg(),z=PZD();const L=z.mL||(z.mL=[...c.start]);cons
  <g>${T.map(([x,y])=>wing(x,y,'mt','fill="none" stroke="#7a6a5a" stroke-opacity=".45" stroke-dasharray="2 2"')).join('')}</g>
  <g id="mthSh">${c.B.map(b=>{const[x,y]=mShadow(b,L);return wing(x,y,'ms','fill="#1c1418" fill-opacity=".5" filter="url(#mbl)"')}).join('')}</g>
  <g>${c.B.map((b,i)=>i===MGHOST?'':wing(b[0],b[1],'mb','fill="#fbf6ea" stroke="#b9a27c" stroke-width=".7"')+`<circle cx="${b[0]}" cy="${b[1]+1}" r="1" fill="#6b4f2a"/>`).join('')}</g>
- ${done?mLabels().map((l,i)=>{const b=c.B[i];return`<g transform="translate(${b[0]} ${b[1]+19})"><rect x="-17" y="-6" width="34" height="13" rx="1" fill="#f6efdc" stroke="#b9a27c" stroke-width=".5"/><text y="-.2" text-anchor="middle" font-family="Gaegu,cursive" font-size="6.4" fill="${i===MGHOST?'#7a1f25':'#4a3a2a'}">${esc(l[0])}</text><text y="5.6" text-anchor="middle" font-family="Nanum Gothic Coding,monospace" font-size="3.8" fill="#6b5a48">채집 ${esc(l[1])}</text></g>`}).join('')+`<circle cx="${c.B[MGHOST][0]}" cy="${c.B[MGHOST][1]+1}" r="1.2" fill="#6b4f2a"/>`:''}
+ ${done?(()=>{const g=c.B[MGHOST];return`<g transform="translate(${g[0]} ${g[1]})"><rect x="-16" y="-13" width="32" height="26" fill="#2a1e18"/><rect x="-14" y="-11" width="28" height="22" fill="#3b2b22"/><rect x="-13" y="-9" width="26" height="4" fill="#efe4c8"/><rect x="-13" y="-3" width="26" height="4" fill="#efe4c8"/><rect x="-13" y="3" width="26" height="4" fill="#efe4c8" opacity=".85"/><path d="M-16 -13 L-27 -17 L-27 17 L-16 13 Z" fill="#e3d3b2" stroke="#b9a27c" stroke-width=".6"/><circle cx="-16" cy="-9" r=".9" fill="#6b4f2a"/><circle cx="-16" cy="9" r=".9" fill="#6b4f2a"/></g>`})():''}
  <g id="mthL" transform="translate(${L[0]} ${L[1]})"><circle r="46" fill="url(#mgl)"/><rect x="-3" y="2" width="6" height="12" rx="1.5" fill="#efe6d2" stroke="#8a6a3c" stroke-width=".8"/><path d="M0-7C3-3 3 0 0 2C-3 0-3-3 0-7Z" fill="#f2a63a"/><circle r="14" fill="transparent" stroke="#f2a63a" stroke-opacity=".0"/></g></svg>`}
-const M64={ui:()=>{setTimeout(mothBind,0);return`<p class="pzr">${mDone()?'핀마다 라벨이 붙어 있다. 불빛이 비스듬해야 눌린 글씨가 보인다.':'촛대를 손끝으로 끌어 옮긴다. 핀이 긴 나비일수록 그림자가 크게 움직인다.'}</p>${mothSvg()}
- <div class="pzrow">${btn('mm','-1,0','◀')}${btn('mm','0,-1','▲')}${btn('mm','0,1','▼')}${btn('mm','1,0','▶')}</div><button data-a="mok" data-v="0" hidden></button>`},
+const M64={ui:()=>{setTimeout(mothBind,0);return`<p class="pzr">${mDone()?'나비 없는 자국 자리의 벽판이 열려 있다. 안은 작은 표본 서랍이다.':'촛대를 손끝으로 끌어 옮긴다. 핀이 긴 나비일수록 그림자가 크게 움직인다.'}</p>${mothSvg()}${mDone()?`<div style="margin:8px 0 2px;padding:8px 10px;background:#f6efdc;border:1px solid #d4c4a0;border-radius:4px;font:14px/1.7 Gaegu,cursive;color:#4a3a2a"><div style="font:11px/1.4 system-ui,sans-serif;color:#8a7a6a;letter-spacing:.06em">벽 속 표본 서랍 · 라벨 여덟 장</div>${mLabels().map((l,i)=>`<div${i===MGHOST?' style="color:#7a1f25"':''}>${esc(l[0])} · 채집 ${esc(l[1])}${i===MGHOST?' <small style="color:#8a7a6a">(나비 없음)</small>':''}</div>`).join('')}</div>`:''}
+ ${mDone()?'':`<div class="pzrow">${btn('mm','-1,0','◀')}${btn('mm','0,-1','▲')}${btn('mm','0,1','▼')}${btn('mm','1,0','▶')}</div>`}<button data-a="mok" data-v="0" hidden></button>`},
  act:(a,v)=>{const z=PZD(),c=mCfg();z.mL=z.mL||[...c.start];if(a==='mm'){const[dx,dy]=String(v).split(',').map(Number);z.mL=[Math.max(10,Math.min(290,z.mL[0]+dx*4)),Math.max(10,Math.min(190,z.mL[1]+dy*4))];if(!mAligned(z.mL))return;a='mok'}
   if(a!=='mok'||mDone()||!mAligned(z.mL))return;
-  if(CH()){S.seen.mothK=1;kdAdd('moth');KH(-12);const g=mGhost();return`그림자가 자국에 하나씩 들어가자, 핀 아래 라벨의 눌린 글씨가 떠올랐다. 이서, 민희, 선재, 박영, 선우, 주은, 준. 나비가 없는 핀 하나. 라벨에 ${g[0]}. 채집 ${g[1]}. 내일이다.`}
-  S.seen.mothP=1;try{jvCheck()}catch(e){}return NM('그림자가 자국에 맞물리자 핀 아래 라벨의 눌린 글씨가 떠올랐다. 아이들 이름, 채집한 날. 나비가 없는 핀 하나. 라벨에 ⟦G⟧. 채집 7월 9일.')}};
+  if(CH()){S.seen.mothK=1;kdAdd('moth');KH(-12);const g=mGhost();return`그림자가 자국에 하나씩 앉았다. 마지막 하나가 앉자 벽 안쪽에서 딸깍 소리가 났다. 나비가 없는 자국 자리의 벽판이 문처럼 열렸다. 안에 작은 표본 서랍. 라벨이 여덟 장. 이서, 민희, 선재, 박영, 선우, 주은, 준. 맨 끝 라벨은 칸이 비어 있다. ${g[0]}. 채집 ${g[1]}. 내일이다.`}
+  S.seen.mothP=1;try{jvCheck()}catch(e){}return NM('그림자가 자국에 하나씩 맞물렸다. 마지막 하나가 맞물리자 벽 안쪽에서 딸깍 소리. 나비 없는 자국 자리의 벽판이 열렸다. 안에 표본 서랍. 라벨 여덟 장. 아이들 이름과 채집한 날. 맨 끝 칸은 비어 있고 라벨만 있다. ⟦G⟧. 채집 7월 9일.')}};
 PZ.moths={ui:()=>mCfg()?M64.ui():'',act:(a,v)=>mCfg()?M64.act(a,v):undefined};
 function mAligned(L){const c=mCfg();return c.B.every((b,i)=>{const s=mShadow(b,L),t=mShadow(b,c.L);return Math.hypot(s[0]-t[0],s[1]-t[1])<MTOL})}
 function mothBind(){const sv=$('mthS');if(!sv||sv.dataset.b)return;sv.dataset.b=1;const c=mCfg();if(!c)return;let dr=false;
@@ -2746,8 +2746,8 @@ function mothBind(){const sv=$('mthS');if(!sv||sv.dataset.b)return;sv.dataset.b=
  const end=()=>{if(!dr)return;dr=false;if(mAligned(PZD().mL)){const b=document.querySelector('#cpz [data-a="mok"]');b&&b.click()}};
  sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)}
 // 아이 그림일기 한 줄, 경찰 일지 확인 표시
-KD.push({id:'moth',cv:1,av:3,t:'놀이방 나비 밑에 이름표가 있다. 나비 없는 핀에 내 이름이 있었다.'});
-JV.push(['j11',()=>F('mothP'),'(내 글씨) 확인. 놀이방 벽. 나비 없는 핀에 ⟦G⟧, 7월 9일. 채집이라고 적혀 있다.']);
+KD.push({id:'moth',cv:1,av:3,t:'놀이방 나비 벽에 작은 문이 있다. 안에 이름표가 있었다. 맨 끝에 내 이름이 있었다.'});
+JV.push(['j11',()=>F('mothP'),'(내 글씨) 확인. 놀이방 벽 속 표본 서랍. 빈 칸 라벨에 ⟦G⟧, 7월 9일. 채집이라고 적혀 있다.']);
 if(typeof __X!=='undefined')__X.moth={MOTH,mAligned,mShadow};
 
 /* ---- 66 문태석의 마 걸음 쪽지 (경찰, 우리집 손님 침실 매트리스 밑, 2번째 방문부터)
@@ -2831,6 +2831,86 @@ const KNUM2=['','한','두','세','네','다섯','여섯','일곱','여덟','아
 
 if(typeof __X!=='undefined')__X.hard={RIDDLE};
 {const s0=OBJ.shelf;OBJ.shelf=()=>{if(S.route!=='child'){const z=PZD(),p=rbPage();if(p<RIDDLE.length&&!(z.rb&&z.rb[p])&&z.rbw&&(z.rbw[p]|0)>=3)return'수수께끼 책. 오늘 쪽은 찢겨 나갔다. 다음 쪽은 아직 붙어 있어서 넘어가지 않는다.'}return s0()}}
+
+/* ---- 69 방문 구조와 두 이름 (1.7)
+   어른 루트(부모·경찰)
+   · 퍼즐이 방문마다 조금씩 열린다. 첫 방문에 다 열리지 않는다
+   · 방문마다 한 번은 꼭 겪는 장면
+       2번째: 저녁 기도 / 3번째: 아침 식사의 깨진 접시(수녀가 「수환」) / 4번째: 신부가 수녀를 「유영」이라 부름 / 5번째: 식탁의 내 자리
+   · 진짜로 데리고 나가려면 두 이름. 사진(무대 위 여자아이·놀이터 남자아이)에 이름이 붙는다
+   · 이름은 한 번씩 부를 수 있다: 수녀(무례 직전, 기존) · 신부(주사 추격) */
+
+const ADLT=()=>S&&!CH()&&(S.route==='parent'||S.route==='police');
+const NB=()=>F('nunName')&&F('priName');
+
+// 1) 퍼즐 열리는 방문 (0 = 첫 방문)
+const GATE={organ:1,frames:1,shoes:1,line:1,gtable:1,moths:1,cframe:1,c_cab:2,c_rope:2,mbag:2,files:1,mapw:1,evlog:2};
+const GATEL={organ:'뚜껑에 자물쇠가 걸려 있다. 열쇠 구멍에 레이스 실이 감겨 있다.',frames:'액자들이 벽에 단단히 붙어 있다. 아직은 움직이지 않는다.',shoes:'아래 칸 문이 끼어서 열리지 않는다.',
+ line:'빨랫줄이 비어 있다. 아직 빨래를 널 때가 아니다.',gtable:'찻잔이 다 엎어져 있다. 쪽지 같은 건 없다.',moths:'촛대에 초가 없다.',cframe:'액자 유리에 김이 서려 글씨가 보이지 않는다.',
+ c_cab:'약장 문에 붕대가 감겨 있다. 풀 수 있는 매듭이 아니다.',c_rope:'종 줄이 높이 감아올려져 있다. 손이 닿지 않는다.',mbag:'가방이 잠겨 있다. 신부가 열쇠를 목에 걸고 다닌다.',
+ files:'문서고 문이 안에서 걸려 있다. 다음에 다시 와 봐야겠다.',mapw:'지도 앞에 서류 상자가 쌓여 있다. 오늘은 손댈 수 없다.',evlog:'반출 대장은 반장 책상 서랍 안이다. 오늘은 잠겨 있다.'};
+const gated=id=>ADLT()&&GATE[id]!=null&&visit()<GATE[id];
+for(const id in GATE){const p=PZ[id];if(!p)continue;const u0=p.ui;p.ui=(...a)=>gated(id)?'':u0(...a);const a0=p.act;p.act=(...a)=>gated(id)?undefined:a0(...a);
+ const o0=OBJ[id];if(o0)OBJ[id]=(...a)=>{const t=o0(...a);return gated(id)?t+' '+GATEL[id]:t}}
+
+// 2) 이름: 수칙서의 바뀐 글자는 「유, 영, 아」(49에서). 성 없는 이름
+{const i=KW.findIndex(w=>w.k==='name');if(i>=0)KW[i]={...KW[i],n:'유영',c:()=>F('nunName')}}
+KW.push({k:'name2',n:'수환',c:()=>F('priName'),
+ nun:'(발끝이 바닥에 붙는다. 웃음이 굳는다) 그 이름은 내 거예요. (다시 웃는다) 손님이 부를 이름이 아니에요.',
+ priest:'(눈을 깜빡이지 않는다. 한참 뒤에) 자매님이 그랬구나. (다시 웃는다) 잊어 주세요. 금방 잊혀요.'});
+
+// 사진에 이름이 붙는다
+{const i0=inv;inv=function(){i0();const sh=document.querySelector('.sheet.on');if(!sh)return;
+ for(const el of sh.querySelectorAll('.slot, .it, li, span, div')){if(el.children.length)continue;
+  if(F('nunName')&&/^무대 위 여자아이$/.test(el.textContent.trim()))el.textContent='무대 위 여자아이 · 유영';
+  if(F('priName')&&/^놀이터의? 남자아이$/.test(el.textContent.trim()))el.textContent=el.textContent.trim()+' · 수환'}}}
+
+// 신부의 주사 추격: 수환을 알면 한 번 멈춘다
+{const c0=chaseTick;chaseTick=function(){if(S.chase&&F('priName')&&!F('priUsed')&&ADLT()){S.seen.priUsed=1;S.chase=null;S.hurt=null;S.refusedV=visit();
+  say('뒤로 손이 뻗어 오는 순간, 그 이름이 먼저 나왔다. 수환. 절뚝이는 소리가 멎었다. 돌아보니 신부가 주사기를 든 채 서 있다. 눈을 깜빡이지 않는다. 한참 뒤에 웃었다. "자매님이 그랬구나." 다시는 그 이름이 통하지 않을 것 같다.');render();return}
+ return c0()}}
+
+// 3) 방문마다 한 번씩 겪는 장면
+const SP=k=>(S.seen.sp=S.seen.sp||{})[k+visit()];
+const SPset=k=>{(S.seen.sp=S.seen.sp||{})[k+visit()]=1};
+const npc=id=>npcs().find(n=>n.id===id);
+function setPiece(){if(!ADLT()||S.map!=='u1'||S.esc||S.chase||S.dead||document.querySelector('.sheet.on')||$('cdim').classList.contains('on'))return;
+ const v=visit(),pr=npc('priest'),nu=npc('nun');
+ // 2번째 방문: 저녁 기도 (신부·수녀가 거실에 있을 때 가까이)
+ if(v>=1&&!SP('pray')&&S.phase===4&&pr&&DIST(pr,S)<=4){SPset('pray');clearInterval(walking);
+  return choices('저녁 기도','모두 손을 모았다. 신부가 기도를 시작한다. 아이들이 따라 외운다. 따라 외우지는 마십시오.',[
+   ['눈을 감는다',()=>say('눈을 감았다. 기도가 길다. 발끝 소리가 내 둘레를 한 바퀴 돌았다. 두 바퀴. 세 바퀴째에 멈췄다. 바로 뒤에서. 기도가 끝날 때까지 거기 있었다.')],
+   ['실눈을 뜬다',()=>{S.hol=Math.min(100,S.hol+3);say('실눈을 떴다. 아이들은 다 눈을 감고 있다. 신부만 눈을 뜨고 나를 보고 있다. 웃으면서. 기도를 외우는 동안 한 번도 눈을 깜빡이지 않았다. 수녀는 신부를 보고 있었다.')}]])}
+ // 3번째 방문: 아침 식사, 깨진 접시. 수녀가 신부를 「수환」이라 부른다
+ if(v>=2&&!F('priName')&&S.phase===1&&pr){const d=DIST(pr,S);
+  if(d<=5){SPset('plate');S.seen.priName=1;clearInterval(walking);
+   return say('접시가 떨어져 깨졌다. 신부가 웃으며 조각을 줍는다. 손가락에서 피가 맺힌다. 수녀의 얼굴에서 웃음이 사라졌다. "수환." 처음 듣는 목소리였다. 돌아보니 수녀가 서 있던 자리에 아무도 없다. 2층에서 발끝 소리가 한 번. 신부는 계속 웃으며 피를 핥았다. 수환. 놀이터의 남자아이 얼굴이 떠올랐다.')}
+  if(!SP('plateFar')){SPset('plateFar');return say('부엌 쪽에서 접시 깨지는 소리. 누가 누구를 불렀다. 여기까지는 들리지 않았다.')}}
+ // 4번째 방문: 신부가 수녀를 「유영」이라 부른다 (두 소리가 한꺼번에 다가올 때, 또는 정원에서 종탑에 노출됐을 때는 아래 저격 쪽에서)
+ if(v>=3&&!SP('yy')&&pr&&nu&&DIST(nu,S)<=3&&DIST(pr,S)<=5){SPset('yy');const had=F('nunName');S.seen.nunName=1;clearInterval(walking);
+  return say('수녀가 나를 본다. 셔틀이 멈췄다. 눈을 떼지 않는다. 신부가 다리를 끌며 내 앞으로 왔다. 웃지 않았다. 눈을 깜빡이지 않았다. "유영." 수녀가 고개를 숙였다. 다시 실을 감는다.'+(had?' 수칙서에서 본 그 글자들이다.':' 유영. 무대 위 여자아이 얼굴이 떠올랐다.'))}
+ // 5번째 방문: 식탁에 내 자리
+ if(v>=4&&!SP('seat')&&(S.phase===1||S.phase===3)){const r=roomAt(M(),S.x,S.y);if(r&&/kit|dine|liv/.test(r.id)){SPset('seat');S.hol=Math.min(100,S.hol+6);
+  return say('식탁에 의자가 하나 늘었다. 방석이 놓여 있다. 그 앞 접시에 케이크 한 조각. 냄새가 달다. 수녀가 의자를 빼 주며 처음으로 내게 웃었다. 앉지 않았다. 등 뒤에서 아이들 말소리가 뚝 그쳤다.')}}}
+{const a0=afterStep;afterStep=function(){a0();try{setPiece()}catch(e){}}}
+// 정원 노출(4번째 방문부터): 바늘 대신 신부가 막아선다. 한 번만
+{const a1=afterStep;afterStep=function(){if(ADLT()&&visit()>=3&&!SP('shield')&&S.map==='u1'&&S.phase===2&&!S.hurt&&!S.esc&&!S.chase&&(S.exp|0)>=8){SPset('shield');S.exp=0;const had=F('nunName');S.seen.nunName=1;clearInterval(walking);
+  say('종탑 창이 번쩍였다. 그 순간 신부가 내 앞을 막아섰다. 다리를 끌면서도 빨랐다. 종탑을 올려다본다. 눈을 깜빡이지 않는다. "유영." 종탑의 빛이 꺼졌다. 신부가 돌아보며 웃었다. "다음엔 안 막아 줘요."'+(had?'':' 유영. 무대 위 여자아이 얼굴이 떠올랐다.'));return}
+ return a1()}}
+
+// 4) 엔딩: 두 이름을 알아야 진짜로 데리고 나간다
+ENDS.police.splice(1,0,'되찾았지만');
+const CALL='늪 앞에서 돌아섰다. 두 이름을 불렀다. 수환. 유영. 절뚝이는 소리와 발끝 소리가 한꺼번에 멎었다. ';
+{const e0=end;end=function(t,body,go){if(go||!S||S.dead||!ADLT())return e0(t,body,go);
+ if(S.route==='parent'){if(t==='되찾음'&&!NB())return e0('되찾았지만','늪을 건넜다. 아이의 손을 꼭 쥐고. 등 뒤에서 누가 다정하게 아이를 불렀다. 그쪽을 불러 세울 이름을 나는 몰랐다. 집에 온 뒤로 아이는 가끔 밤에 현관 앞에 서 있다. 맨발로.');
+  if(t==='되찾음')return e0(t,CALL+body,go);return e0(t,body,go)}
+ if(S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)){const j=S.docs.includes('journal')&&S.seen.wetOff;if(!j)return e0(t,body,go);
+  if(!NB()){S.halfP=1;return e0('되찾았지만','아이 손을 잡고 늪을 건넜다. 등 뒤에서 누가 다정하게 아이를 불렀다. 불러 세울 이름을 몰랐다. 아이는 집으로 돌아갔다. 한 달 뒤 같은 주소로 신고가 들어왔다. 밤마다 아이가 현관 앞에 맨발로 서 있다고.')}
+  if(S.hidV!=null&&S.seen.hat)return e0('지나간 이름',CALL+NM('일지 마지막 장의 이름도 불렀다. ⟦G⟧. 품 안의 아이가 고개를 들었다. 건너편에 닿았을 때 내 팔에는 젖은 경찰 모자 하나가 안겨 있었다. 안쪽 테이프가 떨어져 있었다.'));
+  return e0('발견',CALL+'개구리 소리에 맞춰 디딤돌을 밟으며, 일지에 적힌 대로 아이 이름을 불렀다. 아이는 끝내 뒤를 돌아보지 않았다. 눈을 떴을 때에는 순찰차 옆이었다. 아이가 내 소매 끝을 쥐고 있었다.')}
+ return e0(t,body,go)}}
+
+if(typeof __X!=='undefined')__X.pace={GATE,NB,setPiece};
 
 /* ---- endings without the box outro: a picture, a paper/cloth transition drawn on one 2D canvas, a last picture,
    then the usual ending text. Canvas 2D only (no WebGL). Pictures are packed in img/end/*.webp sheets. Tap: skip to

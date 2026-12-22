@@ -154,7 +154,7 @@ const npcs2=npcs;npcs=function(){const a=npcs2();if(!S||!S.chase||S.map!=='u1')r
 
 // 경찰 루트의 늪: 이름을 아는가, 숨은 방의 모자를 보았는가
 const endP=end;end=function(t,body,go){
- if(!go&&S&&!S.dead&&S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)){
+ if(!go&&S&&!S.dead&&!S.halfP&&S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)){
   const j=S.docs.includes('journal');
   if(j&&S.hidV!=null&&S.seen.hat)return endP('지나간 이름',NM('늪 한가운데서 일지 마지막 장의 이름을 불렀다. ⟦G⟧. 품 안의 아이가 고개를 들었다. 건너편에 닿았을 때 내 팔에는 젖은 경찰 모자 하나가 안겨 있었다. 안쪽 테이프가 떨어져 있었다.'));
   if(j)return endP('발견','개구리 소리에 맞춰 디딤돌을 밟으며, 일지에 적힌 대로 아이 이름을 불렀다. 아이는 끝내 뒤를 돌아보지 않았다. 눈을 떴을 때에는 순찰차 옆이었다. 아이가 내 소매 끝을 쥐고 있었다.');

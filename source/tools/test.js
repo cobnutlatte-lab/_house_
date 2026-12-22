@@ -40,8 +40,8 @@ function run(){
  S.phase=1;setBooks([2,3,4,0,1]);pz('ok');ok(S.phase===2&&!S.pz.done.books,'wrong book order → phase moves on');
  S.phase=2;setBooks([1,0,2,3,4]);pz('bk',0);pz('bk',1);pz('ok');ok(S.pz.done.books&&S.inv.scoreA,'books solved by swapping → score A');T.closeCard();
  // P7 organ (11,15) from (10,15)
- lookAt('u1',10,15);$('cglass').click();ok($('cpz').textContent.includes('✿2'),'stickers in glass view');
- for(const k of[1,3,6])pz('key',k);ok(S.pz.done.organ&&S.inv.scoreB,'organ 2·4·7 → score B');T.closeCard();
+ const dd=S.days;S.days=Math.max(dd,7);lookAt('u1',10,15);$('cglass').click();ok($('cpz').textContent.includes('✿2'),'stickers in glass view');
+ for(const k of[1,3,6])pz('key',k);ok(S.pz.done.organ&&S.inv.scoreB,'organ 2·4·7 → score B');T.closeCard();S.days=dd;
  // P8 disc (12,13) from (12,14)
  lookAt('u1',12,14);pz('put');ok(S.inv.discIn,'disc placed');ok(/악보 두 조각/.test($('cpz').textContent),'score hint with both halves');
  for(let i=0;i<3;i++)pz('lev','가');pz('lev','나');pz('lev','나');ok(S.pz.done.disc&&S.inv.phA,'가×3 나×2 → photo A');T.closeCard();
@@ -52,8 +52,8 @@ function run(){
  for(let i=0;i<5;i++)pz('h',1);pz('ok');ok(S.phase===2&&S.pullV!==T.visit(),'wrong time slips');
  S.phase=1;T.closeCard();T.look();S.pz.ck={h:7,m:30};pz('m',5);pz('m',5);pz('ok');ok(S.phase===4&&S.pullV===T.visit(),'7:40 pulls 저녁 기도');T.closeCard();
  ok(T.MAPS.u1.objs.some(o=>o.id==='mbag'),'bag appears in 현관');
- lookAt('u1',7,17);ok(cardOn()&&(T.CARDS_HAS('mbag')?!$('cdim').classList.contains('na'):$('cdim').classList.contains('na')),'bag card (picture if drawn)');
- pz('w',9);pz('w',1);pz('w',1);pz('w',3);pz('w',3);pz('ok');ok(S.pz.done.bag&&S.inv.phB,'scale 9 | 1+3 → photo B');T.closeCard();
+ S.days=14;S.pullV=T.visit();lookAt('u1',7,17);ok(cardOn()&&(T.CARDS_HAS('mbag')?!$('cdim').classList.contains('na'):$('cdim').classList.contains('na')),'bag card (picture if drawn)');
+ pz('w',9);pz('w',1);pz('w',3);pz('w',3);pz('ok');ok(S.pz.done.bag&&S.inv.phB,'scale 9+1 | 3 → photo B (third visit)');T.closeCard();
  ok(!T.MAPS.u1.objs.some(o=>o.id==='mbag'),'bag gone after');
  // inventory shows the two photos
  $('invBtn').click();ok(/무대 위 여자아이/.test($('inv').textContent)&&/놀이터 남자아이/.test($('inv').textContent)&&/악보 앞 절반/.test($('inv').textContent),'inventory slots + items');

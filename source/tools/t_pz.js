@@ -23,7 +23,7 @@ const ph0=S.phase;for(let i=0;i<5;i++)pz('n',1);pz('ok');ok(!sel().bell&&S.phase
 pz('n',1);pz('ok');ok(sel().bell&&/이름표/.test($('cpz').textContent+msg()),'11 s → name tag');close();
 
 // P4 frames: BFS 12-move solution, written as (piece, dx, dy) steps
-lookAt('u1',6,8);ok(cardOn()&&$('cpz').querySelectorAll('.pzg button[data-a="p"]').length===8,'frames board');
+S.days=Math.max(S.days,7);lookAt('u1',6,8);ok(cardOn()&&$('cpz').querySelectorAll('.pzg button[data-a="p"]').length===8,'frames board');
 {const z=S.pz;
  // generic BFS inside the test to find a move list, then play it through the buttons
  const P=[[2,2],[1,1],[1,1],[1,2],[1,2],[1,1],[1,1],[1,2]];
@@ -61,7 +61,7 @@ pz('ch',0);ok(!sel().cframe,'same letter: wrong');pz('ch',6);S.loops=2;T.closeCa
 
 // P18 pill cabinet in the church
 const sol18='가가가나다라가가나다라나나나다라마마다다라라마마마'.split('').map(c=>'가나다라마'.indexOf(c));
-lookAt('ch',10,3);ok(cardOn()&&$('cpz').querySelectorAll('.pzg button').length===25,'pill grid');
+S.days=Math.max(S.days,14);lookAt('ch',10,3);ok(cardOn()&&$('cpz').querySelectorAll('.pzg button').length===25,'pill grid');
 pz('ok');ok(!sel().pills,'empty split refused');
 sol18.forEach((g,i)=>{pz('g',g);pz('d',i)});const h0=S.hol;pz('ok');ok(sel().pills&&S.seen.yardView&&S.hol===h0+12,'pills split → yard view');close();
 
@@ -71,7 +71,7 @@ d2.querySelector('.route[data-route="police"]').click();const S2=T2.S;
 const pz2=(a,v)=>{const b=[...$2('cpz').querySelectorAll('button[data-a]')].find(b=>b.dataset.a===a&&(v===undefined||b.dataset.v===String(v)));if(!b)throw new Error('no btn2 '+a+v+' '+$2('cpz').innerHTML.slice(0,200));b.click()};
 const close2=()=>{if($2('cdim').classList.contains('on'))T2.closeCard();H2.w.closeSheets()};
 H2.at('station',9,1);T2.look();for(const[i,n]of[[0,6],[1,3],[2,9]])for(let k=0;k<n;k++)pz2('d',i);pz2('ok');ok(S2.docs.includes('journal'),'police: 639 → journal');close2();
-S2.phase=2;H2.at('u1',3,23);T2.look();ok(/인형이 하나씩/.test($2('cpz').textContent),'Q2 card');
+S2.phase=2;S2.days=Math.max(S2.days,7);H2.at('u1',3,23);T2.look();ok(/인형이 하나씩/.test($2('cpz').textContent),'Q2 card');
 for(let i=0;i<3;i++)pz2('a',1);for(let i=0;i<2;i++)pz2('b',1);pz2('ok');ok(S2.seen.q2,'Q2 4 dolls 3 chairs');close2();
 H2.at('u2',0,7);T2.look();ok(/손전등/.test($2('cpz').textContent),'Q3 needs light, police has it');pz2('o',1);ok(!S2.seen.q3,'wrong stick');pz2('o',0);ok(S2.seen.q3,'Q3 X + I = XI');close2();
 S2.phase=2;H2.at('u1',7,19);T2.look();ok(S2.seen.q4&&/장갑/.test(H2.msg()),'Q4 glove');close2();
@@ -81,11 +81,13 @@ function DOCS_LINES(h){h.T.docs();const tab=[...h.d.querySelectorAll('#docs .tab
 const swamp=(setup)=>{const h=require('./h')('/home/user/beta/index.html');h.d.querySelector('.route[data-route="police"]').click();const s=h.T.S;
  s.map='u1';s.x=5;s.y=1;s.esc={open:1,t:0,at:99};s.carry=true;s.pz.done.stones=1;setup(s);h.T.render();h.T.step(5,0);return h};
 let h=swamp(s=>{});ok(/불러야 할 이름이 떠오르지/.test(h.d.body.textContent)||h.w.eval('S.dead'),'no journal → 놓침');ok(JSON.parse(h.w.localStorage.getItem('urijip-beta-endings')||'{}')&&/늪에서 놓침/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'recorded 늪에서 놓침');
-h=swamp(s=>{s.docs.push('journal');s.seen.wetOff=1});ok(/발견/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'journal → 발견');
-h=swamp(s=>{s.docs.push('journal');s.seen.wetOff=1;s.hidV=1;s.seen.hat=1});ok(/지나간 이름/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'journal + hat → 지나간 이름');
+h=swamp(s=>{s.docs.push('journal');s.seen.wetOff=1});ok(/되찾았지만/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'journal, no names → 되찾았지만');
+h=swamp(s=>{s.docs.push('journal');s.seen.wetOff=1;s.seen.nunName=1;s.seen.priName=1});ok(/발견/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'journal → 발견');
+h=swamp(s=>{s.docs.push('journal');s.seen.wetOff=1;s.hidV=1;s.seen.hat=1;s.seen.nunName=1;s.seen.priName=1});ok(/지나간 이름/.test(h.w.localStorage.getItem('urijip-beta-endings')||''),'journal + hat → 지나간 이름');
 // parent route unchanged at the swamp
-{const hp=require('./h')('/home/user/beta/index.html');hp.d.querySelector('.route[data-route="parent"]').click();const s=hp.T.S;s.map='u1';s.x=5;s.y=1;s.esc={open:1,t:0,at:99};s.carry=true;s.got=['a','b','c'];hp.T.render();hp.T.step(5,0);
- ok(/되찾음/.test(hp.w.localStorage.getItem('urijip-beta-endings')||''),'parent still 되찾음');}
+{const hp=require('./h')('/home/user/beta/index.html');hp.d.querySelector('.route[data-route="parent"]').click();const s=hp.T.S;s.map='u1';s.x=5;s.y=1;s.esc={open:1,t:0,at:99};s.carry=true;s.got=['a','b','c'];s.seen.nunName=1;s.seen.priName=1;hp.T.render();hp.T.step(5,0);
+ ok(/되찾음/.test(hp.w.localStorage.getItem('urijip-beta-endings')||''),'parent with both names → 되찾음');
+ const hq=require('./h')('/home/user/beta/index.html');hq.d.querySelector('.route[data-route="parent"]').click();const q=hq.T.S;q.map='u1';q.x=5;q.y=1;q.esc={open:1,t:0,at:99};q.carry=true;q.got=['a','b','c'];hq.T.render();hq.T.step(5,0);ok(/되찾았지만/.test(hq.w.localStorage.getItem('urijip-beta-endings')||''),'parent without names → 되찾았지만');}
 // mud without the stones
 {const hm=require('./h')('/home/user/beta/index.html');hm.d.querySelector('.route[data-route="parent"]').click();const s=hm.T.S;s.map='u1';s.x=5;s.y=3;s.esc={open:1,t:0,at:99};s.carry=false;hm.T.render();hm.T.step(5,2);ok(s.esc.t>=3&&/진흙/.test(hm.msg()),'mud slows without stones '+s.esc.t);}
 // priest follows the trail in the chase

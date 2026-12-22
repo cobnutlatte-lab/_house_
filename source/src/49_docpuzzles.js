@@ -27,7 +27,7 @@ const PAR=()=>S&&S.route==='parent',PO=()=>S&&S.route==='police';
 HAND.splice(HAND.length-1,0,'번호가 빠진 자리가 있으면, 그 수만큼 세십시오. 2층 복도, 왼쪽으로. 이름 없는 문만.');
 
 /* 2 바뀐 수칙: 방문 1·2·3(두 번째~네 번째 방문)에 한 줄씩. 바뀐 글자는 남는다 */
-const CHG={1:{n:11,from:'걷는 소리는',to:'걷는 오리는',ch:'오'},2:{n:10,from:'소리는 수녀입니다',to:'소리는 유녀입니다',ch:'유'},3:{n:13,from:'것은 정상입니다',to:'것은 영상입니다',ch:'영'}};
+const CHG={1:{n:10,from:'소리는 수녀입니다',to:'소리는 유녀입니다',ch:'유'},2:{n:13,from:'것은 정상입니다',to:'것은 영상입니다',ch:'영'},3:{n:19,from:'다치지 마십시오',to:'다치지 아십시오',ch:'아'}};
 function chgLine(l){let a=l.a;for(const v of[1,2,3]){const c=CHG[v];if(visit()>=v&&l.n===c.n&&a.includes(c.from))a=a.replace(c.from,c.to)}return a===l.a?l:{...l,a}}
 const chgGot=()=>[1,2,3].filter(v=>S.chg&&S.chg[v]).map(v=>CHG[v].ch);
 {const D0=docs;docs=function(){D0();if(!PAR()||curDoc!=='agency'||!REAL())return;const pap=document.querySelector('#docs .paper');if(!pap)return;
@@ -37,7 +37,7 @@ const chgGot=()=>[1,2,3].filter(v=>S.chg&&S.chg[v]).map(v=>CHG[v].ch);
 function chgPick(id){S.chg=S.chg||{};const v=[1,2,3].find(v=>visit()>=v&&!S.chg[v]&&'r'+CHG[v].n===id);
  if(!v){closeSheets();return say('다시 읽어 보아도 달라진 데를 모르겠다.')}
  S.chg[v]=1;const c=CHG[v];closeSheets();
- if(chgGot().length===3){S.seen.nunName=1;return say('「'+c.from+'」이 「'+c.to+'」로 바뀌어 있다. 바뀐 글자만 잉크가 마르지 않았다. 오, 유, 영. 이름이다. 누구의 이름인지 알 것 같다. 수칙 2번이 떠올랐다. 이름을 묻지 마십시오.')}
+ if(chgGot().length===3){S.seen.nunName=1;return say('「'+c.from+'」이 「'+c.to+'」로 바뀌어 있다. 바뀐 글자만 잉크가 마르지 않았다. 유, 영, 아. 누가 누구를 부르는 소리다. 무대 위 여자아이 얼굴이 떠올랐다. 수칙 2번이 떠올랐다. 이름을 묻지 마십시오.')}
  say('「'+c.from+'」이 「'+c.to+'」로 바뀌어 있다. 바뀐 글자 하나만 잉크가 마르지 않았다. '+c.ch+'.')}
 // 이름을 알면: 무례로 끝날 순간 한 번, 그 이름이 수녀를 멈춘다
 {const r0=rude0;rude0=function(t,n){if(S&&F('nunName')&&!F('nameUsed')&&S.rude+(n||1)>=2){S.seen.nameUsed=1;say(NM(t)+' 수녀가 다가오는 순간, 입에서 그 이름이 먼저 나왔다. 수녀가 처음으로 발끝을 내렸다. 한참 뒤에 셔틀을 다시 들었다. 다시는 그 이름을 부르지 못할 것 같다.');return}return r0(t,n)}}

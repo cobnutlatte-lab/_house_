@@ -55,7 +55,7 @@ function jvCheck(){if(!S||S.route!=='police'||!S.docs.includes('journal'))return
 {const D0=docs;docs=function(){D0();if(!S||S.route!=='police')return;
  for(const el of document.querySelectorAll('#docs .ln[data-l^="jf"] .memo')){const t=el.textContent;el.textContent=[...t].map((c,i)=>c===' '?' ':'▒░▓'[(i*7+t.length)%3]).join('');el.setAttribute('aria-label','뭉개진 글씨')}}}
 // '발견'은 젖은 장을 읽은 경찰에게만: 일지가 있어도 뒷장을 못 읽었으면 이름이 떠오르지 않는다
-{const e0=end;end=function(t,body,go){if(!go&&S&&!S.dead&&S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)&&S.docs.includes('journal')&&!S.seen.wetOff){
+{const e0=end;end=function(t,body,go){if(!go&&S&&!S.dead&&!S.halfP&&S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)&&S.docs.includes('journal')&&!S.seen.wetOff){
   const had=S.docs.slice();S.docs=S.docs.filter(d=>d!=='journal');try{return e0(t,body,go)}finally{S.docs=had}}
  return e0(t,body,go)}}
 if(typeof __X!=='undefined'){__X.jvN=()=>jvN();__X.jvCheck=()=>jvCheck()}

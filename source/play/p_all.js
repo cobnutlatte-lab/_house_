@@ -22,6 +22,6 @@ run('rude','parent',P=>{into(P);for(let k=0;k<12&&!P.ended();k++){P.close();P.T.
 run('eject','parent',P=>{into(P);for(let k=0;k<30&&!P.ended();k++){P.useObj(2,9);if(/한 조각/.test(P.sheet()))P.choose('한 조각');P.close();if(P.S.map!=='u1'){P.$('up').click();into(P)}}return'빈손'});
 run('full','parent',P=>{for(let v=0;v<6&&!P.ended();v++){into(P);if(P.ended())break;sleepU(P)}return'아이 방 완성'});
 // police
-run('found','police',P=>{P.useObj(9,0);for(const[i,n]of[[0,6],[1,3],[2,9]])for(let k=0;k<n;k++)P.pz('d',i);P.pz('ok');P.close();into(P);P.S.seen.wetOff=1;stones(P);P.S.inv.phA=P.S.inv.phB=1;closedRoomEsc(P,true);P.walk(2,17,true);P.T.talk('child');P.walk(3,0,false,80);return'발견'});
+run('found','police',P=>{P.useObj(9,0);for(const[i,n]of[[0,6],[1,3],[2,9]])for(let k=0;k<n;k++)P.pz('d',i);P.pz('ok');P.close();into(P);P.S.seen.wetOff=1;P.S.seen.nunName=P.S.seen.priName=1;stones(P);P.S.inv.phA=P.S.inv.phB=1;closedRoomEsc(P,true);P.walk(2,17,true);P.T.talk('child');P.walk(3,0,false,80);return'발견'});
 run('swamp-lost','police',P=>{into(P);stones(P);P.S.inv.phA=P.S.inv.phB=1;closedRoomEsc(P,true);P.walk(2,17,true);P.T.talk('child');P.walk(3,0,false,80);return P.ends().police&&P.ends().police[0]});
 (async()=>{for(const a of Q)await run0(...a);console.log(fails?fails+' FAIL':'ALL OK');process.exit(0)})();
