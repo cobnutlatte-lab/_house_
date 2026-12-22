@@ -2847,9 +2847,14 @@ const GATEL={organ:'뚜껑에 자물쇠가 걸려 있다. 열쇠 구멍에 레�
  line:'빨랫줄이 비어 있다. 아직 빨래를 널 때가 아니다.',gtable:'찻잔이 다 엎어져 있다. 쪽지 같은 건 없다.',moths:'촛대에 초가 없다.',cframe:'액자 유리에 김이 서려 글씨가 보이지 않는다.',
  c_cab:'약장 문에 붕대가 감겨 있다. 풀 수 있는 매듭이 아니다.',c_rope:'종 줄이 높이 감아올려져 있다. 손이 닿지 않는다.',mbag:'가방이 잠겨 있다. 신부가 열쇠를 목에 걸고 다닌다.',
  files:'문서고 문이 안에서 걸려 있다. 다음에 다시 와 봐야겠다.',mapw:'지도 앞에 서류 상자가 쌓여 있다. 오늘은 손댈 수 없다.',evlog:'반출 대장은 반장 책상 서랍 안이다. 오늘은 잠겨 있다.'};
-const gated=id=>ADLT()&&GATE[id]!=null&&visit()<GATE[id];
-for(const id in GATE){const p=PZ[id];if(!p)continue;const u0=p.ui;p.ui=(...a)=>gated(id)?'':u0(...a);const a0=p.act;p.act=(...a)=>gated(id)?undefined:a0(...a);
- const o0=OBJ[id];if(o0)OBJ[id]=(...a)=>{const t=o0(...a);return gated(id)?t+' '+GATEL[id]:t}}
+const PGATE={line:2,shoes:2,gtable:2};          // 경찰은 두 번째 방문이 무거워서 셋을 세 번째로
+const CGATE={knit:1,reg:1,moths:1,blocks:2};       // 아이 루트도 방문마다 나눠 열린다
+const CGATEL={knit:'수녀님 바구니에 실이 다 감겨 있다. 오늘은 뜨개질을 안 하나 보다.',reg:'금전등록기 서랍이 안 열린다. 가게 놀이는 다음에 하자고 했다.',moths:'촛대가 높은 데 올려져 있다. 손이 안 닿는다.',blocks:'블록 상자가 선반 맨 위에 있다. 키가 조금 모자란다.'};
+const gateOf=id=>ADLT()?(S.route==='police'&&PGATE[id]!=null?PGATE[id]:GATE[id]):(S&&CH()?CGATE[id]:null);
+const gated=id=>{const g=gateOf(id);return g!=null&&visit()<g};
+const gateL=id=>CH()?CGATEL[id]:GATEL[id];
+for(const id of new Set([...Object.keys(GATE),...Object.keys(CGATE),...Object.keys(PGATE)])){const p=PZ[id];if(!p)continue;const u0=p.ui;p.ui=(...a)=>gated(id)?'':u0(...a);const a0=p.act;p.act=(...a)=>gated(id)?undefined:a0(...a);
+ const o0=OBJ[id];if(o0)OBJ[id]=(...a)=>{const t=o0(...a);return gated(id)?t+' '+gateL(id):t}}
 
 // 2) 이름: 수칙서의 바뀐 글자는 「유, 영, 아」(49에서). 성 없는 이름
 {const i=KW.findIndex(w=>w.k==='name');if(i>=0)KW[i]={...KW[i],n:'유영',c:()=>F('nunName'),nunRude:true,
@@ -2905,7 +2910,15 @@ function setPiece(){if(!ADLT()||S.map!=='u1'||S.esc||S.chase||S.dead||document.q
  // 5번째 방문: 식탁에 내 자리
  if(v>=4&&!SP('seat')&&(S.phase===1||S.phase===3)){const r=roomAt(M(),S.x,S.y);if(r&&/kit|dine|liv/.test(r.id)){SPset('seat');S.hol=Math.min(100,S.hol+6);
   return say('식탁에 의자가 하나 늘었다. 방석이 놓여 있다. 그 앞 접시에 케이크 한 조각. 냄새가 달다. 수녀가 의자를 빼 주며 처음으로 내게 웃었다. 앉지 않았다. 등 뒤에서 아이들 말소리가 뚝 그쳤다.')}}}
-{const a0=afterStep;afterStep=function(){a0();try{setPiece()}catch(e){}}}
+// 4번째 방문: 2층 소리가 그친다(수칙 13·12). 계단홀에서 오래 서 있으면 두 소리가 등 뒤까지 온다
+function hush(){if(!ADLT()||S.map!=='u1'||S.esc||S.chase||S.dead)return;const r=roomAt(M(),S.x,S.y),v=visit();
+ if(S.hush){S.hush.t++;if(!r||r.id!=='hallS'){S.hush=null;return say('계단홀을 벗어나자 2층 소리가 다시 시작됐다. 아까보다 한 명 많다.')}
+  if(S.hush.t===3)say('절뚝이는 소리와 발끝 소리가 동시에 다가온다.');
+  if(S.hush.t>=6){S.hush=null;S.hol=Math.min(100,S.hol+10);clearInterval(walking);return say('바로 등 뒤에서 두 소리가 멈췄다. 숨소리가 목덜미에 닿는다. 돌아보지 않았다. 한참 뒤에, 아주 천천히 멀어졌다. 2층에서 아이들이 다시 웃었다.')}return}
+ if(v>=3&&!SP('hush')&&r&&r.id==='hallS'&&!document.querySelector('.sheet.on')){SPset('hush');S.hush={t:0};say('2층 아이들 말소리가 뚝 그쳤다. 계단 위가 조용하다.')}}
+// 5번째 방문: 들어오자마자 정원 벤치 옆
+function lastBench(){if(ADLT()&&visit()>=4&&!SP('bench')&&S.map==='u1'){SPset('bench');say('벤치 옆에 작은 신발이 한 켤레 가지런히 놓여 있다. 내 아이 신발이다. 끈이 리본 모양으로 묶여 있다. 2층 창 하나에 불이 켜져 있다.')}}
+{const a0=afterStep;afterStep=function(){a0();try{lastBench();hush();setPiece()}catch(e){}}}
 // 정원 노출(4번째 방문부터): 바늘 대신 신부가 막아선다. 한 번만
 {const a1=afterStep;afterStep=function(){if(ADLT()&&visit()>=3&&!SP('shield')&&S.map==='u1'&&S.phase===2&&!S.hurt&&!S.esc&&!S.chase&&(S.exp|0)>=8){SPset('shield');S.exp=0;const had=F('nunName');S.seen.nunName=1;clearInterval(walking);
   say('종탑 창이 번쩍였다. 그 순간 신부가 내 앞을 막아섰다. 다리를 끌면서도 빨랐다. 종탑을 올려다본다. 눈을 깜빡이지 않는다. "유영." 종탑의 빛이 꺼졌다. 신부가 돌아보며 웃었다. "다음엔 안 막아 줘요."'+(had?'':' 유영. 무대 위 여자아이 얼굴이 떠올랐다.'));return}

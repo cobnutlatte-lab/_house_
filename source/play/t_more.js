@@ -115,7 +115,7 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
 {const P=start('parent');P.T.end('무례','x');const e=P.H.d.getElementById('endp');ok(e.querySelector('.still')&&!e.querySelector('.pp.on'),'무례: dark first, a still waiting');}
 {const P=start('parent');P.T.end('아이 방 완성','x');ok(P.H.d.querySelector('#endp .plate'),'아이 방 완성: nameplate');}
 // child wrong answers: nun comes closer, 홀림 rises more each time
-{const P=start('child');const S=P.S;S.phase=0;P.look('u1',...P.obj('u1','knit'));const h=[S.hol];for(let i=0;i<3;i++){S.phase=0;P.pz('ok');h.push(S.hol)}
+{const P=start('child');const S=P.S;S.days=7;S.phase=0;P.look('u1',...P.obj('u1','knit'));const h=[S.hol];for(let i=0;i<3;i++){S.phase=0;P.pz('ok');h.push(S.hol)}
  ok(h[1]-h[0]===4&&h[2]-h[1]===6&&h[3]-h[2]===8&&/옆에 앉았다/.test(P.msg()),'child slips cost more each time '+h.join(','));}
 // 1.7 set pieces and names
 {const P=start('parent');P.S.inv.smile=1;P.T.enterU();const S=P.S,H=P.H,T=P.T,sh=()=>(H.d.querySelector('.sheet.on')||{}).textContent||'';
@@ -129,4 +129,11 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
  ok([...H.d.querySelectorAll('.sheet.on .slot')].some(e=>/유영 \(▒▒\)/.test(e.textContent)),'photo: alias + broken true name');
  H.d.getElementById('phBack').click();const ch=t=>[...H.d.querySelectorAll('.sheet.on button')].find(b=>b.textContent.includes(t)).click();ch('끝까지 읽는다');ch('읽는다');
  ok(!!H.d.getElementById('vanish')&&S.dead&&!H.w.localStorage.getItem('urijip-beta-save-1')&&!/parent/.test(H.w.localStorage.getItem('urijip-beta-endings')||''),'reading the true name: gone, nothing recorded');}
+// 1.7.4 hush (4th visit) and bench (5th visit); route gates
+{const P=start('police');P.S.inv.smile=1;P.T.enterU();const S=P.S,T=P.T;const hs=T.MAPS.u1.rooms.find(r=>r.id==='hallS');
+ S.days=21;S.phase=0;S.x=hs.x;S.y=hs.y;T.render();T.step(hs.x+1,hs.y);ok(/뚝 그쳤다/.test(P.msg())&&S.hush,'4th visit: upstairs goes quiet');
+ const h0=S.hol;for(let i=0;i<7&&S.hush;i++)T.step(i%2?hs.x+1:hs.x,hs.y);ok(S.hol>=h0+10&&/등 뒤에서 두 소리/.test(P.msg()),'stood too long: both sounds at my back');
+ S.days=28;S.x=6;S.y=26;T.render();T.step(6,25);ok(/작은 신발/.test(P.msg()),'5th visit: the shoes by the bench');
+ S.days=7;S.phase=2;P.look('u1',...P.obj('u1','line'));ok(!P.H.d.querySelector('#cpz button[data-a]'),'police: washing line waits for the 3rd visit');}
+{const P=start('child');P.T.enterU();const S=P.S;S.phase=0;P.look('u1',...P.obj('u1','knit'));ok(!P.H.d.querySelector('#cpz button[data-a]')&&/실이 다 감겨/.test(P.H.$('ctext').textContent+P.msg()),'child: lace basket waits for the 2nd visit');}
 console.log(fails?fails+' FAIL':'ALL OK');process.exit(0);

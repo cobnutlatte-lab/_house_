@@ -71,7 +71,7 @@ d2.querySelector('.route[data-route="police"]').click();const S2=T2.S;
 const pz2=(a,v)=>{const b=[...$2('cpz').querySelectorAll('button[data-a]')].find(b=>b.dataset.a===a&&(v===undefined||b.dataset.v===String(v)));if(!b)throw new Error('no btn2 '+a+v+' '+$2('cpz').innerHTML.slice(0,200));b.click()};
 const close2=()=>{if($2('cdim').classList.contains('on'))T2.closeCard();H2.w.closeSheets()};
 H2.at('station',9,1);T2.look();for(const[i,n]of[[0,6],[1,3],[2,9]])for(let k=0;k<n;k++)pz2('d',i);pz2('ok');ok(S2.docs.includes('journal'),'police: 639 → journal');close2();
-S2.phase=2;S2.days=Math.max(S2.days,7);H2.at('u1',3,23);T2.look();ok(/인형이 하나씩/.test($2('cpz').textContent),'Q2 card');
+S2.phase=2;S2.days=Math.max(S2.days,14);H2.at('u1',3,23);T2.look();ok(/인형이 하나씩/.test($2('cpz').textContent),'Q2 card');
 for(let i=0;i<3;i++)pz2('a',1);for(let i=0;i<2;i++)pz2('b',1);pz2('ok');ok(S2.seen.q2,'Q2 4 dolls 3 chairs');close2();
 H2.at('u2',0,7);T2.look();ok(/손전등/.test($2('cpz').textContent),'Q3 needs light, police has it');pz2('o',1);ok(!S2.seen.q3,'wrong stick');pz2('o',0);ok(S2.seen.q3,'Q3 X + I = XI');close2();
 S2.phase=2;H2.at('u1',7,19);T2.look();ok(S2.seen.q4&&/장갑/.test(H2.msg()),'Q4 glove');close2();

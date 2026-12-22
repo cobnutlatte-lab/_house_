@@ -1,6 +1,6 @@
 // 나비 그림자(아이·경찰), 이름 입력, 그림일기 보관
 const H0=require('/home/user/tools/h');let f=0;const ok=(c,m)=>{if(!c)f++;console.log(c?'ok  ':'FAIL',m)};const P='/home/user/beta/index.html';
-function go(route,o={}){const H=H0(P,o);H.d.querySelector(`.route[data-route="${route}"]`).click();const T=H.T;if(route!=='child'){T.S.map='u1';T.S.days=7;}else T.enterU();
+function go(route,o={}){const H=H0(P,o);H.d.querySelector(`.route[data-route="${route}"]`).click();const T=H.T;if(route!=='child'){T.S.map='u1';T.S.days=7;}else{T.enterU();T.S.days=7}
  const o2=T.MAPS.u1.objs.find(o=>o.id==='moths');T.S.map='u1';T.S.phase=2;T.S.x=o2.x;T.S.y=o2.y+1;T.render();T.look();return H}
 const pz=(H,a,v)=>{const b=[...H.d.querySelectorAll('#cpz button[data-a]')].find(b=>b.dataset.a===a&&(v===undefined||b.dataset.v===String(v)));if(!b)throw new Error('no '+a+v);b.click()};
 for(const r of['child','police']){const H=go(r);const T=H.T,C=T.X.moth.MOTH[r];ok(!!H.d.getElementById('mthS'),r+': wall card with candle');
