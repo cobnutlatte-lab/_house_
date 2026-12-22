@@ -30,7 +30,7 @@ function nameSheet(onOk){const old=store.get(NAME_K,'');if(window.URIJIP_AUTONAM
  const upd=()=>{const n=cleanName(inp.value)||'지우',ch=!!old&&n!==old;okb.textContent=ch?'이 이름으로 바꾼다':'이 이름으로';
   nt.innerHTML=ch?`이름을 바꾸면 <b>다른 아이의 이야기</b>가 돼요. 그림일기와 부모·경찰 루트의 진행도 처음부터예요.`:old?'':'아무것도 안 쓰면 「지우」가 돼요.'};
  inp.oninput=upd;upd();setTimeout(()=>{try{inp.focus()}catch(e){}},60);
- inp.onkeydown=e=>{if(e.key==='Enter')okb.click()};
+ inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)okb.click()};
  $('nmX').onclick=()=>el.remove();
  okb.onclick=()=>{const n=cleanName(inp.value)||'지우';if(old&&n!==old){store.del(SAVE_K);store.set(KDA_K,{})}store.set(NAME_K,n);el.remove();onOk(n)}}
 {const ng=newGame;let pass=false;newGame=function(b){if(pass||b.dataset.route!=='child'||b.classList.contains('lock'))return ng(b);
