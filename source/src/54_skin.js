@@ -15,7 +15,5 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #app.uri .tab{background:#fffaf0;border-color:#b9a27c}#app.uri .tab.on{background:#5a3a22;border-color:#5a3a22;color:#f8efdc}
 #app.uri .portrait{border-color:#b9a27c}
 #view.artOn .chip.snd{box-shadow:0 0 0 1px #f4eee255}
-#title .art{overflow:hidden;background-size:auto 112%!important;background-position:50% 70%!important}
-#title .art .tl{top:-8.4%!important;bottom:auto!important;height:112%!important}
 </style>`);
 {const r54=render;render=function(){const v=r54.apply(this,arguments);try{$('app').classList.toggle('uri',!!(S&&!REAL()))}catch(e){}return v}}

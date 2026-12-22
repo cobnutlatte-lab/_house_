@@ -77,7 +77,7 @@ endScreen=function(t,body){const route=S?S.route:'parent',b=NM(body);papSave(rou
 // 문서함과 타이틀 레이어
 function titleExtras(){const art=document.querySelector('#title .art');if(!art)return;art.querySelectorAll('.tl').forEach(e=>e.remove());
  const e=store.get(END_K,{}),seen=new Set(Object.values(e).flat()),keys=[...new Set([...seen].map(t=>TLAY[t]).filter(Boolean))];
- for(const k of keys){const im=document.createElement('img');im.className='tl';im.alt='';im.src='img/title/'+k+'.webp';im.onerror=()=>im.remove();art.insertBefore(im,art.firstChild)}
+ // 타이틀 레이어 그림은 1.3부터 쓰지 않는다(표지가 「틈」으로 바뀜). keys는 남겨 둔다
  let b=$('papBtn');const n=Object.keys(papStore()).length;if(!n){if(b)b.remove();return}
  if(!b){b=document.createElement('button');b.id='papBtn';$('tnote').insertAdjacentElement('afterend',b);b.onclick=papList}b.textContent='문서함 · '+n+'장'}
 function papList(){const p=papStore(),L=Object.values(p).sort((a,b)=>a.at-b.at),RN={parent:'부모',police:'경찰',child:'아이'};

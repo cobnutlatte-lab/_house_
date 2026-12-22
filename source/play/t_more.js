@@ -109,7 +109,7 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
 {const P=start('parent');P.S.inv.smile=1;P.T.end('혼자 나옴','늪을 건넜다.');const e=P.H.d.getElementById('endp');ok(e&&e.querySelector('.agency')&&/57\./.test(e.textContent),'parent: ending written as rule 57');
  e.click();ok(/문서함에 남았다/.test(e.textContent),'tap finishes, note about 문서함');ok(Object.keys(P.T.X.papStore()).some(k=>k==='parent|혼자 나옴'),'paper saved');
  P.H.d.getElementById('again').click();ok(!P.H.d.getElementById('endp'),'back to the title');const pb=P.H.d.getElementById('papBtn');ok(pb&&/문서함/.test(pb.textContent),'문서함 on the title');
- const tl=[...P.H.d.querySelectorAll('#title .art .tl')].map(i=>i.getAttribute('src'));ok(tl.includes('img/title/alone.webp'),'title layer for 혼자 나옴: '+tl.join(','));
+ const tl=P.H.T.X.slit.cols();ok(!P.H.d.querySelector('#title .art .tl')&&tl[2]==='부르게 되면','cover seam shows the parent line after 혼자 나옴: '+tl.join('/'));
  pb.click();ok(/혼자 나옴/.test(P.H.d.getElementById('papL').textContent),'문서함 lists it');}
 {const P=start('police');P.T.end('발견','x');ok(P.H.d.querySelector('#endp .journal'),'police: journal next page');}
 {const P=start('parent');P.T.end('무례','x');const e=P.H.d.getElementById('endp');ok(e.querySelector('.still')&&!e.querySelector('.pp.on'),'무례: dark first, a still waiting');}
