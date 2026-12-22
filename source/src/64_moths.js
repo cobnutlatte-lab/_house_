@@ -13,7 +13,7 @@ const MWING='M0 0C-4-9-14-10-13-2C-12 4-4 4 0 1C4 4 12 4 13-2C14-10 4-9 0 0ZM0 1
 const mCfg=()=>CH()?MOTH.child:POL()?MOTH.police:null;
 const mShadow=(b,L)=>[b[0]+(b[0]-L[0])*b[2],b[1]+(b[1]-L[1])*b[2]];
 const mDone=()=>CH()?!!S.seen.mothK:!!S.seen.mothP;
-MAPS.u1.objs.push({id:'moths',x:3,y:16,n:'벽의 나비'});
+MAPS.u1.objs.push({id:'moths',x:3,y:16,nb:1,n:'벽의 나비'});
 OBJ.moths=()=>CH()?(S.seen.mothK?'놀이방 벽의 레이스 나비. 열린 벽판 안 표본 서랍 맨 끝 라벨에 '+KN()+'.':'놀이방 벽에 레이스 나비가 핀으로 꽂혀 있다. 수녀님이 뜬 거다. 옆에 촛대가 하나.')
  :POL()?(S.seen.mothP?NM('놀이방 벽의 레이스 나비. 열린 벽판 안 표본 서랍, 빈 칸의 라벨: ⟦G⟧ · 7월 9일.'):'놀이방 벽에 레이스 나비 일곱 마리가 핀으로 꽂혀 있다. 벽지에 나비 모양으로 바랜 자국이 여덟 개. 바닥에 촛대.')
  :'놀이방 벽에 레이스 나비가 핀으로 꽂혀 있다. 하나하나 손으로 뜬 것이다. 벽지에 나비 모양으로 바랜 자국이 있다.';
