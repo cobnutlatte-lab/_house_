@@ -8,18 +8,18 @@ for(const k of Object.keys(PZ)){const p=PZ[k],u=p.ui;p.ui=()=>CH()?'':u()}
 const HOLC=h=>Math.max(0,Math.min(100,h));
 const KP={};
 const kAdd=(k,v)=>{S.hol=HOLC(S.hol+v)};
-// K1 태팅 바구니: 1, 1, 2, 3, 5, ?
+// K1 태팅 바구니: 2, 1, 3, 4, 7, ? (앞 두 칸을 더한다)
 KP.knit={ui:()=>{const z=PZD();if(z.done.k1)return'';z.k1n=z.k1n||1;
-  return`<p class="pzr">수녀님 레이스. 작은 고리가 한 칸마다 1, 1, 2, 3, 5개로 늘었다. 다음 칸은 내가 뜬다.</p>${stepper('n',z.k1n,'개')}<div class="pzrow">${btn('ok',0,'고리를 뜬다','go')}</div>`},
+  return`<p class="pzr">수녀님 레이스. 작은 고리가 한 칸마다 2, 1, 3, 4, 7개로 늘었다. 다음 칸은 내가 뜬다.</p>${stepper('n',z.k1n,'개')}<div class="pzrow">${btn('ok',0,'고리를 뜬다','go')}</div>`},
  act:(a,v)=>{const z=PZD();if(a==='n'){z.k1n=Math.max(1,Math.min(20,z.k1n+ +v));return}
-  if(a==='ok'){if(z.k1n===8){z.done.k1=1;kAdd(0,8);return'여덟 개를 떴다. 고개를 들자 소파 팔걸이에, 장식장 위에, 식탁 끝에 레이스 받침이 하나씩 놓여 있었다. 아까는 없었다.'}
+  if(a==='ok'){if(z.k1n===11){z.done.k1=1;kAdd(0,8);return'열한 개를 떴다. 고개를 들자 소파 팔걸이에, 장식장 위에, 식탁 끝에 레이스 받침이 하나씩 놓여 있었다. 아까는 없었다.'}
    return slip('고리가 엉켰다. 수녀님이 말없이 풀어 주었다.')}}};
-// K2 금전등록기: 650원 케이크에 1000원, 거스름돈 350원을 가장 적은 동전으로
+// K2 금전등록기: 380원 두 조각에 1000원, 거스름돈 240원(50원은 못 씀)을 가장 적은 동전으로
 KP.reg={ui:()=>{const z=PZD();if(z.done.k2)return'';z.k2=z.k2||[];const sum=z.k2.reduce((a,b)=>a+b,0);
-  return`<p class="pzr">케이크 가게 놀이. 손님 신부님이 650원짜리 케이크를 고르고 1000원을 냈다. 거스름돈을 동전 가장 적게 준다.</p><div class="pzrow">${btn('c',100,'100원')}${btn('c',50,'50원')}${btn('c',10,'10원')}</div><p class="pzh">접시: ${z.k2.length?z.k2.join(' + ')+' = '+sum+'원':'비어 있음'}</p><div class="pzrow">${btn('ok',0,'거스름돈을 준다','go')}${btn('clr',0,'접시를 비운다')}</div>`},
+  return`<p class="pzr">케이크 가게 놀이. 손님 신부님이 380원짜리 케이크 두 조각을 고르고 1000원을 냈다. 거스름돈을 동전 가장 적게 준다.</p><div class="pzrow">${btn('c',100,'100원')}${btn('c',50,'50원')}${btn('c',10,'10원')}</div><p class="pzh">접시: ${z.k2.length?z.k2.join(' + ')+' = '+sum+'원':'비어 있음'}</p><div class="pzrow">${btn('ok',0,'거스름돈을 준다','go')}${btn('clr',0,'접시를 비운다')}</div>`},
  act:(a,v)=>{const z=PZD();z.k2=z.k2||[];if(a==='c'){if(z.k2.length<12)z.k2.push(+v);return}if(a==='clr'){z.k2=[];return}
-  if(a==='ok'){const sum=z.k2.reduce((a,b)=>a+b,0);if(sum===350&&z.k2.length===4){z.done.k2=1;kAdd(0,8);return'"딱 맞네요." 신부님이 동전을 하나씩 세어 주머니에 넣었다. 땡. 빈 진열장 칸마다 모형 케이크가 채워졌다.'}
-   z.k2=[];return sum===350?'"맞긴 맞는데, 주머니가 무거워요." 신부님이 동전을 돌려주었다.':'"어, 이건 아닌 것 같은데요." 신부님이 동전을 돌려주었다.'}}};
+  if(a==='ok'){const sum=z.k2.reduce((a,b)=>a+b,0);if(sum===240&&z.k2.length===6){z.done.k2=1;kAdd(0,8);return'"딱 맞네요." 신부님이 동전을 하나씩 세어 주머니에 넣었다. 땡. 빈 진열장 칸마다 모형 케이크가 채워졌다.'}
+   z.k2=[];return sum===240?'"맞긴 맞는데, 주머니가 무거워요." 신부님이 동전을 돌려주었다.':'"어, 이건 아닌 것 같은데요." 신부님이 동전을 돌려주었다.'}}};
 // K3 인형 극장: 판 셋을 하루 순서로. 마지막 판 자리는 비어 있다
 const K3B=['아침: 다 같이 기도','낮: 정원 놀이','밤: 2층 방에 불이 켜짐'];
 KP.puppet={ui:()=>{const z=PZD();if(z.done.k3)return'';z.k3=z.k3||[];const ord=[1,2,0];

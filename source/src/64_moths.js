@@ -1,21 +1,21 @@
 /* ---- 64 놀이방 벽의 레이스 나비 (아이·경찰). 수녀가 뜬 나비가 핀으로 꽂혀 있다. 핀 길이가 달라서 촛불을 옮기면 그림자가 저마다 다르게 움직인다.
    벽의 바랜 자국은 오래 꽂혀 있던 나비 둘레만 빛이 바랜 것. 그림자를 전부 자국에 맞추면 비스듬한 불빛에 핀 아래 표본 라벨의 눌린 글씨가 읽힌다.
-   나비는 다섯인데 자국은 여섯: 여섯 번째 핀에는 나비가 없고 라벨만 있다.
-   아이: 그 라벨에 내 이름과 내일 날짜(홀림 −12, 그림일기 한 줄) / 경찰: ⟦I⟧ · 7월 9일(문태석 일지 확인 표시 하나 더) / 부모: 볼 수만 있다 */
+   나비는 일곱(쿠션·키 눈금의 일곱 아이)인데 자국은 여덟: 여덟 번째 핀에는 나비가 없고 라벨만 있다.
+   아이: 그 라벨에 내 이름과 내일 날짜(홀림 −12, 그림일기 한 줄) / 경찰: ⟦G⟧ · 7월 9일(문태석 일지 확인 표시 하나 더) / 부모: 볼 수만 있다 */
 const MOTH={
- child:{B:[[82,72,.7],[146,60,.45],[214,74,.8],[116,118,.55],[192,120,.95],[160,92,.62]],L:[182,150],start:[40,40]},
- police:{B:[[96,96,.8],[140,110,.5],[196,92,.65],[220,128,.9],[112,140,.6],[166,120,.75]],L:[150,182],start:[262,40]}};
-const MKIDS=[['이서','3월 2일'],['민희','3월 2일'],['선재','4월 11일'],['박영','5월 30일'],['선우','6월 1일']];
-function mGhost(){if(CH()){const d=new Date(2000,4,13+((S&&S.days)|0));return[KN(),`${d.getMonth()+1}월 ${d.getDate()}일`]}return[NM('⟦I⟧'),'7월 9일']}
+ child:{B:[[56,47,.38],[121,56,.79],[186,53,.6],[243,58,.46],[60,127,.39],[126,121,.89],[192,120,.82],[250,118,.35]],L:[156,96],start:[28,176]},
+ police:{B:[[64,46,.35],[116,55,.59],[187,57,.71],[240,64,.35],[70,118,.48],[122,122,.89],[182,119,.66],[242,110,.38]],L:[142,104],start:[270,180]}};
+const MKIDS=[['이서','3월 2일'],['민희','3월 2일'],['선재','4월 11일'],['박영','5월 30일'],['선우','6월 1일'],['주은','6월 20일'],['준','7월 1일']];
+function mGhost(){if(CH()){const d=new Date(2000,4,13+((S&&S.days)|0));return[KN(),`${d.getMonth()+1}월 ${d.getDate()}일`]}return[NM('⟦G⟧'),'7월 9일']}
 const mLabels=()=>MKIDS.concat([mGhost()]);
-const MTOL=7,MGHOST=5;   // B의 6번째(인덱스 5)는 벽에 없는 나비
+const MTOL=6,MGHOST=7;   // B의 8번째(인덱스 7)는 벽에 없는 나비
 const MWING='M0 0C-4-9-14-10-13-2C-12 4-4 4 0 1C4 4 12 4 13-2C14-10 4-9 0 0ZM0 1C-3 6-8 11-4 12C-1 12 0 7 0 3C0 7 1 12 4 12C8 11 3 6 0 1Z';
 const mCfg=()=>CH()?MOTH.child:POL()?MOTH.police:null;
 const mShadow=(b,L)=>[b[0]+(b[0]-L[0])*b[2],b[1]+(b[1]-L[1])*b[2]];
 const mDone=()=>CH()?!!S.seen.mothK:!!S.seen.mothP;
 MAPS.u1.objs.push({id:'moths',x:3,y:16,n:'벽의 나비'});
 OBJ.moths=()=>CH()?(S.seen.mothK?'놀이방 벽의 레이스 나비. 핀마다 작은 라벨. 나비가 없는 핀 하나에 '+KN()+'.':'놀이방 벽에 레이스 나비가 핀으로 꽂혀 있다. 수녀님이 뜬 거다. 옆에 촛대가 하나.')
- :POL()?(S.seen.mothP?NM('놀이방 벽의 나비 표본. 나비 없는 핀의 라벨: ⟦I⟧ · 7월 9일.'):'놀이방 벽에 레이스 나비 다섯 마리가 핀으로 꽂혀 있다. 벽지에 나비 모양으로 바랜 자국이 여섯 개. 바닥에 촛대.')
+ :POL()?(S.seen.mothP?NM('놀이방 벽의 나비 표본. 나비 없는 핀의 라벨: ⟦G⟧ · 7월 9일.'):'놀이방 벽에 레이스 나비 일곱 마리가 핀으로 꽂혀 있다. 벽지에 나비 모양으로 바랜 자국이 여덟 개. 바닥에 촛대.')
  :'놀이방 벽에 레이스 나비가 핀으로 꽂혀 있다. 하나하나 손으로 뜬 것이다. 벽지에 나비 모양으로 바랜 자국이 있다.';
 function mothSvg(){const c=mCfg(),z=PZD();const L=z.mL||(z.mL=[...c.start]);const T=c.B.map(b=>mShadow(b,c.L)),done=mDone();
  const wing=(x,y,cls,extra='')=>`<path class="${cls}" d="${MWING}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" ${extra}/>`;
@@ -33,8 +33,8 @@ const M64={ui:()=>{setTimeout(mothBind,0);return`<p class="pzr">${mDone()?'핀�
  <div class="pzrow">${btn('mm','-1,0','◀')}${btn('mm','0,-1','▲')}${btn('mm','0,1','▼')}${btn('mm','1,0','▶')}</div><button data-a="mok" data-v="0" hidden></button>`},
  act:(a,v)=>{const z=PZD(),c=mCfg();z.mL=z.mL||[...c.start];if(a==='mm'){const[dx,dy]=String(v).split(',').map(Number);z.mL=[Math.max(10,Math.min(290,z.mL[0]+dx*4)),Math.max(10,Math.min(190,z.mL[1]+dy*4))];if(!mAligned(z.mL))return;a='mok'}
   if(a!=='mok'||mDone()||!mAligned(z.mL))return;
-  if(CH()){S.seen.mothK=1;kdAdd('moth');KH(-12);const g=mGhost();return`그림자가 자국에 하나씩 들어가자, 핀 아래 라벨의 눌린 글씨가 떠올랐다. 이서, 민희, 선재, 박영, 선우. 나비가 없는 핀 하나. 라벨에 ${g[0]}. 채집 ${g[1]}. 내일이다.`}
-  S.seen.mothP=1;try{jvCheck()}catch(e){}return NM('그림자가 자국에 맞물리자 핀 아래 라벨의 눌린 글씨가 떠올랐다. 아이들 이름, 채집한 날. 나비가 없는 핀 하나. 라벨에 ⟦I⟧. 채집 7월 9일.')}};
+  if(CH()){S.seen.mothK=1;kdAdd('moth');KH(-12);const g=mGhost();return`그림자가 자국에 하나씩 들어가자, 핀 아래 라벨의 눌린 글씨가 떠올랐다. 이서, 민희, 선재, 박영, 선우, 주은, 준. 나비가 없는 핀 하나. 라벨에 ${g[0]}. 채집 ${g[1]}. 내일이다.`}
+  S.seen.mothP=1;try{jvCheck()}catch(e){}return NM('그림자가 자국에 맞물리자 핀 아래 라벨의 눌린 글씨가 떠올랐다. 아이들 이름, 채집한 날. 나비가 없는 핀 하나. 라벨에 ⟦G⟧. 채집 7월 9일.')}};
 PZ.moths={ui:()=>mCfg()?M64.ui():'',act:(a,v)=>mCfg()?M64.act(a,v):undefined};
 function mAligned(L){const c=mCfg();return c.B.every((b,i)=>{const s=mShadow(b,L),t=mShadow(b,c.L);return Math.hypot(s[0]-t[0],s[1]-t[1])<MTOL})}
 function mothBind(){const sv=$('mthS');if(!sv||sv.dataset.b)return;sv.dataset.b=1;const c=mCfg();if(!c)return;let dr=false;
@@ -47,5 +47,5 @@ function mothBind(){const sv=$('mthS');if(!sv||sv.dataset.b)return;sv.dataset.b=
  sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)}
 // 아이 그림일기 한 줄, 경찰 일지 확인 표시
 KD.push({id:'moth',cv:1,av:3,t:'놀이방 나비 밑에 이름표가 있다. 나비 없는 핀에 내 이름이 있었다.'});
-JV.push(['j11',()=>F('mothP'),'(내 글씨) 확인. 놀이방 벽. 나비 없는 핀에 ⟦I⟧, 7월 9일. 채집이라고 적혀 있다.']);
+JV.push(['j11',()=>F('mothP'),'(내 글씨) 확인. 놀이방 벽. 나비 없는 핀에 ⟦G⟧, 7월 9일. 채집이라고 적혀 있다.']);
 if(typeof __X!=='undefined')__X.moth={MOTH,mAligned,mShadow};

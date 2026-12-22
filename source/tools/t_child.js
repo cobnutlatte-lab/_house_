@@ -17,10 +17,10 @@ t.lookAt('home',9,1);ok(/꽃 냄새/.test(H.sheet()),'bed asks to sleep');H.choo
 ok(!T.npcs().some(n=>n.id==='child'),'no 지우 token (that is me)');
 // adult puzzles hidden, child ones shown
 S.phase=2;t.lookAt('u1',5,8);ok(!/일곱/.test(t.cpz()),'adult cup puzzle hidden');
-S.phase=0;t.lookAt('u1',8,15);ok(/1, 1, 2, 3, 5/.test(t.cpz()),'K1 card (nun near, no gaze block)');
-let hh=S.hol;for(let i=0;i<7;i++)t.pz('n',1);t.pz('ok');ok(S.pz.done.k1&&S.hol===hh+8,'K1 8 loops');
-S.phase=2;t.lookAt('u1',5,17);t.pz('c',100);t.pz('c',100);t.pz('c',50);t.pz('c',50);t.pz('c',50);t.pz('ok');ok(!S.pz.done.k2,'K2 350 in 5 coins refused');
-for(const c of[100,100,100,50])t.pz('c',c);t.pz('ok');ok(S.pz.done.k2,'K2 100×3+50');
+S.phase=0;t.lookAt('u1',8,15);ok(/2, 1, 3, 4, 7/.test(t.cpz()),'K1 card (nun near, no gaze block)');
+let hh=S.hol;for(let i=0;i<6;i++)t.pz('n',1);t.pz('ok');ok(!S.pz.done.k1,'K1 7 loops refused');hh=S.hol;for(let i=0;i<4;i++)t.pz('n',1);t.pz('ok');ok(S.pz.done.k1&&S.hol===hh+8,'K1 11 loops');
+S.phase=2;t.lookAt('u1',5,17);for(const c of[100,100,10,10,10,10,10,10,10,10,10,10])t.pz('c',c);t.pz('clr');for(const c of[100,50,50,10,10,10,10])t.pz('c',c);t.pz('ok');ok(!S.pz.done.k2,'K2 240 in 7 coins refused');
+for(const c of[100,100,10,10,10,10])t.pz('c',c);t.pz('ok');ok(S.pz.done.k2,'K2 100×2+10×4');
 t.lookAt('u1',4,17);t.pz('b',0);t.pz('b',1);t.pz('b',2);ok(S.pz.done.k3&&/집에 가/.test(H.msg()),'K3 last board missing');
 t.close();H.at('u1',1,17);T.tapAt(1,18);ok(H.d.querySelectorAll('#cpz .pzg button').length===36,'K4 board');t.pz('stop');ok(!S.pz.done.k4,'K4 needs a few blocks first');
 for(const[a,b]of[[1,2],[3,4],[6,7],[8,9]]){t.pz('t',a);t.pz('t',b)}t.pz('stop');ok(S.pz.done.k4,'K4 stops with a gap');

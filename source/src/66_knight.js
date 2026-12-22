@@ -31,3 +31,5 @@ PZ.kslip={ui:()=>{if(!ktOn())return'';const z=PZD(),p=z.kt=z.kt||[];const last=p
   S.seen.knightP=1;return'마지막 칸을 밟자 글자가 순서대로 읽혔다. 이층에서 왼쪽으로만 걸으며 이름 없는 문을 세면 그 방 나온다. 일지 뒤에 옮겨 적었다.'}};
 {const d0=DOCS.journal.lines;DOCS.journal.lines=()=>{const l=d0();return S&&S.seen.knightP?l.concat([{id:'jkt',a:'(내 글씨, 우리집 손님 침대 밑 쪽지에서 옮김) 이층에서 왼쪽으로만 걸으며 이름 없는 문을 세면 그 방 나온다. 몇 개인지는 계단참에.'}]):l}}
 if(typeof __X!=='undefined')__X.kt={KT_PATH,KT_TEXT};
+// 쪽지가 없는 루트·방문에서는 침대 아래 칸이 그냥 바닥이다(그 자리에서 침대에 누울 수 있게)
+{const o0=objAt;objAt=function(m,x,y){const o=o0(m,x,y);if(o&&o.id==='kslip'&&!(POL()&&visit()>=1&&!S.seen.knightP))return null;return o}}
