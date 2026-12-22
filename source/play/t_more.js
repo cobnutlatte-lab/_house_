@@ -98,8 +98,7 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
  P.S.days=14;P.S.chg[2]=1;P.S.days=21;P.T.docs();const at2=[...P.H.d.querySelectorAll('.tab')].find(b=>b.dataset.d==='agency');at2&&at2.click();P.H.d.querySelector('#docs .ln[data-l="r19"]').click();P.H.d.getElementById('chgB').click();ok(P.S.seen.nunName,'three letters: her name');
  P.S.inv.smile=1;P.T.enterU();P.S.rude=1;P.H.w.eval('void 0');P.T.X.rude&&P.T.X.rude();}
 {const P=start('parent');P.S.seen.nunName=1;P.S.rude=1;P.S.inv.smile=1;P.T.enterU();P.T.talk('nun');P.H.d.getElementById('kwq')&&P.H.d.getElementById('kwq').click();const nb=[...P.H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='유영');ok(!!nb,'her name offered as a question');
- P.H.w.closeSheets();P.S.warned=true;P.T.talk('nun');P.H.d.getElementById('kwq').click();[...P.H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='닫힌 방').click();P.H.choose('…');
- setTimeout(()=>{},0);ok(P.S.rude===1&&P.S.seen.nameUsed&&!P.S.dead,'the name stops her once instead of the rude ending');}
+ nb.click();ok(P.S.seen.called&&/아무도 없다/.test(P.H.sheet()),'saying 유영 to her: she is gone');P.H.choose('…');ok(P.S.rude>=2,'and it counts as rudeness');}
 {const P=start('parent');P.look('home',...P.obj('home','desk'));for(let i=0;i<5;i++)P.pz('rub');ok(P.S.seen.rubbed,'diary rubbed: five passes');P.T.closeCard();P.T.docs();const dt=[...P.H.d.querySelectorAll('.tab')].find(b=>b.dataset.d==='diary');dt&&dt.click();const tx=P.H.d.querySelector('.sheet.on').textContent;ok(/먼저 살던 애다/.test(tx)&&/■■■■/.test(tx),'the line shows, one word stays broken');}
 {const P=start('parent');P.look('home',...P.obj('home','fridge'));P.pz('sign');ok(P.S.signed,'signed the notice');P.T.closeCard();P.S.inv.smile=1;P.T.enterU();const h=P.S.hol;P.T.talk('nun');ok(/학부모님/.test(P.H.sheet())&&P.S.hol>h,'the nun calls me 학부모님');}
 {const P=start('police');P.S.days=14;P.look('station',...P.obj('station','evlog'));P.pz('lg',1);ok(!P.S.seen.forged,'wrong ledger line');P.pz('lg',2);ok(P.S.seen.forged,'the 7월 22일 line is the forged one');
@@ -124,6 +123,10 @@ const start=r=>{const H=H0(F);H.d.querySelector(`.route[data-route="${r}"]`).cli
  S.days=7;S.phase=4;S.map='u1';S.x=7;S.y=15;T.render();T.step(7,14);ok(/저녁 기도/.test(sh()),'2nd visit: evening prayer scene');ch('실눈');ok(/깜빡이지 않았다/.test(P.msg()),'priest never blinks');
  H.w.closeSheets();S.days=14;S.phase=1;S.x=5;S.y=11;T.render();T.step(5,10);ok(S.seen.priName&&/수환/.test(P.msg()),'3rd visit breakfast: 수환');
  S.days=21;S.phase=2;S.exp=8;S.x=6;S.y=20;T.render();T.step(6,21);ok(S.seen.nunName&&/유영/.test(P.msg())&&!S.hurt,'4th visit garden: priest shields, 유영');
- S.hurt={at:S.steps};S.chase={t:0,l0:S.loops};T.step(6,20);ok(!S.chase&&S.seen.priUsed,'수환 stops the injection chase once');
- H.w.closeSheets();S.phase=1;T.render();T.talk('priest');H.d.getElementById('kwq')&&H.d.getElementById('kwq').click();ok([...H.d.querySelectorAll('.kwp')].some(b=>b.textContent==='수환'),'수환 as a question');}
+ H.w.closeSheets();S.phase=1;T.render();T.talk('priest');H.d.getElementById('kwq')&&H.d.getElementById('kwq').click();const kb=[...H.d.querySelectorAll('.kwp')].find(b=>b.textContent==='수환');ok(!!kb,'수환 as a question');
+ kb.click();ok(S.seen.called&&/깜빡이지 않는다/.test(sh()),'saying 수환 breaks the rule');H.w.closeSheets();S.x=6;S.y=12;T.render();T.step(6,13);ok(!!S.chase,'the priest comes with the needle');}
+{const P=start('parent');P.S.inv.smile=1;P.T.enterU();const S=P.S,H=P.H;S.inv.phA=S.inv.phB=1;S.seen.nunName=1;H.$('invBtn').click();
+ ok([...H.d.querySelectorAll('.sheet.on .slot')].some(e=>/유영 \(▒▒\)/.test(e.textContent)),'photo: alias + broken true name');
+ H.d.getElementById('phBack').click();const ch=t=>[...H.d.querySelectorAll('.sheet.on button')].find(b=>b.textContent.includes(t)).click();ch('끝까지 읽는다');ch('읽는다');
+ ok(!!H.d.getElementById('vanish')&&S.dead&&!H.w.localStorage.getItem('urijip-beta-save-1')&&!/parent/.test(H.w.localStorage.getItem('urijip-beta-endings')||''),'reading the true name: gone, nothing recorded');}
 console.log(fails?fails+' FAIL':'ALL OK');process.exit(0);

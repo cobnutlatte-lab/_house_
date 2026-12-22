@@ -4,10 +4,11 @@
    · 방문마다 한 번은 꼭 겪는 장면
        2번째: 저녁 기도 / 3번째: 아침 식사의 깨진 접시(수녀가 「수환」) / 4번째: 신부가 수녀를 「유영」이라 부름 / 5번째: 식탁의 내 자리
    · 진짜로 데리고 나가려면 두 이름. 사진(무대 위 여자아이·놀이터 남자아이)에 이름이 붙는다
-   · 이름은 한 번씩 부를 수 있다: 수녀(무례 직전, 기존) · 신부(주사 추격) */
+   · 이름은 알되 부르지 않는다. 입에 올리면 규칙 위반: 수녀는 무례, 신부는 주사. 진짜 엔딩도 사라진다
+   · 사진 뒷면의 본래 이름(지훈·은혜)은 깨진 글자. 끝까지 읽으면 지워진다: 엔딩도 기록도 남지 않는다 */
 
 const ADLT=()=>S&&!CH()&&(S.route==='parent'||S.route==='police');
-const NB=()=>F('nunName')&&F('priName');
+const NB=()=>F('nunName')&&F('priName')&&!F('called');
 
 // 1) 퍼즐 열리는 방문 (0 = 첫 방문)
 const GATE={organ:1,frames:1,shoes:1,line:1,gtable:1,moths:1,cframe:1,c_cab:2,c_rope:2,mbag:2,files:1,mapw:1,evlog:2};
@@ -20,21 +21,36 @@ for(const id in GATE){const p=PZ[id];if(!p)continue;const u0=p.ui;p.ui=(...a)=>g
  const o0=OBJ[id];if(o0)OBJ[id]=(...a)=>{const t=o0(...a);return gated(id)?t+' '+GATEL[id]:t}}
 
 // 2) 이름: 수칙서의 바뀐 글자는 「유, 영, 아」(49에서). 성 없는 이름
-{const i=KW.findIndex(w=>w.k==='name');if(i>=0)KW[i]={...KW[i],n:'유영',c:()=>F('nunName')}}
-KW.push({k:'name2',n:'수환',c:()=>F('priName'),
- nun:'(발끝이 바닥에 붙는다. 웃음이 굳는다) 그 이름은 내 거예요. (다시 웃는다) 손님이 부를 이름이 아니에요.',
- priest:'(눈을 깜빡이지 않는다. 한참 뒤에) 자매님이 그랬구나. (다시 웃는다) 잊어 주세요. 금방 잊혀요.'});
+{const i=KW.findIndex(w=>w.k==='name');if(i>=0)KW[i]={...KW[i],n:'유영',c:()=>F('nunName'),nunRude:true,
+ nun:'(웃음이 굳는다. 셔틀이 손에서 떨어진다) …… (주우려고 고개를 숙였다가 들었을 때, 수녀가 서 있던 자리에 아무도 없다. 등 뒤에서 발끝 소리가 한 번)',
+ priest:'(웃음이 사라진다. 눈을 깜빡이지 않는다) 그 이름은 자매님 거예요. 손님이 입에 올릴 이름이 아니에요. (다리를 끌며 한 걸음 다가온다)'}}
+KW.push({k:'name2',n:'수환',c:()=>F('priName'),nunRude:true,
+ nun:'(발끝이 바닥에 붙는다. 표정이 굳는다) …… (눈을 한 번 감았다 뜨자 수녀가 없다. 2층에서 아이들 소리가 뚝 그쳤다)',
+ priest:'(눈을 깜빡이지 않는다. 한참 뒤에) 자매님이 그랬구나. (주머니에 손을 넣는다) 손님, 잠깐만 이리 와 볼래요. 금방 끝나요.'});
+// 이름을 입에 올리면: 진짜로 데리고 나갈 수 없게 되고, 신부는 주사를 들고 온다
+{const k0=kwAsk;kwAsk=function(id){k0(id);for(const b of $('talk').querySelectorAll('.kwp'))if(b.dataset.k==='name'||b.dataset.k==='name2')b.addEventListener('click',()=>{S.seen.called=1;if(id==='priest')S.pendAnger=1},true)}}
+{const a2=afterStep;afterStep=function(){if(S&&S.pendAnger&&!document.querySelector('.sheet.on')&&!S.esc&&!S.dead&&S.map==='u1'){S.pendAnger=0;S.decl=Math.max(1,S.decl|0);startChase();return}return a2()}}
 
-// 사진에 이름이 붙는다
-{const i0=inv;inv=function(){i0();const sh=document.querySelector('.sheet.on');if(!sh)return;
- for(const el of sh.querySelectorAll('.slot, .it, li, span, div')){if(el.children.length)continue;
-  if(F('nunName')&&/^무대 위 여자아이$/.test(el.textContent.trim()))el.textContent='무대 위 여자아이 · 유영';
-  if(F('priName')&&/^놀이터의? 남자아이$/.test(el.textContent.trim()))el.textContent=el.textContent.trim()+' · 수환'}}}
-
-// 신부의 주사 추격: 수환을 알면 한 번 멈춘다
-{const c0=chaseTick;chaseTick=function(){if(S.chase&&F('priName')&&!F('priUsed')&&ADLT()){S.seen.priUsed=1;S.chase=null;S.hurt=null;S.refusedV=visit();
-  say('뒤로 손이 뻗어 오는 순간, 그 이름이 먼저 나왔다. 수환. 절뚝이는 소리가 멎었다. 돌아보니 신부가 주사기를 든 채 서 있다. 눈을 깜빡이지 않는다. 한참 뒤에 웃었다. "자매님이 그랬구나." 다시는 그 이름이 통하지 않을 것 같다.');render();return}
- return c0()}}
+// 사진에 이름이 붙는다. 그 아래 본래 이름은 깨진 글자. 읽어 낸 사람은 지워진다
+const BRK='▒▒';
+{const s0=sheet;sheet=function(id,...r){const out=s0(id,...r);if(id==='inv')try{invPost()}catch(e){}return out}}
+function invPost(){{const sh=$('inv')&&$('inv').classList.contains('on')?$('inv'):document.querySelector('.sheet.on');if(!sh||!ADLT())return;
+ for(const el of sh.querySelectorAll('.slot, .it, li, span, div')){if(el.children.length)continue;const t=el.textContent.trim();
+  if(/^무대 위 여자아이$/.test(t))el.textContent='무대 위 여자아이'+(F('nunName')?' · 유영':'')+' ('+BRK+')';
+  if(/^놀이터의? 남자아이$/.test(t))el.textContent=t+(F('priName')?' · 수환':'')+' ('+BRK+')'}
+ if((S.inv.phA||S.inv.phB)&&!sh.querySelector('#phBack')){const b=document.createElement('button');b.className='ch';b.id='phBack';b.textContent='사진 뒷면을 본다';sh.appendChild(b);b.onclick=photoBack}}}
+function photoBack(){choices('사진 뒷면','뒷면에 연필 글씨가 두 자. 물에 번진 것처럼 뭉개져 있다. '+BRK+'. 앞면의 아이 얼굴과 같은 손으로 쓴 것 같다. 오래 들여다보면 읽힐 것 같다. 읽지 않는 게 좋겠다는 생각이 먼저 든다.',[
+ ['사진을 넣어 둔다',()=>say('사진을 뒤집어 넣었다. 뭉개진 글자가 눈 안쪽에 남았다.')],
+ ['끝까지 읽는다',()=>choices('사진 뒷면',BRK+'. 획이 하나씩 제자리로 돌아온다. 2층 아이들 소리가 뚝 그쳤다. 절뚝이는 소리와 발끝 소리가 동시에 멈췄다. 집 전체가 숨을 참는다.',[
+   ['그만둔다',()=>{S.hol=Math.min(100,S.hol+8);say('사진을 엎었다. 그래도 집 안은 한참 조용했다.')}],
+   ['읽는다',vanish]])]])}
+{const w0=bgmWant;bgmWant=function(){return window.URI_VANISH?null:w0()}}
+function vanish(){const nm=S.inv.phB?'지훈':'은혜';S.dead=true;clearInterval(walking);try{closeSheets()}catch(e){}try{store.del(SAVE_K)}catch(e){}
+ const el=document.createElement('div');el.id='vanish';el.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:9800;background:#000;color:#d8d2c6;display:flex;align-items:center;justify-content:center;padding:32px;font:17px/2 "Noto Serif KR",serif;text-align:center;opacity:0;transition:opacity 1.6s';
+ el.innerHTML=`<div><p style="margin:0 0 1.4em">${nm}.</p><p style="margin:0;opacity:.0;transition:opacity 2s .9s" id="vn2">읽었다.</p></div>`;document.body.appendChild(el);
+ requestAnimationFrame(()=>{el.style.opacity=1;setTimeout(()=>{const p=$('vn2');if(p)p.style.opacity=.75},400)});
+ window.URI_VANISH=1;
+ setTimeout(()=>{el.onclick=()=>{try{store.del(SAVE_K)}catch(e){}location.reload()};el.insertAdjacentHTML('beforeend','<span style="position:absolute;bottom:28px;left:0;right:0;font-size:12px;opacity:.35">　</span>')},3500)}
 
 // 3) 방문마다 한 번씩 겪는 장면
 const SP=k=>(S.seen.sp=S.seen.sp||{})[k+visit()];
@@ -50,7 +66,7 @@ function setPiece(){if(!ADLT()||S.map!=='u1'||S.esc||S.chase||S.dead||document.q
  // 3번째 방문: 아침 식사, 깨진 접시. 수녀가 신부를 「수환」이라 부른다
  if(v>=2&&!F('priName')&&S.phase===1&&pr){const d=DIST(pr,S);
   if(d<=5){SPset('plate');S.seen.priName=1;clearInterval(walking);
-   return say('접시가 떨어져 깨졌다. 신부가 웃으며 조각을 줍는다. 손가락에서 피가 맺힌다. 수녀의 얼굴에서 웃음이 사라졌다. "수환." 처음 듣는 목소리였다. 돌아보니 수녀가 서 있던 자리에 아무도 없다. 2층에서 발끝 소리가 한 번. 신부는 계속 웃으며 피를 핥았다. 수환. 놀이터의 남자아이 얼굴이 떠올랐다.')}
+   return say('접시가 떨어져 깨졌다. 신부가 웃으며 조각을 줍는다. 손가락에서 피가 맺힌다. 수녀의 얼굴에서 웃음이 사라졌다. "수환." 처음 듣는 목소리였다. 돌아보니 수녀가 서 있던 자리에 아무도 없다. 2층에서 발끝 소리가 한 번. 신부는 계속 웃으며 피를 핥았다. 수환. 놀이터의 남자아이 얼굴이 떠올랐다. 이름을 묻지 마십시오. 부르는 것은 더더욱.')}
   if(!SP('plateFar')){SPset('plateFar');return say('부엌 쪽에서 접시 깨지는 소리. 누가 누구를 불렀다. 여기까지는 들리지 않았다.')}}
  // 4번째 방문: 신부가 수녀를 「유영」이라 부른다 (두 소리가 한꺼번에 다가올 때, 또는 정원에서 종탑에 노출됐을 때는 아래 저격 쪽에서)
  if(v>=3&&!SP('yy')&&pr&&nu&&DIST(nu,S)<=3&&DIST(pr,S)<=5){SPset('yy');const had=F('nunName');S.seen.nunName=1;clearInterval(walking);
@@ -66,12 +82,12 @@ function setPiece(){if(!ADLT()||S.map!=='u1'||S.esc||S.chase||S.dead||document.q
 
 // 4) 엔딩: 두 이름을 알아야 진짜로 데리고 나간다
 ENDS.police.splice(1,0,'되찾았지만');
-const CALL='늪 앞에서 돌아섰다. 두 이름을 불렀다. 수환. 유영. 절뚝이는 소리와 발끝 소리가 한꺼번에 멎었다. ';
+const CALL='등 뒤에서 누가 다정하게 아이를 불렀다. 돌아보지 않았다. 사진 두 장을 앞면이 위로 오게 물에 띄웠다. 무대 위 여자아이, 놀이터 남자아이. 그 이름들은 끝내 입 밖에 내지 않았다. 등 뒤의 발소리가 사진 쪽으로 멀어졌다. ';
 {const e0=end;end=function(t,body,go){if(go||!S||S.dead||!ADLT())return e0(t,body,go);
- if(S.route==='parent'){if(t==='되찾음'&&!NB())return e0('되찾았지만','늪을 건넜다. 아이의 손을 꼭 쥐고. 등 뒤에서 누가 다정하게 아이를 불렀다. 그쪽을 불러 세울 이름을 나는 몰랐다. 집에 온 뒤로 아이는 가끔 밤에 현관 앞에 서 있다. 맨발로.');
+ if(S.route==='parent'){if(t==='되찾음'&&!NB())return e0('되찾았지만','늪을 건넜다. 아이의 손을 꼭 쥐고. 등 뒤에서 누가 다정하게 아이를 불렀다. 나는 돌아보고 말았다. 집에 온 뒤로 아이는 가끔 밤에 현관 앞에 서 있다. 맨발로.');
   if(t==='되찾음')return e0(t,CALL+body,go);return e0(t,body,go)}
  if(S.route==='police'&&['되찾음','되찾았지만','늪에서 놓침'].includes(t)){const j=S.docs.includes('journal')&&S.seen.wetOff;if(!j)return e0(t,body,go);
-  if(!NB()){S.halfP=1;return e0('되찾았지만','아이 손을 잡고 늪을 건넜다. 등 뒤에서 누가 다정하게 아이를 불렀다. 불러 세울 이름을 몰랐다. 아이는 집으로 돌아갔다. 한 달 뒤 같은 주소로 신고가 들어왔다. 밤마다 아이가 현관 앞에 맨발로 서 있다고.')}
+  if(!NB()){S.halfP=1;return e0('되찾았지만','아이 손을 잡고 늪을 건넜다. 등 뒤에서 누가 다정하게 아이를 불렀다. 돌아보고 말았다. 아이는 집으로 돌아갔다. 한 달 뒤 같은 주소로 신고가 들어왔다. 밤마다 아이가 현관 앞에 맨발로 서 있다고.')}
   if(S.hidV!=null&&S.seen.hat)return e0('지나간 이름',CALL+NM('일지 마지막 장의 이름도 불렀다. ⟦G⟧. 품 안의 아이가 고개를 들었다. 건너편에 닿았을 때 내 팔에는 젖은 경찰 모자 하나가 안겨 있었다. 안쪽 테이프가 떨어져 있었다.'));
   return e0('발견',CALL+'개구리 소리에 맞춰 디딤돌을 밟으며, 일지에 적힌 대로 아이 이름을 불렀다. 아이는 끝내 뒤를 돌아보지 않았다. 눈을 떴을 때에는 순찰차 옆이었다. 아이가 내 소매 끝을 쥐고 있었다.')}
  return e0(t,body,go)}}
