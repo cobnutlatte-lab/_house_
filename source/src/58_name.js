@@ -12,21 +12,36 @@ function kdArch(){try{return store.get(KDA_K,{})||{}}catch(e){return{}}}
 function kdArchAdd(id,v){const a=kdArch();if(a[id]==null){a[id]=v;store.set(KDA_K,a)}}
 const cleanName=s=>String(s||'').replace(/[\s<>"'&⟦⟧]/g,'').slice(0,6);
 document.head.insertAdjacentHTML('beforeend',`<style>
-#nameL{position:fixed;inset:0;z-index:8500;background:#0c0a09e8;display:flex;align-items:center;justify-content:center;padding:20px}
-#nameL .cv{width:min(340px,100%);background:#f8f2e3 url(img/paper/diary.webp) center top/100% auto no-repeat;aspect-ratio:1080/1578;max-height:86vh;padding:16% 9% 0;box-shadow:0 18px 40px #000c;color:#3a2c5a;font:20px/1.5 "Gaegu","Nanum Pen Script",cursive;display:flex;flex-direction:column;gap:10px}
-#nameL .cv h2{margin:0;font:400 30px/1 "Gaegu",cursive;letter-spacing:.2em;text-align:center}
-#nameL label{display:flex;align-items:baseline;gap:8px;font-size:22px;margin-top:12%}
-#nameL input{flex:1;min-width:0;border:0;border-bottom:2px solid #3a2c5a88;background:transparent;font:inherit;font-size:30px;color:#3a2c5a;padding:2px 4px;outline:none}
+#nameL{position:fixed;left:0;top:0;right:0;bottom:0;z-index:8500;background:rgba(12,10,9,.91);display:block;overflow:auto;-webkit-overflow-scrolling:touch}
+#nameL,#nameL *{box-sizing:border-box;writing-mode:horizontal-tb;-webkit-writing-mode:horizontal-tb;word-break:keep-all;-webkit-text-size-adjust:100%}
+#nameL .cv{position:relative;margin:0 auto;padding:0;background:#f8f2e3 url(img/paper/diary.webp) 0 0/100% 100% no-repeat;box-shadow:0 18px 40px rgba(0,0,0,.8);color:#3a2c5a;font-family:"Gaegu","Nanum Pen Script",cursive}
+#nameL .cv>*{position:absolute;margin:0}
+#nameL h2{display:flex;align-items:center;justify-content:center;font-weight:400;line-height:1;letter-spacing:.2em;text-indent:.2em;white-space:nowrap;text-align:center}
+#nameL label{display:flex;align-items:flex-end;white-space:nowrap}
+#nameL label span{flex:0 0 auto;padding-right:.4em;padding-bottom:.12em}
+#nameL input{-webkit-appearance:none;appearance:none;display:block;flex:1 1 auto;width:10px;min-width:0;height:100%;border:0;border-radius:0;border-bottom:2px solid rgba(58,44,90,.55);background:transparent;font-family:inherit;color:#3a2c5a;padding:0 4px;outline:none;line-height:1}
 #nameL input:focus{border-bottom-color:#7a1f25}
-#nameL .nt{font-size:16px;line-height:1.4;color:#5a4a70;min-height:44px}
+#nameL .nt{line-height:1.45;color:#5a4a70}
 #nameL .nt b{color:#7a1f25;font-weight:400}
-#nameL .bt{display:flex;gap:10px;margin-top:auto;margin-bottom:12%}
-#nameL button{flex:1;min-height:48px;border-radius:10px;border:2px solid #3a2c5a;background:#fffaf0;color:#3a2c5a;font:inherit;font-size:20px}
+#nameL .bt{display:flex}
+#nameL button{display:block;flex:1 1 0;width:0;white-space:nowrap;border-radius:10px;border:2px solid #3a2c5a;background:#fffaf0;color:#3a2c5a;font-family:inherit;padding:0 4px;-webkit-appearance:none;appearance:none}
+#nameL button+button{margin-left:10px}
 #nameL button.go{background:#3a2c5a;color:#fbf6ea}
 </style>`);
 function nameSheet(onOk){const old=store.get(NAME_K,'');if(window.URIJIP_AUTONAME){const n=typeof window.URIJIP_AUTONAME==='string'?window.URIJIP_AUTONAME:(old||'지우');if(old&&n!==old){store.del(SAVE_K);store.set(KDA_K,{})}store.set(NAME_K,n);return onOk(n)}const el=document.createElement('div');el.id='nameL';
- el.innerHTML=`<div class="cv" role="dialog" aria-label="그림일기 표지에 이름 쓰기"><h2>그림일기</h2><label>이름 <input id="nmIn" maxlength="6" autocomplete="off" value="${esc(old)}" placeholder="지우"></label><p class="nt" id="nmNt"></p><div class="bt"><button id="nmX">그만둔다</button><button class="go" id="nmOk">이 이름으로</button></div></div>`;
+ el.innerHTML=`<div class="cv" role="dialog" aria-label="그림일기 표지에 이름 쓰기"><h2>그림일기</h2><label><span>이름</span><input id="nmIn" maxlength="6" autocomplete="off" value="${esc(old)}" placeholder="지우"></label><p class="nt" id="nmNt"></p><div class="bt"><button id="nmX">그만둔다</button><button class="go" id="nmOk">이 이름으로</button></div></div>`;
  document.body.appendChild(el);const inp=$('nmIn'),nt=$('nmNt'),okb=$('nmOk');
+ // 종이 그림(1080×1578)의 칸에 맞춰 px로 직접 놓는다. 브라우저마다 다른 aspect-ratio·퍼센트 여백·flex gap에 기대지 않는다
+ let H0=window.innerHeight;const lay=()=>{const vw=document.documentElement.clientWidth||window.innerWidth;H0=Math.max(H0,window.innerHeight);
+  const W=Math.max(240,Math.min(360,vw-32,Math.floor((H0-32)*1080/1578))),H=Math.round(W*1578/1080),k=W/340,cv=el.querySelector('.cv');
+  const px=(o,l,t,w,h)=>{o.style.left=Math.round(l)+'px';o.style.top=Math.round(t)+'px';o.style.width=Math.round(w)+'px';if(h!=null)o.style.height=Math.round(h)+'px'};
+  cv.style.width=W+'px';cv.style.height=H+'px';cv.style.marginTop=Math.max(16,Math.round((H0-H)/2))+'px';cv.style.marginBottom='16px';
+  const gx=.075*W,gw=.85*W,row=(.90-.32)*H/8,gy=.32*H;
+  const h2=el.querySelector('h2');px(h2,gx,.103*H,gw,.196*H);h2.style.fontSize=Math.round(30*k)+'px';
+  const lb=el.querySelector('label');px(lb,gx+8*k,gy+.15*row,gw-16*k,row*.8);lb.style.fontSize=Math.round(22*k)+'px';inp.style.fontSize=Math.round(28*k)+'px';
+  px(nt,gx+8*k,gy+row*1.15,gw-16*k);nt.style.fontSize=Math.round(16*k)+'px';
+  const bt=el.querySelector('.bt');px(bt,gx+6*k,gy+row*6.6,gw-12*k,Math.max(44,row*1.25));bt.querySelectorAll('button').forEach(b=>b.style.fontSize=Math.round(19*k)+'px')};
+ lay();let lw=window.innerWidth;const onR=()=>{if(!el.isConnected)return window.removeEventListener('resize',onR);if(window.innerWidth!==lw){lw=window.innerWidth;lay()}};window.addEventListener('resize',onR);
  const upd=()=>{const n=cleanName(inp.value)||'지우',ch=!!old&&n!==old;okb.textContent=ch?'이 이름으로 바꾼다':'이 이름으로';
   nt.innerHTML=ch?`이름을 바꾸면 <b>다른 아이의 이야기</b>가 돼요. 그림일기와 부모·경찰 루트의 진행도 처음부터예요.`:old?'':'아무것도 안 쓰면 「지우」가 돼요.'};
  inp.oninput=upd;upd();setTimeout(()=>{try{inp.focus()}catch(e){}},60);

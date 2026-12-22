@@ -468,7 +468,7 @@ function openCard0(o,tx,rm){const kid=KIDV&&SC&&SC.kid,st=holT();cardFrom=docume
  if(rm){cd.classList.remove('ad');const k=CARDR.indexOf(rm+'_'+o.id),e=$('cimg');e.style.backgroundImage=`url(img/cards/atlas_r${(k/18)|0}.webp)`;e.style.backgroundPosition=`${(k%6)*20}% ${(((k%18)/6)|0)*50}%`;e.setAttribute('aria-label',(o.n||'')+(rm==='ch'?' 종이 무대의 모습':' 하얀 모형의 모습'))}
  else{cd.classList.toggle('ad',!kid);const k=CARDL.indexOf(o.id),c=(kid?0:3)+st,r=k%3,e=$('cimg');e.style.backgroundImage=`url(img/cards/atlas_${(k/3)|0}.webp)`;e.style.backgroundPosition=`${c*20}% ${r*50}%`;e.setAttribute('aria-label',(o.n||'')+(kid?' 가까이 본 모습':' 오려 붙인 그림'))}
  $('ctitle').textContent=o.n||'';$('ctext').textContent=NM(tx);$('cmat').classList.remove('zoom');$('czoom').textContent='가까이 본다';
- $('cdim').classList.add('on');setTimeout(()=>$('cclose').focus(),50)}
+ $('cdim').classList.add('on');setTimeout(()=>{try{$("cclose").focus({preventScroll:true})}catch(e){$("cclose").focus()}},50)}
 function closeCard0(){$('cdim').classList.remove('on');if(cardFrom&&cardFrom.focus)cardFrom.focus()}
 function cardKey(e){if(!$('cdim').classList.contains('on'))return false;if(e.key==='Escape'){e.preventDefault();closeCard();return true}
  if(e.key==='Tab'){const f=[...$('cdim').querySelectorAll('.dc-btns button:not([hidden])')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
@@ -1312,7 +1312,7 @@ PZ.tree={ui:()=>''};
 let CUR=null;
 function cardImg(o,kid){const k=CARDL.indexOf(o.id);if(k<0)return;const e=$('cimg'),c=(kid?0:3)+holT();$('cdim').classList.toggle('ad',!kid);e.style.backgroundImage=`url(img/cards/atlas_${(k/3)|0}.webp)`;e.style.backgroundPosition=`${c*20}% ${(k%3)*50}%`;e.setAttribute('aria-label',(o.n||'')+(kid?' 가까이 본 모습':' 오려 붙인 그림'))}
 function openCard(o,tx,rm,opt){opt=opt||{};const na=!!opt.na&&!CARDS.has(o.id);
- if(!na)openCard0(o,tx,rm);else{cardFrom=document.activeElement;const cd=$('cdim');cd.classList.remove('rl','chp');cd.classList.add('ad');$('ctitle').textContent=o.n||'';$('cdim').classList.add('on');setTimeout(()=>$('cclose').focus(),50)}
+ if(!na)openCard0(o,tx,rm);else{cardFrom=document.activeElement;const cd=$('cdim');cd.classList.remove('rl','chp');cd.classList.add('ad');$('ctitle').textContent=o.n||'';$('cdim').classList.add('on');setTimeout(()=>{try{$("cclose").focus({preventScroll:true})}catch(e){$("cclose").focus()}},50)}
  $('cdim').classList.toggle('na',na);
  CUR={o,tx,rm,na,photo:!!opt.photo,glass:false,note:'',inU:S.map==='u1'||S.map==='r2'};
  if(CUR.photo)cardImg(o,true);renderCard()}
