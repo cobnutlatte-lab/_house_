@@ -47,7 +47,7 @@ function k6tiles(){const v=visit(),n=4+v*2,pool=[...KN()];const d=K6D.filter(c=>
 KP.tags={ui:()=>{if(S.seen.k6V===visit())return'<p class="pzh">이름표: '+KN()+'.</p>';const z=PZD();z.k6=z.k6||'';const t=k6tiles(),v=visit();
   return`<p class="pzr">팻말 상자의 나무 글자. 내 이름을 맞춘다.</p><div class="pzg" style="grid-template-columns:repeat(4,1fr)">${t.map((c,i)=>`<button data-a="t" data-v="${i}" style="${KN().includes(c)&&v>=1?'opacity:'+Math.max(.25,1-v*.2):''}">${c}</button>`).join('')}</div><p class="pzh">이름표: ${z.k6||'…'}</p><div class="pzrow">${btn('ok',0,'이름표를 건다','go')}${btn('clr',0,'다시')}</div>`},
  act:(a,v)=>{const z=PZD();z.k6=z.k6||'';if(a==='t'){if(z.k6.length<KN().length+2)z.k6+=k6tiles()[+v];return}if(a==='clr'){z.k6='';return}
-  if(a==='ok'){if(z.k6===KN()){z.k6='';S.seen.k6V=visit();S.seen.k6=(S.seen.k6|0)+1;kAdd(0,-15);return'지, 우. 팻말에 글자를 꽂았다. 정원이 조금 덜 예뻐 보였다. 꽃 색이 한 겹 벗겨진 것 같았다. 이름표를 주머니에 넣었다.'}
+  if(a==='ok'){if(z.k6===KN()){z.k6='';S.seen.k6V=visit();S.seen.k6=(S.seen.k6|0)+1;kAdd(0,-15);return[...KN()].join(', ')+'. 팻말에 글자를 꽂았다. 정원이 조금 덜 예뻐 보였다. 꽃 색이 한 겹 벗겨진 것 같았다. 이름표를 주머니에 넣었다.'}
    z.k6='';return'그건 내 이름이 아니다. …아닌 것 같다.'}}};
 KP.board={ui:()=>KP.tags.ui(),act:(a,v)=>KP.tags.act(a,v)};
 // K7 원래 집 냉장고: 가정통신문의 빈 확인란 (방문마다 한 번)
