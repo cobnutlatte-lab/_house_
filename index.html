@@ -2589,8 +2589,9 @@ const KD=[
 const KDORD=['첫','두','세','네','다섯'];
 const kdLine=(e,v)=>({id:'k_'+e.id,a:`우리집 ${KDORD[Math.min(4,v)]} 번째. ${e.t}`});
 function kdAdd(id){S.kd=S.kd||{};if(S.kd[id]==null)S.kd[id]=visit();if(CH())try{kdArchAdd(id,S.kd[id])}catch(e){}}
-const kdAdult=()=>{const a=kdArch();return KD.filter(e=>visit()>=e.av||a[e.id]!=null)};
-const kdChild=()=>{const a=kdArch();return KD.filter(e=>(S.kd&&S.kd[e.id]!=null)||a[e.id]!=null)};
+const kdSort=l=>l.map((e,i)=>[e,i]).sort((x,y)=>(x[0].cv-y[0].cv)||(x[1]-y[1])).map(x=>x[0]);   // 나중에 붙은 일기도 방문 순서대로
+const kdAdult=()=>{const a=kdArch();return kdSort(KD.filter(e=>visit()>=e.av||a[e.id]!=null))};
+const kdChild=()=>{const a=kdArch();return kdSort(KD.filter(e=>(S.kd&&S.kd[e.id]!=null)||a[e.id]!=null))};
 const kdV=e=>S.kd&&S.kd[e.id]!=null?S.kd[e.id]:kdArch()[e.id]!=null?kdArch()[e.id]:e.cv;
 const KH=h=>{S.hol=Math.max(0,Math.min(100,S.hol+h))};
 if(typeof __X!=='undefined')__X.KD=KD;
@@ -2744,8 +2745,11 @@ function mothBind(){const sv=$('mthS');if(!sv||sv.dataset.b)return;sv.dataset.b=
  sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)}
 // 아이 그림일기 한 줄, 경찰 일지 확인 표시
 KD.push({id:'moth',cv:1,av:3,t:'놀이방 나비 벽에 작은 문이 있다. 안에 이름표가 있었다. 맨 끝에 내 이름이 있었다.'});
-JV.push(['j11',()=>F('mothP'),'(내 글씨) 확인. 놀이방 벽 속 표본 서랍. 빈 칸 라벨에 ⟦G⟧, 7월 9일. 채집이라고 적혀 있다.']);
+JV.push(['jm',()=>F('mothP'),'(내 글씨) 확인. 놀이방 벽 속 표본 서랍. 빈 칸 라벨에 ⟦G⟧, 7월 9일. 채집이라고 적혀 있다.']);
 if(typeof __X!=='undefined')__X.moth={MOTH,mAligned,mShadow};
+
+// 나비 벽 확인은 일지의 어느 줄에도 붙지 않는 새 줄로(셋째 날 아침 줄에 잘못 붙던 것)
+{const d0=DOCS.journal.lines;DOCS.journal.lines=()=>{const l=d0();const v=S&&S.seen.jv_jm;return v?l.concat([{id:'jm',a:v}]):l}}
 
 /* ---- 66 문태석의 마 걸음 쪽지 (경찰, 우리집 손님 침실 매트리스 밑, 2번째 방문부터)
    5×5 모눈에 한 칸 한 글자. 「마가 모든 칸을 한 번씩. 1부터.」 1·7·13·19번만 적혀 있다(이 넷으로 길이 하나로 정해진다).

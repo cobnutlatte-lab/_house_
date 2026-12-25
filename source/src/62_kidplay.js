@@ -20,8 +20,9 @@ const KD=[
 const KDORD=['첫','두','세','네','다섯'];
 const kdLine=(e,v)=>({id:'k_'+e.id,a:`우리집 ${KDORD[Math.min(4,v)]} 번째. ${e.t}`});
 function kdAdd(id){S.kd=S.kd||{};if(S.kd[id]==null)S.kd[id]=visit();if(CH())try{kdArchAdd(id,S.kd[id])}catch(e){}}
-const kdAdult=()=>{const a=kdArch();return KD.filter(e=>visit()>=e.av||a[e.id]!=null)};
-const kdChild=()=>{const a=kdArch();return KD.filter(e=>(S.kd&&S.kd[e.id]!=null)||a[e.id]!=null)};
+const kdSort=l=>l.map((e,i)=>[e,i]).sort((x,y)=>(x[0].cv-y[0].cv)||(x[1]-y[1])).map(x=>x[0]);   // 나중에 붙은 일기도 방문 순서대로
+const kdAdult=()=>{const a=kdArch();return kdSort(KD.filter(e=>visit()>=e.av||a[e.id]!=null))};
+const kdChild=()=>{const a=kdArch();return kdSort(KD.filter(e=>(S.kd&&S.kd[e.id]!=null)||a[e.id]!=null))};
 const kdV=e=>S.kd&&S.kd[e.id]!=null?S.kd[e.id]:kdArch()[e.id]!=null?kdArch()[e.id]:e.cv;
 const KH=h=>{S.hol=Math.max(0,Math.min(100,S.hol+h))};
 if(typeof __X!=='undefined')__X.KD=KD;

@@ -47,5 +47,8 @@ function mothBind(){const sv=$('mthS');if(!sv||sv.dataset.b)return;sv.dataset.b=
  sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)}
 // 아이 그림일기 한 줄, 경찰 일지 확인 표시
 KD.push({id:'moth',cv:1,av:3,t:'놀이방 나비 벽에 작은 문이 있다. 안에 이름표가 있었다. 맨 끝에 내 이름이 있었다.'});
-JV.push(['j11',()=>F('mothP'),'(내 글씨) 확인. 놀이방 벽 속 표본 서랍. 빈 칸 라벨에 ⟦G⟧, 7월 9일. 채집이라고 적혀 있다.']);
+JV.push(['jm',()=>F('mothP'),'(내 글씨) 확인. 놀이방 벽 속 표본 서랍. 빈 칸 라벨에 ⟦G⟧, 7월 9일. 채집이라고 적혀 있다.']);
 if(typeof __X!=='undefined')__X.moth={MOTH,mAligned,mShadow};
+
+// 나비 벽 확인은 일지의 어느 줄에도 붙지 않는 새 줄로(셋째 날 아침 줄에 잘못 붙던 것)
+{const d0=DOCS.journal.lines;DOCS.journal.lines=()=>{const l=d0();const v=S&&S.seen.jv_jm;return v?l.concat([{id:'jm',a:v}]):l}}
