@@ -2,7 +2,7 @@
 const L=require('./lib');let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log(c?'ok  ':'FAIL',m)};
 const P=L('parent'),{T}=P;const S=()=>P.S;
 const log=m=>console.log('   ·',m,'| ph',S().phase,'v',T.visit(),'hol',S().hol,'|',P.msg().slice(0,70));
-function enter(){P.useObj(9,0);if(!/잠든다/.test(P.sheet()))P.tap(9,0);P.choose('잠든다');if(S().map!=='u1')throw new Error('enter fail '+P.msg())}
+function enter(){P.useObj(9,1);if(!/잠든다/.test(P.sheet()))P.tap(9,0);P.choose('잠든다');if(S().map!=='u1')throw new Error('enter fail '+P.msg())}
 function wakeIfHome(){if(S().map==='home'||P.d.querySelector('.scr.on').id==='fade'){if(P.d.querySelector('.scr.on').id==='fade')P.$('up').click();log('woke at home → back in');enter();return true}return false}
 function wander(n=6){for(let i=0;i<n&&!P.ended();i++){const r=P.walk(i%2?2:10,5,false,30);if(r==='map'||S().map!=='u1')return}}
 // 퍼즐 카드를 열 때까지(수녀가 가까우면 비켜 기다림) 다시 시도
@@ -12,7 +12,7 @@ function openPz(x,y,want){for(let k=0;k<25;k++){if(wakeIfHome())continue;P.close
 function sleepTo(v){for(let k=0;k<6&&T.visit()<v;k++){wakeIfHome();P.close();P.useObj(11,17);P.choose('잠든');wakeIfHome()}log('now visit '+T.visit())}
 function untilPhase(ph){for(let k=0;k<300&&S().phase<ph&&!P.ended();k++){wakeIfHome();P.close();const r=P.walk(k%2?2:10,5,false,6);if(r==='map'||S().map!=='u1')wakeIfHome()}}
 function nearKitchenPair(){for(let k=0;k<4;k++){P.close();if(P.walk(5,10)===true||P.walk(4,10)===true||P.walk(6,10)===true)return true;wander(1)}return false}
-P.useObj(9,0);ok(S().inv.smile,'smile photo');enter();log('visit 1');
+P.useObj(9,1);ok(S().inv.smile,'smile photo');enter();log('visit 1');
 // (GOOD=1) 단서 먼저: 1일차 토끼 인형, 2일차 운동화 + 디딤돌 + 이름 쪽지
 if(process.env.GOOD){
  P.useObj(4,16);P.pz('n',1);P.pz('n',1);P.pz('ok');P.close();P.tap(4,16);let tr=0;while(!/챙긴다/.test(P.sheet())&&tr++<5){P.walk(4,17);P.tap(4,16)}

@@ -2,7 +2,7 @@ const L=require('./lib');const ok=(c,m)=>console.log(c?'ok  ':'FAIL',m);
 const P=L('parent'),{T}=P;let S=P.S;
 const log=m=>console.log('   ·',m,'|',P.msg().slice(0,90));
 // home: photo under the pillow, then sleep
-P.useObj(9,0);log('kbed');ok(S.inv.smile,'smile photo');P.tap(9,0);log('kbed again');P.choose('잠든다');ok(S.map==='u1','visit 1 in 우리집');log('arrive');
+P.useObj(9,1);log('kbed');ok(S.inv.smile,'smile photo');P.tap(9,0);log('kbed again');P.choose('잠든다');ok(S.map==='u1','visit 1 in 우리집');log('arrive');
 // visit 1: puppet puzzle → rabbit
 P.useObj(4,16);ok(P.card(),'puppet card');P.pz('n',1);P.pz('n',1);P.pz('ok');ok(S.pz.done.puppet,'puppet solved');P.close();
 P.tap(4,16);log('puppet again');let tries=0;while(!/챙긴다/.test(P.sheet())&&tries++<5){P.walk(4,17);P.tap(4,16)}
@@ -10,7 +10,7 @@ P.choose('챙긴다');log('take');for(let i=0;i<40&&S.hand!=='rabbit';i++){P.wal
 ok(S.hand==='rabbit','rabbit in hand');
 P.useObj(11,17);log('gbed');P.choose('잠든');ok(P.d.querySelector('.scr.on').id==='fade','wake screen');P.$('up').click();ok(S.map==='home'&&S.got.includes('rabbit'),'woke at home with rabbit');log('home');
 // visit 2
-P.useObj(9,0);P.choose('잠든다');ok(S.map==='u1'&&T.visit()===1,'visit 2');
+P.useObj(9,1);P.choose('잠든다');ok(S.map==='u1'&&T.visit()===1,'visit 2');
 P.useObj(7,16);if(P.card()){for(let i=0;i<6;i++)P.pz('n',1);P.pz('ok')}ok(S.pz.done.shoes,'shoes solved');P.close();
 for(let i=0;i<40&&S.hand!=='sneak';i++){P.walk(i%2?7:6,17);P.tap(7,16);if(/챙긴다/.test(P.sheet()))P.choose('챙긴다');P.close()}
 ok(S.hand==='sneak','sneakers in hand');

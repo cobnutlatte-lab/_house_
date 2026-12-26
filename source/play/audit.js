@@ -12,7 +12,7 @@ for(const route of['child','parent','police']){
   for(const mk of maps){const m=T.MAPS[mk];S.map=mk;
    // entry tiles: trigger targets into this map + this map's own trigger tiles' neighbours
    const ent=[];for(const k2 of Object.keys(T.MAPS))for(const t of(T.MAPS[k2].trig||[]))if(t.to===mk)ent.push([t.tx,t.ty]);
-   if(mk==='u1')ent.push([6,26],[6,27]);if(mk==='r2')for(const t of m.trig)ent.push([t.x,t.y]);if(mk==='home'||mk==='station'){const r=m.rooms[0];ent.push([r.x+1,r.y+1])}
+   if(mk==='u1')ent.push([10,27],[6,27]);if(mk==='r2')for(const t of m.trig)ent.push([t.x,t.y]);if(mk==='home'||mk==='station'){const r=m.rooms[0];ent.push([r.x+1,r.y+1])}
    if(!ent.length){for(const r of m.rooms)if(r.k!=='locked'){ent.push([r.x,r.y]);break}}
    const key=(x,y)=>y*1000+x,seen=new Set();let q=[];
    for(const[x,y]of ent){S.x=x;S.y=y;if(T.roomAt(m,x,y)){seen.add(key(x,y));q.push([x,y])}else add('entry tile outside room',`${route} ${mk} (${x},${y})`)}

@@ -85,8 +85,8 @@ function sleepAskC(){const inU=S.map==='u1';choices('',inU?'이불이 포근하�
 function bedU(){if(S.hol>=85)return end('2층 방',ENDC['2층 방']);wake(false)}
 const enterU6=enterU;enterU=function(){if(!CH())return enterU6();
  if(visit()>=5)return end('2층 방','눈을 뜨니 2층 복도였다. 끝방 문이 열려 있었다. 문패에 내 이름이 적혀 있었다. 이번에는 아무도 나를 데리러 오지 않았다. 데리러 올 필요가 없었으니까.');
- const first=!S.entered;S.map='u1';S.x=6;S.y=27;S.phase=0;S.esc=null;S.carry=false;S.inClosed=false;S.entered=true;S.scN=0;S.scAt=S.steps;KIDV=true;SCid='';render();
- say(first?'꽃 냄새가 먼저 왔다. 정원 벤치였다. 키 큰 신부님이 잡고 있던 내 손을 놓으며 웃었다. "다 왔어요."':'눈을 뜨니 정원 벤치였다. 이번에는 아무도 손을 잡고 있지 않았다. 길이 저절로 기억났다.')};
+ const first=!S.entered;S.map='u1';S.x=10;S.y=27;S.phase=0;S.esc=null;S.carry=false;S.inClosed=false;S.entered=true;S.scN=0;S.scAt=S.steps;KIDV=S.kidv!=null?!!S.kidv:true;SCid='';render();
+ say(first?'꽃 냄새가 먼저 왔다. 정원 벤치였다. 키 큰 신부님이 잡고 있던 내 손을 놓으며 웃었다. "다 왔어요." 신부님은 다리를 끌며 먼저 집 안으로 들어갔다.':'눈을 뜨니 정원 벤치였다. 이번에는 아무도 손을 잡고 있지 않았다. 길이 저절로 기억났다.')};
 const WAKEC=['엄마가 울었다. 일주일 동안 어디 갔었냐고 했다.','현관에 내 실내화가 진흙투성이로 놓여 있다. 엄마가 아무 말도 안 했다.','선생님이 가정통신문을 또 주었다. 엄마가 냉장고에 붙였다.','엄마가 내 방 문 앞에서 잔다. 문틈으로 숨소리가 들린다.','아빠가 내 키를 쟀다. 문틀 눈금이 하나 늘었는데, 이름을 안 썼다.'];
 const wake06=wake0;wake0=function(ej){if(!CH())return wake06(ej);
  S.rev=0;S.revK=null;S.days+=7;S.stage=Math.min(7,S.stage+1);S.map='home';S.x=10;S.y=2;S.esc=null;S.carry=false;S.inClosed=false;

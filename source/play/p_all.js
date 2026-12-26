@@ -1,7 +1,7 @@
 // parent + police endings by real play (moves, taps, card buttons, choices)
 const L=require('./lib');let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log(c?'ok  ':'FAIL',m)};
 const RUDE=['이 집은 대체 뭡니까?','애 어디 있어','협조하지 않으면','그 방엔 뭐가','그 애들도 데려오셨','왜 저시는지','신이 있긴','드시는 거 보고'];
-function into(P){const{T}=P,S=P.S;if(S.route==='parent'){P.useObj(9,0);P.tap(9,0);P.choose('잠든다')}else{P.useObj(...P.evbag);P.tap(...P.evbag);P.useObj(...P.cot);P.tap(...P.cot);P.choose('잠든다')}if(S.map!=='u1'&&!P.ended())throw new Error('not in u1 '+P.msg())}
+function into(P){const{T}=P,S=P.S;if(S.route==='parent'){P.useObj(9,1);P.tap(9,0);P.choose('잠든다')}else{P.useObj(...P.evbag);P.tap(...P.evbag);P.useObj(...P.cot);P.tap(...P.cot);P.choose('잠든다')}if(S.map!=='u1'&&!P.ended())throw new Error('not in u1 '+P.msg())}
 function sleepU(P){P.useObj(11,17);P.choose('잠든');P.$('up').click()}
 function phaseTo(P,ph){for(let i=0;i<400&&P.S.phase!==ph&&!P.ended();i++)P.walk(i%2?2:10,5)}
 function closedRoomEsc(P,open){phaseTo(P,4);P.walk(12,10);P.tap(12,9);for(let i=0;i<10&&!/열어 둔 채/.test(P.sheet());i++){const p=P.path(11,12);if(!p)break;P.T.step(p[0][0],p[0][1])}P.choose(open?'열어 둔 채':'닫고 간다')}

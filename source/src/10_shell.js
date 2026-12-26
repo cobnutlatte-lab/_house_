@@ -29,7 +29,7 @@ function startLine(){return S.route==='parent'?'아이 방이다. 일주일째 �
 function newGame(b){if(b.classList.contains('lock'))return;const has=!!store.get(SAVE_K,null);
  if(has&&!b.classList.contains('arm')){for(const x of document.querySelectorAll('.route.arm'))x.classList.remove('arm');b.classList.add('arm');return}
  store.del(SAVE_K);S=fresh(b.dataset.route);KIDV=S.route==='child';SCid='';show('play');render();say(startLine())}
-$('contBtn').onclick=()=>{const s=loadSave();if(!s){store.del(SAVE_K);return titleRefresh()}S=s;KIDV=S.route==='child';show('play');SCid='';render();say('이어서. '+(REAL()?M().name:PH[S.phase]+' 무렵')+'.')};
+$('contBtn').onclick=()=>{const s=loadSave();if(!s){store.del(SAVE_K);return titleRefresh()}S=s;KIDV=S.kidv!=null?!!S.kidv:S.route==='child';show('play');SCid='';render();say('이어서. '+(REAL()?M().name:PH[S.phase]+' 무렵')+'.')};
 {let n=0,tm=0;$('th1').onclick=()=>{const now=Date.now();n=now-tm<600?n+1:1;tm=now;if(n>=7&&/[?&]dev\b/.test(location.search)){n=0;const v=!store.get(DEV_K,0);store.set(DEV_K,v?1:0);titleRefresh();$('tnote').textContent=v?'시험용 메뉴 켬':'시험용 메뉴 끔'}}}
 function menu(){sheet('menu',`<div class="who">메뉴</div><button class="ch" id="m1">이어서 하기</button><button class="ch" id="mS">소리 ${OPT.snd?'켜짐':'꺼짐'}</button><button class="ch" id="mB">글자 크기 ${OPT.big?'크게':'보통'}</button><button class="ch" id="m4">타이틀로 (여기까지 저장됨)</button>${store.get(DEV_K,0)?'<button class="ch" id="mD" style="font-size:13px;color:#777">시험용 메뉴</button>':''}`);
  $('m1').onclick=closeSheets;$('mS').onclick=()=>{OPT.snd=OPT.snd?0:1;applyOpt();menu()};$('mB').onclick=()=>{OPT.big=OPT.big?0:1;applyOpt();menu()};

@@ -10,7 +10,9 @@ function KNM(t){t=String(t);if(t.indexOf('⟦K')<0)return t;const n=KN(),b=KB();
 // 아이가 쓴 그림일기: 판이 끝나도 기기에 남는다(이름을 바꾸면 지워짐)
 function kdArch(){try{return store.get(KDA_K,{})||{}}catch(e){return{}}}
 function kdArchAdd(id,v){const a=kdArch();if(a[id]==null){a[id]=v;store.set(KDA_K,a)}}
-const cleanName=s=>String(s||'').replace(/[\s<>"'&⟦⟧]/g,'').slice(0,6);
+const nmChars=s=>{try{if(typeof Intl!=='undefined'&&Intl.Segmenter)return[...new Intl.Segmenter('ko',{granularity:'grapheme'}).segment(s)].map(x=>x.segment)}catch(e){}return[...s]};
+let S_comp=false;
+const cleanName=s=>nmChars(String(s||'').replace(/[\s<>"'&⟦⟧]/g,'')).filter(c=>!/^[\uD800-\uDFFF]$/.test(c)).slice(0,6).join('');   // 글자(이모지 포함) 단위로 여섯 자
 document.head.insertAdjacentHTML('beforeend',`<style>
 #nameL{position:fixed;left:0;top:0;right:0;bottom:0;z-index:8500;background:rgba(12,10,9,.91);display:block;overflow:auto;-webkit-overflow-scrolling:touch}
 #nameL,#nameL *{box-sizing:border-box;writing-mode:horizontal-tb;-webkit-writing-mode:horizontal-tb;word-break:keep-all;-webkit-text-size-adjust:100%}
@@ -29,7 +31,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #nameL button.go{background:#3a2c5a;color:#fbf6ea}
 </style>`);
 function nameSheet(onOk){const old=store.get(NAME_K,'');if(window.URIJIP_AUTONAME){const n=typeof window.URIJIP_AUTONAME==='string'?window.URIJIP_AUTONAME:(old||'지우');if(old&&n!==old){store.del(SAVE_K);store.set(KDA_K,{})}store.set(NAME_K,n);return onOk(n)}const el=document.createElement('div');el.id='nameL';
- el.innerHTML=`<div class="cv" role="dialog" aria-label="그림일기 표지에 이름 쓰기"><h2>그림일기</h2><label><span>이름</span><input id="nmIn" maxlength="6" autocomplete="off" value="${esc(old)}" placeholder="지우"></label><p class="nt" id="nmNt"></p><div class="bt"><button id="nmX">그만둔다</button><button class="go" id="nmOk">이 이름으로</button></div></div>`;
+ el.innerHTML=`<div class="cv" role="dialog" aria-label="그림일기 표지에 이름 쓰기"><h2>그림일기</h2><label><span>이름</span><input id="nmIn" autocomplete="off" value="${esc(old)}" placeholder="지우"></label><p class="nt" id="nmNt"></p><div class="bt"><button id="nmX">그만둔다</button><button class="go" id="nmOk">이 이름으로</button></div></div>`;
  document.body.appendChild(el);const inp=$('nmIn'),nt=$('nmNt'),okb=$('nmOk');
  // 종이 그림(1080×1578)의 칸에 맞춰 px로 직접 놓는다. 브라우저마다 다른 aspect-ratio·퍼센트 여백·flex gap에 기대지 않는다
  let H0=window.innerHeight;const lay=()=>{const vw=document.documentElement.clientWidth||window.innerWidth;H0=Math.max(H0,window.innerHeight);
@@ -42,9 +44,9 @@ function nameSheet(onOk){const old=store.get(NAME_K,'');if(window.URIJIP_AUTONAM
   px(nt,gx+8*k,gy+row*1.15,gw-16*k);nt.style.fontSize=Math.round(16*k)+'px';
   const bt=el.querySelector('.bt');px(bt,gx+6*k,gy+row*6.6,gw-12*k,Math.max(44,row*1.25));bt.querySelectorAll('button').forEach(b=>b.style.fontSize=Math.round(19*k)+'px')};
  lay();let lw=window.innerWidth;const onR=()=>{if(!el.isConnected)return window.removeEventListener('resize',onR);if(window.innerWidth!==lw){lw=window.innerWidth;lay()}};window.addEventListener('resize',onR);
- const upd=()=>{const n=cleanName(inp.value)||'지우',ch=!!old&&n!==old;okb.textContent=ch?'이 이름으로 바꾼다':'이 이름으로';
+ const upd=()=>{if(!S_comp){const c=nmChars(inp.value);if(c.length>6)inp.value=c.slice(0,6).join('')}const n=cleanName(inp.value)||'지우',ch=!!old&&n!==old;okb.textContent=ch?'이 이름으로 바꾼다':'이 이름으로';
   nt.innerHTML=ch?`이름을 바꾸면 <b>다른 아이의 이야기</b>가 돼요. 그림일기와 부모·경찰 루트의 진행도 처음부터예요.`:old?'':'아무것도 안 쓰면 「지우」가 돼요.'};
- inp.oninput=upd;upd();setTimeout(()=>{try{inp.focus()}catch(e){}},60);
+ inp.oninput=upd;inp.addEventListener('compositionstart',()=>{S_comp=true});inp.addEventListener('compositionend',()=>{S_comp=false;upd()});upd();setTimeout(()=>{try{inp.focus()}catch(e){}},60);
  inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)okb.click()};
  $('nmX').onclick=()=>el.remove();
  okb.onclick=()=>{const n=cleanName(inp.value)||'지우';if(old&&n!==old){store.del(SAVE_K);store.set(KDA_K,{})}store.set(NAME_K,n);el.remove();onOk(n)}}
